@@ -6,29 +6,31 @@
   <title>Scenetime Studio — Film & TV Presence Tracker</title>
   <style>
     /* =========================================================================
-       SCENETIME STUDIO — ZERO-DEPENDENCY DARK STUDIO THEME
-       Strictly avoids pure #FFFFFF or pure #000000 text for eye comfort.
+       SCENETIME STUDIO v5 — ZERO-DEPENDENCY DARK STUDIO THEME
+       Rich dark palette (#0d1117 / #161b22), off-white text (#e6edf3),
+       never pure #FFFFFF or pure #000000 text on entity bars.
        ========================================================================= */
     :root {
-      --bg-app: #0B1120;
-      --bg-surface: #111827;
-      --bg-card: #1E293B;
-      --bg-card-hover: #273549;
-      --bg-input: #0F172A;
-      --border: #334155;
-      --border-soft: rgba(51, 65, 85, 0.65);
-      --ink-1: #E2E8F0;
-      --ink-2: #CBD5E1;
-      --ink-3: #94A3B8;
-      --ink-4: #64748B;
-      --accent: #F59E0B;
-      --accent-hover: #FBBF24;
-      --accent-ink: #111827;
-      --green: #10B981;
+      --bg-app: #0d1117;
+      --bg-surface: #161b22;
+      --bg-card: #1c2128;
+      --bg-card-hover: #262c36;
+      --bg-input: #0d1117;
+      --border: #30363d;
+      --border-soft: rgba(48, 54, 61, 0.75);
+      --ink-1: #e6edf3;
+      --ink-2: #c9d1d9;
+      --ink-3: #8b949e;
+      --ink-4: #6e7681;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-ink: #0d1117;
+      --green: #10b981;
       --green-dark: #059669;
-      --red: #EF4444;
-      --red-dark: #991B1B;
-      --blue: #38BDF8;
+      --red: #f85149;
+      --red-dark: #991b1b;
+      --blue: #58a6ff;
+      --purple: #bc8cff;
       --radius: 14px;
       --radius-sm: 10px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -45,15 +47,14 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg-app); }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #484f58; }
 
     /* Layout Helpers */
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
-    .container { width: 100%; max-width: 1380px; margin: 0 auto; padding: 0 16px; }
+    .container { width: 100%; max-width: 1420px; margin: 0 auto; padding: 0 16px; }
     .flex { display: flex; }
     .flex-col { display: flex; flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
@@ -67,132 +68,158 @@
     .mt-3 { margin-top: 12px; }
     .mt-4 { margin-top: 16px; }
     .mb-2 { margin-bottom: 8px; }
-    .mb-3 { margin-bottom: 12px; }
     .w-full { width: 100%; }
     .hidden { display: none !important; }
     .mono { font-family: var(--font-mono); }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .no-select { user-select: none; -webkit-user-select: none; }
 
-    /* Header & Nav */
+    /* Header & Breadcrumb */
     header.topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 17, 32, 0.94);
+      background: rgba(13, 17, 23, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      padding: 10px 0;
     }
     .topbar-inner {
       display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px;
+      justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, #F59E0B, #E11D48);
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #e11d48);
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+      font-size: 18px; box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
     }
-    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-1); }
-    .brand-sub { font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; margin-top: 2px; }
-    .brand-film { color: #FCD34D; font-weight: 600; }
-    .save-ok { color: #34D399; font-weight: 600; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-1); }
+    .brand-sub { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; margin-top: 1px; }
+    .save-ok { color: #34d399; font-weight: 700; }
+    .save-warn { color: #f85149; font-weight: 700; }
 
-    nav.main-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .breadcrumb-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(48, 54, 61, 0.6);
+    }
+    .bc-select {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--ink-1); border-radius: 8px; padding: 5px 8px;
+      font-size: 12px; font-weight: 700; max-width: 210px; cursor: pointer;
+    }
+    .bc-select:focus { border-color: var(--accent); outline: none; }
+    .bc-sep { color: var(--ink-4); font-size: 12px; font-weight: 700; }
+
+    nav.main-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
     .nav-btn {
       border: 1px solid transparent; background: transparent; color: var(--ink-3);
-      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
-      transition: all 0.15s ease;
+      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.14s ease;
     }
     .nav-btn:hover { background: var(--bg-card); color: var(--ink-1); }
     .nav-btn.active {
       background: var(--accent); color: var(--accent-ink);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.25);
     }
     .badge-warn {
-      background: rgba(245, 158, 11, 0.2); color: #FCD34D;
+      background: rgba(245, 158, 11, 0.2); color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.45);
       font-size: 11px; padding: 1px 6px; border-radius: 999px;
     }
     .nav-btn.active .badge-warn {
-      background: rgba(17, 24, 39, 0.2); color: #111827; border-color: rgba(17, 24, 39, 0.35);
+      background: rgba(13, 17, 23, 0.22); color: #0d1117; border-color: rgba(13, 17, 23, 0.35);
     }
 
     /* Main Content & Cards */
-    main { flex: 1; padding: 20px 0 48px; }
+    main { flex: 1; padding: 18px 0 48px; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border-soft);
-      border-radius: var(--radius); padding: 18px;
+      border-radius: var(--radius); padding: 16px;
     }
     .card-dark {
       background: var(--bg-surface); border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm); padding: 14px;
+      border-radius: var(--radius-sm); padding: 12px;
     }
-    .section-title { font-size: 17px; font-weight: 800; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
+    .section-title { font-size: 16px; font-weight: 800; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
     .section-sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
 
     /* Buttons & Inputs */
     .btn {
-      border: 1px solid transparent; border-radius: 11px;
-      padding: 9px 14px; font-size: 13px; font-weight: 700;
+      border: 1px solid transparent; border-radius: 10px;
+      padding: 8px 13px; font-size: 13px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.14s ease; font-family: var(--font-sans);
+      transition: all 0.13s ease; font-family: var(--font-sans);
     }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 7px; font-size: 11px; border-radius: 7px; }
     .btn-primary { background: var(--accent); color: var(--accent-ink); }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
     .btn-green { background: var(--green-dark); color: var(--ink-1); }
-    .btn-green:hover { background: var(--green); color: #0B1120; }
-    .btn-slate { background: #334155; color: var(--ink-1); }
-    .btn-slate:hover { background: #475569; }
+    .btn-green:hover:not(:disabled) { background: var(--green); color: #0d1117; }
+    .btn-slate { background: #30363d; color: var(--ink-1); }
+    .btn-slate:hover:not(:disabled) { background: #484f58; }
     .btn-outline { background: var(--bg-input); color: var(--ink-2); border-color: var(--border); }
-    .btn-outline:hover { background: var(--bg-card-hover); color: var(--ink-1); }
-    .btn-danger { background: rgba(153, 27, 27, 0.55); color: #FECACA; border-color: rgba(239, 68, 68, 0.35); }
-    .btn-danger:hover { background: rgba(185, 28, 28, 0.8); }
-    .btn-amber-soft { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(245, 158, 11, 0.4); }
-    .btn-amber-soft:hover { background: rgba(245, 158, 11, 0.28); }
-    .btn-green-soft { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.4); }
-    .btn-green-soft:hover { background: rgba(16, 185, 129, 0.28); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-card-hover); color: var(--ink-1); }
+    .btn-danger { background: rgba(153, 27, 27, 0.55); color: #fecaca; border-color: rgba(248, 81, 73, 0.4); }
+    .btn-danger:hover:not(:disabled) { background: rgba(185, 28, 28, 0.85); }
+    .btn-amber-soft { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    .btn-amber-soft:hover:not(:disabled) { background: rgba(245, 158, 11, 0.26); }
+    .btn-green-soft { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .btn-green-soft:hover:not(:disabled) { background: rgba(16, 185, 129, 0.26); }
+    .btn-purple-soft { background: rgba(188, 140, 255, 0.15); color: #d2a8ff; border-color: rgba(188, 140, 255, 0.4); }
+    .btn-purple-soft:hover:not(:disabled) { background: rgba(188, 140, 255, 0.26); }
 
     input[type="text"], input[type="number"], select, textarea {
       background: var(--bg-input); border: 1px solid var(--border);
-      color: var(--ink-1); border-radius: 10px; padding: 9px 12px;
+      color: var(--ink-1); border-radius: 9px; padding: 8px 11px;
       font-size: 13px; font-family: var(--font-sans); outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
     input[type="range"] { accent-color: var(--accent); cursor: pointer; }
     label.field-label { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
 
-    /* Pills & Badges */
+    /* Pills, Segmented Switch & Badges */
     .pill {
-      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700;
       border: 1px solid var(--border); background: var(--bg-input); color: var(--ink-3);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s ease;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.13s ease;
     }
-    .pill:hover { color: var(--ink-1); border-color: #475569; }
+    .pill:hover { color: var(--ink-1); border-color: #484f58; }
     .pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .pill-sub { padding: 4px 10px; font-size: 11px; border-radius: 8px; }
-    .pill-sub.active { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border-color: rgba(245, 158, 11, 0.5); }
+    .pill-sub { padding: 4px 9px; font-size: 11px; border-radius: 7px; }
+    .pill-sub.active { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
+
+    .seg-switch {
+      display: inline-flex; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2px; gap: 2px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--ink-3);
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.13s ease;
+    }
+    .seg-btn.active { background: var(--accent); color: var(--accent-ink); }
 
     .tag {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700;
-      background: #0F172A; color: var(--ink-3); border: 1px solid var(--border-soft);
+      padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 700;
+      background: #0d1117; color: var(--ink-3); border: 1px solid var(--border-soft);
     }
-    .tag-amber { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border-color: rgba(245, 158, 11, 0.35); }
-    .tag-blue { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35); }
-    .tag-green { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
+    .tag-amber { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .tag-blue { background: rgba(88, 166, 255, 0.15); color: #79c0ff; border-color: rgba(88, 166, 255, 0.35); }
+    .tag-green { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .tag-purple { background: rgba(188, 140, 255, 0.15); color: #d2a8ff; border-color: rgba(188, 140, 255, 0.35); }
 
     /* Avatar */
     .avatar {
       border-radius: 50%; object-fit: cover; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; user-select: none; background: #1E293B;
+      font-weight: 800; user-select: none; background: #1c2128;
     }
 
-    /* Grid utilities */
+    /* Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -205,90 +232,94 @@
       background: var(--bg-card); border: 1px solid var(--border-soft);
       border-radius: var(--radius); overflow: hidden;
     }
-    .tl-scroll { display: flex; overflow-x: auto; position: relative; }
+    .tl-scroll { display: flex; overflow-x: auto; overflow-y: auto; max-height: 70vh; position: relative; }
     .tl-left {
       position: sticky; left: 0; z-index: 25;
-      width: 270px; min-width: 270px; background: var(--bg-card);
+      width: 310px; min-width: 310px; background: var(--bg-card);
       border-right: 1px solid var(--border);
     }
     @media (max-width: 640px) {
-      .tl-left { width: 205px; min-width: 205px; }
+      .tl-left { width: 230px; min-width: 230px; }
     }
     .tl-head-left {
+      position: sticky; top: 0; z-index: 30;
       height: 50px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 800;
       text-transform: uppercase; color: var(--ink-3); background: var(--bg-surface);
     }
     .tl-group-hdr {
-      height: 28px; padding: 0 12px; display: flex; align-items: center;
+      height: 28px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
       font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--ink-3); background: rgba(15, 23, 42, 0.85);
+      color: var(--ink-3); background: rgba(13, 17, 23, 0.9);
       border-bottom: 1px solid var(--border-soft);
     }
     .tl-label-row {
-      height: 48px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.45); cursor: pointer;
+      height: 50px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      border-bottom: 1px solid rgba(48, 54, 61, 0.55); cursor: pointer;
     }
     .tl-label-row.selected { background: rgba(245, 158, 11, 0.12); }
+    .tl-label-row.drag-over { border-top: 2px solid var(--accent); background: rgba(245, 158, 11, 0.16); }
+    .drag-handle {
+      cursor: grab; color: var(--ink-4); font-size: 13px; padding: 2px 3px;
+      user-select: none; flex-shrink: 0;
+    }
+    .drag-handle:hover { color: var(--ink-1); }
+    .tree-chev {
+      background: transparent; border: none; color: var(--ink-3);
+      font-size: 11px; cursor: pointer; width: 16px; text-align: center; flex-shrink: 0;
+    }
+    .tree-chev:hover { color: var(--ink-1); }
+
     .tl-tracks { position: relative; flex-shrink: 0; }
     .tl-ruler {
-      height: 50px; position: relative; background: var(--bg-surface);
+      position: sticky; top: 0; z-index: 22;
+      height: 50px; background: var(--bg-surface);
       border-bottom: 1px solid var(--border); cursor: pointer;
     }
     .tl-tick {
-      position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(51, 65, 85, 0.7);
+      position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(48, 54, 61, 0.8);
       padding-left: 4px; padding-top: 4px; font-size: 10px; font-family: var(--font-mono);
       color: var(--ink-3); pointer-events: none;
     }
     .tl-seg-label {
       position: absolute; bottom: 3px; padding: 2px 6px; border-radius: 5px;
-      font-size: 10px; font-weight: 700; max-width: 170px; overflow: hidden;
+      font-size: 10px; font-weight: 700; max-width: 175px; overflow: hidden;
       text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
     }
     .tl-group-spacer {
-      height: 28px; background: rgba(15, 23, 42, 0.45);
+      height: 28px; background: rgba(13, 17, 23, 0.5);
       border-bottom: 1px solid var(--border-soft);
     }
     .tl-row {
-      height: 48px; position: relative; border-bottom: 1px solid rgba(51, 65, 85, 0.45);
-      background: rgba(11, 17, 32, 0.35);
+      height: 50px; position: relative; border-bottom: 1px solid rgba(48, 54, 61, 0.55);
+      background: rgba(13, 17, 23, 0.35);
     }
     .tl-row.selected { background: rgba(245, 158, 11, 0.06); }
     .tl-bar {
       position: absolute; top: 8px; bottom: 8px; border-radius: 7px;
       display: flex; align-items: center; padding: 0 6px;
       font-size: 10px; font-family: var(--font-mono); font-weight: 700;
-      overflow: hidden; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      overflow: hidden; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       z-index: 5;
     }
     .tl-bar:hover { filter: brightness(1.12); }
     .tl-bar.selected-bar {
-      outline: 2px solid #FDE047;
+      outline: 2px solid #fde047;
       outline-offset: 1px;
       box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.28), 0 4px 12px rgba(0, 0, 0, 0.45);
       z-index: 12;
     }
-    .tl-hud {
-      position: fixed; z-index: 90; pointer-events: none;
-      background: #0F172A; color: #F1F5F9;
-      border: 1px solid #F59E0B; border-radius: 10px;
-      padding: 6px 12px; font-family: var(--font-mono);
-      font-size: 12px; font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
-      transform: translate(-50%, -135%);
-      white-space: nowrap;
-    }
     .tl-bar-inherited {
-      position: absolute; top: 10px; bottom: 10px; border-radius: 7px;
+      position: absolute; top: 11px; bottom: 11px; border-radius: 7px;
       opacity: 0.42; pointer-events: auto; z-index: 3;
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(226, 232, 240, 0.22),
-        rgba(226, 232, 240, 0.22) 5px,
+        rgba(230, 237, 243, 0.22),
+        rgba(230, 237, 243, 0.22) 5px,
         transparent 5px,
         transparent 10px
       );
-      border: 1px dashed rgba(226, 232, 240, 0.5);
+      border: 1px dashed rgba(230, 237, 243, 0.5);
     }
     .resize-handle {
       position: absolute; top: 0; bottom: 0; width: 9px; cursor: ew-resize; z-index: 10;
@@ -298,67 +329,77 @@
     .title-card-hatch {
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(100, 116, 139, 0.28),
-        rgba(100, 116, 139, 0.28) 6px,
-        rgba(15, 23, 42, 0.55) 6px,
-        rgba(15, 23, 42, 0.55) 12px
+        rgba(139, 148, 158, 0.25),
+        rgba(139, 148, 158, 0.25) 6px,
+        rgba(13, 17, 23, 0.55) 6px,
+        rgba(13, 17, 23, 0.55) 12px
       );
     }
     .tl-playhead {
       position: absolute; top: 0; bottom: 0; width: 2px;
-      background: #FBBF24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+      background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
       pointer-events: none; z-index: 20;
+    }
+    .tl-hud {
+      position: fixed; z-index: 90; pointer-events: none;
+      background: #0d1117; color: #e6edf3;
+      border: 1px solid #f59e0b; border-radius: 10px;
+      padding: 6px 12px; font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -135%);
+      white-space: nowrap;
     }
 
     /* Tables */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
     thead th {
-      background: var(--bg-surface); padding: 11px 12px; font-size: 11px;
+      background: var(--bg-surface); padding: 10px 12px; font-size: 11px;
       text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     tbody td {
-      padding: 10px 12px; border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      padding: 10px 12px; border-bottom: 1px solid rgba(48, 54, 61, 0.55);
       vertical-align: middle;
     }
-    tbody tr:hover { background: rgba(39, 53, 73, 0.5); }
+    tbody tr:hover { background: rgba(38, 44, 54, 0.55); }
     .sticky-col { position: sticky; left: 0; background: var(--bg-card); z-index: 5; }
     thead .sticky-col { background: var(--bg-surface); z-index: 10; }
 
     /* Modal & Toast */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 60;
-      background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(4px);
+      background: rgba(1, 4, 9, 0.82); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 18px; width: 100%; max-width: 540px;
+      border-radius: 16px; width: 100%; max-width: 560px;
       max-height: 90vh; overflow-y: auto; padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
     .modal-hdr {
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
     }
     .toast-box {
-      position: fixed; bottom: 20px; right: 20px; z-index: 70;
+      position: fixed; bottom: 20px; right: 20px; z-index: 75;
       display: flex; flex-direction: column; gap: 8px; pointer-events: none;
     }
     .toast {
       pointer-events: auto; padding: 10px 16px; border-radius: 12px;
       font-size: 13px; font-weight: 700; border: 1px solid var(--border);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); transition: all 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); transition: all 0.2s ease;
     }
-    .toast-ok { background: #064E3B; border-color: #10B981; color: #D1FAE5; }
-    .toast-err { background: #7F1D1D; border-color: #EF4444; color: #FEE2E2; }
-    .toast-info { background: #1E293B; border-color: #F59E0B; color: #FEF3C7; }
+    .toast-ok { background: #064e3b; border-color: #10b981; color: #d1fae5; }
+    .toast-err { background: #7f1d1d; border-color: #f85149; color: #fee2e2; }
+    .toast-info { background: #1c2128; border-color: #f59e0b; color: #fef3c7; }
 
     /* Race Canvas */
     .race-box {
       width: 100%; aspect-ratio: 16 / 9; border-radius: 12px;
-      overflow: hidden; border: 1px solid var(--border); background: #0B1120;
+      overflow: hidden; border: 1px solid var(--border); background: #0d1117;
     }
     .race-box canvas { width: 100%; height: 100%; display: block; }
   </style>
@@ -367,40 +408,43 @@
 <div class="app-shell">
   <!-- ==================== HEADER ==================== -->
   <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">🎬</div>
-        <div>
-          <div class="brand-title">Scenetime Studio</div>
-          <div class="brand-sub">
-            <span id="hdrFilm" class="brand-film">Iron Man (2008)</span>
-            <span>•</span>
-            <span id="hdrSave" class="save-ok">✓ Saved locally</span>
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">🎬</div>
+          <div>
+            <div class="brand-title">Scenetime Studio</div>
+            <div class="brand-sub">
+              <span id="hdrSave" class="save-ok">✓ Saved locally</span>
+            </div>
           </div>
         </div>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <button class="nav-btn active" data-tab="timeline">📊 Timeline</button>
+          <button class="nav-btn" data-tab="franchise">🎬 Franchise & Scenes</button>
+          <button class="nav-btn" data-tab="log">⏱️ Log Presence</button>
+          <button class="nav-btn" data-tab="leaderboard">🏆 Leaderboard & Race</button>
+          <button class="nav-btn" data-tab="validate">⚠️ Validate & Export <span id="navWarnBadge" class="badge-warn hidden">0</span></button>
+        </nav>
       </div>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <button class="nav-btn active" data-tab="timeline">📊 Timeline</button>
-        <button class="nav-btn" data-tab="film">🎬 Film & Scenes</button>
-        <button class="nav-btn" data-tab="log">⏱️ Log Presence</button>
-        <button class="nav-btn" data-tab="leaderboard">🏆 Leaderboard & Race</button>
-        <button class="nav-btn" data-tab="validate">⚠️ Validate & Export <span id="navWarnBadge" class="badge-warn hidden">0</span></button>
-      </nav>
+      <!-- Compact 4-Level Hierarchy Breadcrumb Bar -->
+      <div class="breadcrumb-bar" id="breadcrumbBar"></div>
     </div>
   </header>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="container">
     <section id="tab-timeline" class="tab-panel"></section>
-    <section id="tab-film" class="tab-panel hidden"></section>
+    <section id="tab-franchise" class="tab-panel hidden"></section>
     <section id="tab-log" class="tab-panel hidden"></section>
     <section id="tab-leaderboard" class="tab-panel hidden"></section>
     <section id="tab-validate" class="tab-panel hidden"></section>
   </main>
 </div>
 
-<!-- ==================== MODAL & TOAST ==================== -->
+<!-- ==================== MODAL, TOAST & LIVE HUD ==================== -->
 <div id="modalOverlay" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="modal-hdr">
@@ -409,8 +453,9 @@
     </div>
     <div id="modalBody"></div>
   </div>
-  <div id="toastBox" class="toast-box"></div>
-  <div id="tlLiveHud" class="tl-hud hidden"></div>
+</div>
+<div id="toastBox" class="toast-box"></div>
+<div id="tlLiveHud" class="tl-hud hidden"></div>
 
 <script>
 (() => {
@@ -419,34 +464,78 @@
   // ===========================================================================
   // 1. CONSTANTS, LOCATION TYPES, ENTITY TYPES & CURATED PALETTE
   // ===========================================================================
-  const STORAGE_KEY = 'scenetime_studio_v3';
-  const LEGACY_KEYS = ['scenetime_studio_v2', 'scenetime_studio_v1', 'scenetime_studio'];
+  const STORAGE_KEY = 'scenetime_studio_v5';
+  const LEGACY_KEYS = [
+    'scenetime_studio_v4', 'scenetime_studio_v3', 'scenetime_studio_v2',
+    'scenetime_studio_v1', 'scenetime_studio_state', 'scenetime_studio_data',
+    'scenetimeStudio', 'scenetime_studio'
+  ];
 
   const LOCATION_TYPES = [
-    'Universe',
-    'Planet',
-    'Continent',
-    'Country',
-    'State / Region',
-    'City / Town',
-    'Neighborhood / Borough',
-    'Location',
-    'Vehicle'
+    'Universe', 'Planet', 'Continent', 'Country', 'State / Region',
+    'City / Town', 'Neighborhood / Borough', 'Location', 'Vehicle'
   ];
+
+  const RECOMMENDED_PARENT_LOC_TYPE = {
+    'Universe': null,
+    'Planet': 'Universe',
+    'Continent': 'Planet',
+    'Country': 'Continent',
+    'State / Region': 'Country',
+    'City / Town': 'State / Region',
+    'Neighborhood / Borough': 'City / Town',
+    'Location': 'Neighborhood / Borough',
+    'Vehicle': 'Location'
+  };
+
+  function buildParentLocationOptions(locs, locType, selectedParentId) {
+    const sortedAll = [...locs].sort((a, b) => a.name.localeCompare(b.name));
+    const expected = Object.prototype.hasOwnProperty.call(RECOMMENDED_PARENT_LOC_TYPE, locType)
+      ? RECOMMENDED_PARENT_LOC_TYPE[locType]
+      : null;
+
+    let html = `<option value="">— None (Top-level) —</option>`;
+    let matchedInRec = false;
+
+    if (expected) {
+      const recLocs = sortedAll.filter(l => (l.locationType || 'Location') === expected);
+      html += `<optgroup label="Recommended (${esc(expected)})">`;
+      if (!recLocs.length) {
+        html += `<option value="" disabled>(No ${esc(expected)} locations yet)</option>`;
+      } else {
+        html += recLocs.map(l => {
+          const isSel = selectedParentId && l.id === selectedParentId;
+          if (isSel) matchedInRec = true;
+          return `<option value="${esc(l.id)}" ${isSel ? 'selected' : ''}>${esc(l.name)}</option>`;
+        }).join('');
+      }
+      html += `</optgroup>`;
+    }
+
+    html += `<optgroup label="All Locations (Alphabetical)">`;
+    if (!sortedAll.length) {
+      html += `<option value="" disabled>(No locations yet)</option>`;
+    } else {
+      html += sortedAll.map(l => {
+        const isSel = !matchedInRec && selectedParentId && l.id === selectedParentId;
+        return `<option value="${esc(l.id)}" ${isSel ? 'selected' : ''}>${esc(l.name)} (${esc(l.locationType || 'Location')})</option>`;
+      }).join('');
+    }
+    html += `</optgroup>`;
+    return html;
+  }
 
   const ENTITY_TYPES = [
-    { key: 'location',  label: 'Locations',  singular: 'Location', emoji: '📍' },
-    { key: 'character', label: 'Characters', singular: 'Character', emoji: '👤' },
-    { key: 'form',      label: 'Forms',      singular: 'Form',      emoji: '🦾' },
-    { key: 'variant',   label: 'Variants',   singular: 'Variant',   emoji: '🌀' },
-    { key: 'group',     label: 'Groups',     singular: 'Group',     emoji: '🛡️' },
-    { key: 'item',      label: 'Items',      singular: 'Item',      emoji: '🎒' },
+    { key: 'location',  label: 'Locations',  singular: 'Location',     emoji: '📍' },
+    { key: 'character', label: 'Characters', singular: 'Character',    emoji: '👤' },
+    { key: 'form',      label: 'Forms',      singular: 'Form',         emoji: '🦾' },
+    { key: 'variant',   label: 'Variants',   singular: 'Variant',      emoji: '🌀' },
+    { key: 'group',     label: 'Groups',     singular: 'Group',        emoji: '🛡️' },
+    { key: 'item',      label: 'Items',      singular: 'Item',         emoji: '🎒' },
     { key: 'song',      label: 'Music',      singular: 'Song / Music', emoji: '🎵' }
   ];
-
   const ALL_TYPE_KEYS = ENTITY_TYPES.map(t => t.key);
 
-  // Curated researched palette (no pure #FFFFFF or #000000)
   const PALETTE = [
     '#DC2626', '#EA580C', '#D97706', '#B45309', '#65A30D',
     '#0D9488', '#0EA5E9', '#0284C7', '#2563EB', '#3B82F6',
@@ -489,7 +578,7 @@
     const g = parseInt(c.slice(2, 4), 16) || 0;
     const b = parseInt(c.slice(4, 6), 16) || 0;
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return lum > 0.62 ? '#111827' : '#E2E8F0';
+    return lum > 0.62 ? '#161b22' : '#e6edf3';
   }
 
   function initials(name) {
@@ -499,7 +588,7 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
-  function avatarHtml(ent, size = 28) {
+  function avatarHtml(ent, size = 26) {
     const border = `2px solid ${esc(ent.color || '#64748B')}`;
     if (ent.avatar) {
       return `<img src="${ent.avatar}" alt="${esc(ent.name)}" class="avatar" style="width:${size}px;height:${size}px;border:${border};" />`;
@@ -525,7 +614,7 @@
           const m = Math.min(img.width, img.height);
           const sx = (img.width - m) / 2;
           const sy = (img.height - m) / 2;
-          ctx.fillStyle = '#1E293B';
+          ctx.fillStyle = '#1c2128';
           ctx.fillRect(0, 0, size, size);
           ctx.drawImage(img, sx, sy, m, m, 0, 0, size, size);
           resolve(canvas.toDataURL('image/jpeg', 0.82));
@@ -573,7 +662,7 @@
   }
 
   // ===========================================================================
-  // 2. PRELOADED IRON MAN (2008) DATA & MIGRATION
+  // 2. DEFAULT DATA & BACKWARDS-COMPATIBLE MIGRATION
   // ===========================================================================
   function mapLegacyLocationType(lt) {
     if (!lt) return 'Location';
@@ -588,7 +677,7 @@
     return map[lt] || lt;
   }
 
-  function createDefaultState() {
+  function createDefaultIronManFilm() {
     const fId = 'film_ironman_2008';
     const s1 = 'sc_im_1', tc1 = 'sc_im_tc1', s2 = 'sc_im_2';
     const e616 = 'ent_earth616', eEarth = 'ent_earth', eAsia = 'ent_asia',
@@ -598,145 +687,208 @@
           eUSAF = 'ent_usaf', eTenRings = 'ent_tenrings', eSong = 'ent_backinblack';
 
     return {
-      activeFilmId: fId,
-      activeSceneId: s1,
+      id: fId, title: 'Iron Man', year: 2008, version: 'Disney+',
+      creditsStart: 7036, trueEnd: 7542,
+      scenes: [
+        {
+          id: s1, type: 'scene', number: 1, title: 'The Kidnapping of Tony Stark',
+          start: 34, end: 253,
+          assumptions: '0:34–1:09 is landscape of the Humvee only, no characters. Rhodes is NOT in this scene in the Disney+ cut — only in a deleted scene, so 0:00. U.S. Air Force, not U.S. Army.'
+        },
+        {
+          id: tc1, type: 'titlecard', number: null, title: 'Title Card',
+          start: 253, end: 258, assumptions: 'Title card — 0:00 gap, no entities.'
+        },
+        {
+          id: s2, type: 'scene', number: 2, title: 'The Apogee Awards',
+          start: 258, end: 533, assumptions: ''
+        }
+      ],
+      entities: [
+        { id: e616,     type: 'location',  name: 'Earth-616',      color: '#6366F1', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 0,  avatar: null, locationType: 'Universe',       alsoItem: false, hideInSimple: true },
+        { id: eEarth,   type: 'location',  name: 'Earth',          color: '#3B82F6', parentId: e616,    tempParentId: null, tempAccrue: false, sortOrder: 1,  avatar: null, locationType: 'Planet',         alsoItem: false, hideInSimple: true },
+        { id: eAsia,    type: 'location',  name: 'Asia',           color: '#0EA5E9', parentId: eEarth,  tempParentId: null, tempAccrue: false, sortOrder: 2,  avatar: null, locationType: 'Continent',      alsoItem: false, hideInSimple: false },
+        { id: eAfghan,  type: 'location',  name: 'Afghanistan',    color: '#D97706', parentId: eAsia,   tempParentId: null, tempAccrue: false, sortOrder: 3,  avatar: null, locationType: 'Country',        alsoItem: false, hideInSimple: false },
+        { id: eKunar,   type: 'location',  name: 'Kunar Province', color: '#EA580C', parentId: eAfghan, tempParentId: null, tempAccrue: false, sortOrder: 4,  avatar: null, locationType: 'State / Region', alsoItem: false, hideInSimple: false },
+        { id: eCave,    type: 'location',  name: 'Ten Rings Cave', color: '#B45309', parentId: eKunar,  tempParentId: null, tempAccrue: false, sortOrder: 5,  avatar: null, locationType: 'Location',       alsoItem: false, hideInSimple: false },
+        { id: eTony,    type: 'character', name: 'Tony Stark',     color: '#DC2626', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 6,  avatar: null },
+        { id: eJimmy,   type: 'character', name: 'Jimmy',          color: '#65A30D', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 7,  avatar: null },
+        { id: ePratt,   type: 'character', name: 'Pratt',          color: '#0D9488', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 8,  avatar: null },
+        { id: eRamirez, type: 'character', name: 'Ramirez',        color: '#0284C7', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 9,  avatar: null },
+        { id: eRaza,    type: 'character', name: 'Raza',           color: '#9333EA', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 10, avatar: null },
+        { id: eRhodes,  type: 'character', name: 'James Rhodes',   color: '#4F7CAC', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 11, avatar: null },
+        { id: eUSAF,    type: 'group',     name: 'U.S. Air Force', color: '#2563EB', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 12, avatar: null },
+        { id: eTenRings,type: 'group',     name: 'Ten Rings',      color: '#991B1B', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 13, avatar: null },
+        { id: eSong,    type: 'song',      name: 'Back in Black',  color: '#E11D48', parentId: null,    tempParentId: null, tempAccrue: false, sortOrder: 14, avatar: null, artist: 'AC/DC', diegetic: 'non-diegetic' }
+      ],
+      intervals: [
+        { id: 'iv_1',  sceneId: s1, entityId: eKunar,    inSec: 34,  outSec: 229 },
+        { id: 'iv_2',  sceneId: s1, entityId: eCave,     inSec: 229, outSec: 253 },
+        { id: 'iv_3',  sceneId: s1, entityId: eTony,     inSec: 69,  outSec: 253 },
+        { id: 'iv_4',  sceneId: s1, entityId: eJimmy,    inSec: 69,  outSec: 180 },
+        { id: 'iv_5',  sceneId: s1, entityId: ePratt,    inSec: 69,  outSec: 171 },
+        { id: 'iv_6',  sceneId: s1, entityId: eRamirez,  inSec: 69,  outSec: 162 },
+        { id: 'iv_7',  sceneId: s1, entityId: eRaza,     inSec: 229, outSec: 253 },
+        { id: 'iv_8',  sceneId: s1, entityId: eUSAF,     inSec: 69,  outSec: 208 },
+        { id: 'iv_9',  sceneId: s1, entityId: eTenRings, inSec: 151, outSec: 208 },
+        { id: 'iv_10', sceneId: s1, entityId: eTenRings, inSec: 229, outSec: 253 },
+        { id: 'iv_11', sceneId: s1, entityId: eSong,     inSec: 48,  outSec: 152 }
+      ]
+    };
+  }
+
+  function createDefaultState() {
+    const film = createDefaultIronManFilm();
+    return {
+      version: 5,
+      activeFranchiseId: 'fr_mcu',
+      activeSagaId: 'sg_infinity',
+      activePhaseId: 'ph_1',
+      activeFilmId: film.id,
+      activeSceneId: 'sc_im_1',
       showUniversePlanet: false,
-      films: [{
-        id: fId,
-        title: 'Iron Man',
-        year: 2008,
-        version: 'Disney+',
-        creditsStart: 7036, // 1:57:16
-        trueEnd: 7542,      // 2:05:42
-        scenes: [
-          {
-            id: s1, type: 'scene', number: 1,
-            title: 'The Kidnapping of Tony Stark',
-            start: 34, end: 253,
-            assumptions: '0:34–1:09 is landscape of the Humvee only, no characters. Rhodes is NOT in this scene in the Disney+ cut — only in a deleted scene, so 0:00. U.S. Air Force, not U.S. Army.'
-          },
-          {
-            id: tc1, type: 'titlecard', number: null,
-            title: 'Title Card',
-            start: 253, end: 258,
-            assumptions: 'Title card — 0:00 gap, no entities.'
-          },
-          {
-            id: s2, type: 'scene', number: 2,
-            title: 'The Apogee Awards',
-            start: 258, end: 533,
-            assumptions: ''
-          }
-        ],
-        entities: [
-          // Locations (full recursive hierarchy!)
-          { id: e616,   type: 'location', name: 'Earth-616',      color: '#6366F1', parentId: null,    avatar: null, locationType: 'Universe',       alsoItem: false, hideInSimple: true },
-          { id: eEarth, type: 'location', name: 'Earth',          color: '#3B82F6', parentId: e616,    avatar: null, locationType: 'Planet',         alsoItem: false, hideInSimple: true },
-          { id: eAsia,  type: 'location', name: 'Asia',           color: '#0EA5E9', parentId: eEarth,  avatar: null, locationType: 'Continent',      alsoItem: false, hideInSimple: false },
-          { id: eAfghan,type: 'location', name: 'Afghanistan',    color: '#D97706', parentId: eAsia,   avatar: null, locationType: 'Country',        alsoItem: false, hideInSimple: false },
-          { id: eKunar, type: 'location', name: 'Kunar Province', color: '#EA580C', parentId: eAfghan, avatar: null, locationType: 'State / Region', alsoItem: false, hideInSimple: false },
-          { id: eCave,  type: 'location', name: 'Ten Rings Cave', color: '#B45309', parentId: eKunar,  avatar: null, locationType: 'Location',       alsoItem: false, hideInSimple: false },
-          // Characters
-          { id: eTony,    type: 'character', name: 'Tony Stark', color: '#DC2626', parentId: null, avatar: null },
-          { id: eJimmy,   type: 'character', name: 'Jimmy',      color: '#65A30D', parentId: null, avatar: null },
-          { id: ePratt,   type: 'character', name: 'Pratt',      color: '#0D9488', parentId: null, avatar: null },
-          { id: eRamirez, type: 'character', name: 'Ramirez',    color: '#0284C7', parentId: null, avatar: null },
-          { id: eRaza,    type: 'character', name: 'Raza',       color: '#9333EA', parentId: null, avatar: null },
-          { id: eRhodes,  type: 'character', name: 'James Rhodes', color: '#4F7CAC', parentId: null, avatar: null },
-          // Groups
-          { id: eUSAF,     type: 'group', name: 'U.S. Air Force', color: '#2563EB', parentId: null, avatar: null },
-          { id: eTenRings, type: 'group', name: 'Ten Rings',      color: '#991B1B', parentId: null, avatar: null },
-          // Songs / Music
-          { id: eSong, type: 'song', name: 'Back in Black', color: '#E11D48', parentId: null, avatar: null, artist: 'AC/DC', diegetic: 'non-diegetic' }
-        ],
-        intervals: [
-          // Direct location intervals — ancestors auto-rollup!
-          { id: 'iv_1', sceneId: s1, entityId: eKunar,    inSec: 34,  outSec: 229 },
-          { id: 'iv_2', sceneId: s1, entityId: eCave,     inSec: 229, outSec: 253 },
-          // Characters
-          { id: 'iv_3', sceneId: s1, entityId: eTony,     inSec: 69,  outSec: 253 },
-          { id: 'iv_4', sceneId: s1, entityId: eJimmy,    inSec: 69,  outSec: 180 },
-          { id: 'iv_5', sceneId: s1, entityId: ePratt,    inSec: 69,  outSec: 171 },
-          { id: 'iv_6', sceneId: s1, entityId: eRamirez,  inSec: 69,  outSec: 162 },
-          { id: 'iv_7', sceneId: s1, entityId: eRaza,     inSec: 229, outSec: 253 },
-          // Groups
-          { id: 'iv_8', sceneId: s1, entityId: eUSAF,     inSec: 69,  outSec: 208 },
-          { id: 'iv_9', sceneId: s1, entityId: eTenRings, inSec: 151, outSec: 208 },
-          { id: 'iv_10',sceneId: s1, entityId: eTenRings, inSec: 229, outSec: 253 },
-          // Music
-          { id: 'iv_11',sceneId: s1, entityId: eSong,     inSec: 48,  outSec: 152 }
-        ]
+      franchises: [{
+        id: 'fr_mcu',
+        name: 'Marvel Cinematic Universe (MCU)',
+        sagas: [{
+          id: 'sg_infinity',
+          name: 'The Infinity Saga',
+          phases: [{
+            id: 'ph_1',
+            name: 'Phase 1',
+            films: [film]
+          }]
+        }]
       }]
     };
   }
 
-  function normalizeState(raw) {
-    if (!raw || !Array.isArray(raw.films) || raw.films.length === 0) return createDefaultState();
-    const out = {
-      activeFilmId: raw.activeFilmId || raw.films[0].id,
-      activeSceneId: raw.activeSceneId || null,
-      showUniversePlanet: typeof raw.showUniversePlanet === 'boolean'
-        ? raw.showUniversePlanet
-        : (typeof raw.hideHiddenLocations === 'boolean' ? !raw.hideHiddenLocations : false),
-      films: raw.films.map(f => {
-        const scenesRaw = f.scenes || f.segments || [];
-        const scenes = scenesRaw.map(s => ({
-          id: s.id || uid('sc'),
-          type: s.type || (s.isTitleCard ? 'titlecard' : 'scene'),
-          number: s.number ?? s.sceneNumber ?? null,
-          title: s.title || 'Untitled',
-          start: s.start ?? s.startSec ?? 0,
-          end: s.end ?? s.endSec ?? 0,
-          assumptions: s.assumptions ?? s.notes ?? ''
-        })).sort((a, b) => a.start - b.start);
+  function normalizeFilm(f) {
+    const scenesRaw = f.scenes || f.segments || [];
+    const scenes = scenesRaw.map(s => ({
+      id: s.id || uid('sc'),
+      type: s.type || (s.isTitleCard ? 'titlecard' : 'scene'),
+      number: s.number ?? s.sceneNumber ?? null,
+      title: s.title || 'Untitled',
+      start: s.start ?? s.startSec ?? 0,
+      end: s.end ?? s.endSec ?? 0,
+      assumptions: s.assumptions ?? s.notes ?? ''
+    })).sort((a, b) => a.start - b.start);
 
-        const entities = (f.entities || []).map(e => {
-          const type = e.type === 'music' ? 'song' : (e.type || 'character');
-          const locationType = type === 'location' ? mapLegacyLocationType(e.locationType) : '';
-          const isUniPlan = type === 'location' && (locationType === 'Universe' || locationType === 'Planet');
-          return {
-            id: e.id || uid('ent'),
-            type,
-            name: e.name || 'Unnamed',
-            color: e.color || '#3B82F6',
-            parentId: e.parentId || null,
-            avatar: e.avatar || null,
-            locationType,
-            alsoItem: Boolean(e.alsoItem ?? (locationType === 'Vehicle' && e.actsAsLocation)),
-            hideInSimple: typeof e.hideInSimple === 'boolean' ? e.hideInSimple : isUniPlan,
-            artist: e.artist || '',
-            diegetic: e.diegetic || e.musicType || 'non-diegetic'
-          };
-        });
+    const entities = (f.entities || []).map((e, idx) => {
+      const type = e.type === 'music' ? 'song' : (e.type || 'character');
+      const locationType = type === 'location' ? mapLegacyLocationType(e.locationType) : '';
+      const isUniPlan = type === 'location' && (locationType === 'Universe' || locationType === 'Planet');
+      return {
+        id: e.id || uid('ent'),
+        type,
+        name: e.name || 'Unnamed',
+        color: e.color || '#3B82F6',
+        parentId: e.parentId || null,
+        tempParentId: e.tempParentId || null,
+        tempAccrue: Boolean(e.tempAccrue),
+        sortOrder: typeof e.sortOrder === 'number' ? e.sortOrder : idx,
+        avatar: e.avatar || null,
+        locationType,
+        alsoItem: Boolean(e.alsoItem ?? (locationType === 'Vehicle' && e.actsAsLocation)),
+        hideInSimple: typeof e.hideInSimple === 'boolean' ? e.hideInSimple : isUniPlan,
+        artist: e.artist || '',
+        diegetic: e.diegetic || e.musicType || 'non-diegetic'
+      };
+    });
 
-        const intervals = (f.intervals || []).map(iv => ({
-          id: iv.id || uid('iv'),
-          sceneId: iv.sceneId || null,
-          entityId: iv.entityId,
-          inSec: iv.inSec ?? iv.in ?? 0,
-          outSec: iv.outSec ?? iv.out ?? 0
-        }));
+    const intervals = (f.intervals || []).map(iv => ({
+      id: iv.id || uid('iv'),
+      sceneId: iv.sceneId || null,
+      entityId: iv.entityId,
+      inSec: iv.inSec ?? iv.in ?? 0,
+      outSec: iv.outSec ?? iv.out ?? 0
+    }));
 
-        return {
-          id: f.id || uid('film'),
-          title: f.title || 'Untitled Film',
-          year: f.year || 2008,
-          version: f.version || 'Disney+',
-          creditsStart: f.creditsStart ?? f.creditsStartSec ?? 6600,
-          trueEnd: f.trueEnd ?? f.trueEndSec ?? 7200,
-          scenes,
-          entities,
-          intervals
-        };
-      })
+    return {
+      id: f.id || uid('film'),
+      title: f.title || 'Untitled Film',
+      year: f.year || 2008,
+      version: f.version || 'Disney+',
+      creditsStart: f.creditsStart ?? f.creditsStartSec ?? 6600,
+      trueEnd: f.trueEnd ?? f.trueEndSec ?? 7200,
+      scenes, entities, intervals
     };
-    return out;
+  }
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') return createDefaultState();
+
+    // Case A: Already 4-level hierarchical format
+    if (Array.isArray(raw.franchises) && raw.franchises.length > 0) {
+      const franchises = raw.franchises.map(fr => ({
+        id: fr.id || uid('fr'),
+        name: fr.name || 'Untitled Franchise',
+        sagas: (fr.sagas && fr.sagas.length ? fr.sagas : [{ id: uid('sg'), name: 'Default Saga', phases: [] }]).map(sg => ({
+          id: sg.id || uid('sg'),
+          name: sg.name || 'Untitled Saga',
+          phases: (sg.phases && sg.phases.length ? sg.phases : [{ id: uid('ph'), name: 'Phase 1', films: [] }]).map(ph => ({
+            id: ph.id || uid('ph'),
+            name: ph.name || 'Phase 1',
+            films: (ph.films || []).map(normalizeFilm)
+          }))
+        }))
+      }));
+
+      const firstFr = franchises[0];
+      const firstSg = firstFr.sagas[0];
+      const firstPh = firstSg.phases[0];
+      if (!firstPh.films.length) firstPh.films.push(createDefaultIronManFilm());
+
+      return {
+        version: 5,
+        activeFranchiseId: raw.activeFranchiseId || firstFr.id,
+        activeSagaId: raw.activeSagaId || firstSg.id,
+        activePhaseId: raw.activePhaseId || firstPh.id,
+        activeFilmId: raw.activeFilmId || firstPh.films[0].id,
+        activeSceneId: raw.activeSceneId || null,
+        showUniversePlanet: typeof raw.showUniversePlanet === 'boolean' ? raw.showUniversePlanet : false,
+        franchises
+      };
+    }
+
+    // Case B: Legacy flat-film format -> migrate seamlessly into MCU -> The Infinity Saga -> Phase 1
+    if (Array.isArray(raw.films) && raw.films.length > 0) {
+      const migratedFilms = raw.films.map(normalizeFilm);
+      return {
+        version: 5,
+        activeFranchiseId: 'fr_mcu',
+        activeSagaId: 'sg_infinity',
+        activePhaseId: 'ph_1',
+        activeFilmId: raw.activeFilmId || migratedFilms[0].id,
+        activeSceneId: raw.activeSceneId || null,
+        showUniversePlanet: typeof raw.showUniversePlanet === 'boolean'
+          ? raw.showUniversePlanet
+          : (typeof raw.hideHiddenLocations === 'boolean' ? !raw.hideHiddenLocations : false),
+        franchises: [{
+          id: 'fr_mcu',
+          name: 'Marvel Cinematic Universe (MCU)',
+          sagas: [{
+            id: 'sg_infinity',
+            name: 'The Infinity Saga',
+            phases: [{
+              id: 'ph_1',
+              name: 'Phase 1',
+              films: migratedFilms
+            }]
+          }]
+        }]
+      };
+    }
+
+    return createDefaultState();
   }
 
   function loadState() {
     try {
-      const v3 = localStorage.getItem(STORAGE_KEY);
-      if (v3) return normalizeState(JSON.parse(v3));
+      const v5 = localStorage.getItem(STORAGE_KEY);
+      if (v5) return normalizeState(JSON.parse(v5));
+
       for (const k of LEGACY_KEYS) {
         const old = localStorage.getItem(k);
         if (old) {
@@ -745,13 +897,30 @@
           return migrated;
         }
       }
+
+      // Scan any localStorage key containing 'scenetime'
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.toLowerCase().includes('scenetime') && key !== STORAGE_KEY) {
+          const val = localStorage.getItem(key);
+          if (val) {
+            const parsed = JSON.parse(val);
+            if (parsed && (Array.isArray(parsed.films) || Array.isArray(parsed.franchises))) {
+              const migrated = normalizeState(parsed);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+              return migrated;
+            }
+          }
+        }
+      }
     } catch (err) {
-      console.warn('State load fallback:', err);
+      console.warn('localStorage load fallback:', err);
     }
     return createDefaultState();
   }
 
   let state = loadState();
+  let storageBlocked = false;
 
   const ui = {
     activeTab: 'timeline',
@@ -766,14 +935,17 @@
     tlSearch: '',
     tlZoom: 3,
     tlScope: 'full',          // 'full' | 'logged' | 'scene:<id>'
-    tlOnlyPresent: false,     // true = only show entities present in focused scene
+    tlOnlyPresent: false,
+    tlSortMode: 'time',       // 'time' | 'manual'
+    tlCollapsed: new Set(),   // entityIds collapsed in tree view
     tlSelectedEntId: 'ent_tony',
-    tlSelectedIvId: null,     // clicked bar for Delete/Backspace or Split
-    undoStack: [],            // [{ filmId, intervalsJson }]
+    tlSelectedIvId: null,
+    undoStack: [],
     // Log Presence
     logTypeFilter: 'all',
     // Leaderboard & Race
-    lbSub: 'matrix',   // 'matrix' | 'race' | 'cross'
+    lbSub: 'matrix',          // 'matrix' | 'race' | 'cross'
+    lbCrossScope: 'phase',    // 'phase' | 'saga' | 'franchise'
     lbTypes: new Set(ALL_TYPE_KEYS),
     lbSearch: '',
     raceSec: 34,
@@ -785,21 +957,53 @@
   };
 
   function saveState() {
+    const el = document.getElementById('hdrSave');
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const el = document.getElementById('hdrSave');
-      if (el) el.textContent = '✓ Saved locally';
+      storageBlocked = false;
+      if (el) {
+        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        el.className = 'save-ok';
+        el.textContent = `✓ Saved locally • ${now}`;
+      }
     } catch (err) {
-      toast('Storage full — please Export JSON backup!', 'err');
+      storageBlocked = true;
+      if (el) {
+        el.className = 'save-warn';
+        el.textContent = '⚠ Storage blocked/full — Export JSON!';
+      }
+      toast('Browser storage blocked or full — please Export JSON Backup!', 'err');
     }
   }
 
+  // Hierarchy Accessors
+  function activeFranchise() {
+    let fr = state.franchises.find(x => x.id === state.activeFranchiseId);
+    if (!fr) { fr = state.franchises[0]; state.activeFranchiseId = fr.id; }
+    return fr;
+  }
+  function activeSaga() {
+    const fr = activeFranchise();
+    let sg = fr.sagas.find(x => x.id === state.activeSagaId);
+    if (!sg) { sg = fr.sagas[0]; state.activeSagaId = sg.id; }
+    return sg;
+  }
+  function activePhase() {
+    const sg = activeSaga();
+    let ph = sg.phases.find(x => x.id === state.activePhaseId);
+    if (!ph) { ph = sg.phases[0]; state.activePhaseId = ph.id; }
+    return ph;
+  }
   function activeFilm() {
-    let f = state.films.find(x => x.id === state.activeFilmId);
-    if (!f) { f = state.films[0]; state.activeFilmId = f.id; }
+    const ph = activePhase();
+    let f = ph.films.find(x => x.id === state.activeFilmId);
+    if (!f) {
+      if (!ph.films.length) ph.films.push(createDefaultIronManFilm());
+      f = ph.films[0];
+      state.activeFilmId = f.id;
+    }
     return f;
   }
-
   function activeScene(film) {
     const scenes = film.scenes.filter(s => s.type === 'scene');
     let sc = scenes.find(s => s.id === state.activeSceneId);
@@ -808,7 +1012,7 @@
   }
 
   // ===========================================================================
-  // 3. RECURSIVE AUTO-ROLLUP ENGINE (LOCATIONS, FORMS, VARIANTS)
+  // 3. RECURSIVE AUTO-ROLLUP & UNIVERSAL NESTING ENGINE
   // ===========================================================================
   function mergeIntervals(list) {
     const valid = list
@@ -827,23 +1031,40 @@
   }
 
   /**
-   * Recursively collects entityId and all descendant IDs via parentId (cycle-safe).
+   * Returns entityId + all descendants that accrue time upward
+   * (via structural parentId OR tempParentId when tempAccrue is true).
    */
-  function getDescendantIds(film, entityId, visited = new Set()) {
+  function getAccruingDescendantIds(film, entityId, visited = new Set()) {
     if (visited.has(entityId)) return [];
     visited.add(entityId);
     const ids = [entityId];
     for (const e of film.entities) {
-      if (e.parentId === entityId) {
-        ids.push(...getDescendantIds(film, e.id, visited));
+      const accruesToMe = (e.parentId === entityId) || (e.tempParentId === entityId && e.tempAccrue);
+      if (accruesToMe) {
+        ids.push(...getAccruingDescendantIds(film, e.id, visited));
       }
     }
     return ids;
   }
 
-  /**
-   * Returns ancestor chain [parent, grandparent, ...] (cycle-safe).
-   */
+  function getVisualParentId(ent) {
+    return ent.tempParentId || ent.parentId || null;
+  }
+
+  function wouldCreateCycle(film, childId, candidateParentId) {
+    if (!candidateParentId) return false;
+    if (childId === candidateParentId) return true;
+    const seen = new Set([childId]);
+    let cur = film.entities.find(e => e.id === candidateParentId);
+    while (cur) {
+      if (seen.has(cur.id)) return true;
+      seen.add(cur.id);
+      const nextP = cur.tempParentId || cur.parentId;
+      cur = nextP ? film.entities.find(e => e.id === nextP) : null;
+    }
+    return false;
+  }
+
   function getAncestors(film, entityId) {
     const chain = [];
     const seen = new Set([entityId]);
@@ -858,33 +1079,15 @@
     return chain;
   }
 
-  function getDirectIntervals(film, entityId, sceneId = null) {
-    const scene = sceneId ? film.scenes.find(s => s.id === sceneId) : null;
-    const raw = film.intervals.filter(iv => {
-      if (iv.entityId !== entityId || iv.outSec <= iv.inSec) return false;
-      if (scene) return iv.inSec < scene.end && iv.outSec > scene.start;
-      return true;
-    }).map(iv => scene
-      ? { id: iv.id, inSec: Math.max(iv.inSec, scene.start), outSec: Math.min(iv.outSec, scene.end) }
-      : { id: iv.id, inSec: iv.inSec, outSec: iv.outSec }
-    );
-    const merged = mergeIntervals(raw);
-    const totalSeconds = merged.reduce((s, iv) => s + (iv.outSec - iv.inSec), 0);
-    return { raw, merged, totalSeconds };
-  }
-
   function getEffectiveIntervals(film, entityId, sceneId = null, upToSec = Infinity) {
-    const ids = getDescendantIds(film, entityId);
+    const ids = getAccruingDescendantIds(film, entityId);
     const scene = sceneId ? film.scenes.find(s => s.id === sceneId) : null;
     const raw = [];
     for (const iv of film.intervals) {
       if (!ids.includes(iv.entityId) || iv.outSec <= iv.inSec || iv.inSec >= upToSec) continue;
       let s = iv.inSec;
       let e = Math.min(iv.outSec, upToSec);
-      if (scene) {
-        s = Math.max(s, scene.start);
-        e = Math.min(e, scene.end);
-      }
+      if (scene) { s = Math.max(s, scene.start); e = Math.min(e, scene.end); }
       if (e > s) raw.push({ inSec: s, outSec: e });
     }
     const merged = mergeIntervals(raw);
@@ -892,11 +1095,8 @@
     return { merged, totalSeconds };
   }
 
-  /**
-   * Returns inherited-only intervals (from children) so Timeline can draw them subtly hatched.
-   */
   function getInheritedIntervals(film, entityId) {
-    const descIds = getDescendantIds(film, entityId).filter(id => id !== entityId);
+    const descIds = getAccruingDescendantIds(film, entityId).filter(id => id !== entityId);
     if (!descIds.length) return [];
     const childRaw = film.intervals.filter(iv => descIds.includes(iv.entityId) && iv.outSec > iv.inSec);
     return mergeIntervals(childRaw);
@@ -906,6 +1106,72 @@
     if (selectedSet.has(ent.type)) return true;
     if (ent.type === 'location' && ent.alsoItem && selectedSet.has('item')) return true;
     return false;
+  }
+
+  function sortEntitiesList(film, list, sceneId = null) {
+    const arr = [...list];
+    if (ui.tlSortMode === 'manual') {
+      arr.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.name.localeCompare(b.name));
+    } else {
+      arr.sort((a, b) => {
+        const tb = getEffectiveIntervals(film, b.id, sceneId).totalSeconds;
+        const ta = getEffectiveIntervals(film, a.id, sceneId).totalSeconds;
+        return tb - ta || a.name.localeCompare(b.name);
+      });
+    }
+    return arr;
+  }
+
+  /**
+   * Builds a flat indented tree list of entities respecting both parentId and tempParentId,
+   * sorted at each level by Highest Time or Manual Order.
+   */
+  function buildTreeRows(film, visibleList, sceneId = null) {
+    const visSet = new Set(visibleList.map(e => e.id));
+    const childrenMap = new Map();
+    const roots = [];
+
+    for (const e of visibleList) {
+      const vp = getVisualParentId(e);
+      if (vp && visSet.has(vp) && vp !== e.id) {
+        if (!childrenMap.has(vp)) childrenMap.set(vp, []);
+        childrenMap.get(vp).push(e);
+      } else {
+        roots.push(e);
+      }
+    }
+
+    const result = [];
+    const visited = new Set();
+
+    function walk(nodes, depth) {
+      const sorted = sortEntitiesList(film, nodes, sceneId);
+      for (const n of sorted) {
+        if (visited.has(n.id)) continue;
+        visited.add(n.id);
+        const kids = childrenMap.get(n.id) || [];
+        const hasKids = kids.length > 0;
+        const collapsed = ui.tlCollapsed.has(n.id);
+        result.push({ ent: n, depth, hasKids, collapsed });
+        if (hasKids && !collapsed) walk(kids, depth + 1);
+      }
+    }
+    walk(roots, 0);
+    return result;
+  }
+
+  function swapManualOrder(film, idA, idB) {
+    const a = film.entities.find(e => e.id === idA);
+    const b = film.entities.find(e => e.id === idB);
+    if (!a || !b) return;
+    // Normalize sortOrder first
+    const sorted = [...film.entities].sort((x, y) => (x.sortOrder ?? 0) - (y.sortOrder ?? 0));
+    sorted.forEach((e, idx) => { e.sortOrder = idx; });
+    const tmp = a.sortOrder;
+    a.sortOrder = b.sortOrder;
+    b.sortOrder = tmp;
+    saveState();
+    renderAll();
   }
 
   // ===========================================================================
@@ -939,11 +1205,9 @@
     for (const sc of scenes) {
       const scIvs = film.intervals.filter(iv => iv.outSec > iv.inSec && iv.inSec < sc.end && iv.outSec > sc.start);
       if (!scIvs.length) continue;
-
       if (!scIvs.some(iv => charIds.includes(iv.entityId))) {
         warnings.push({ level: 'warn', title: `Scene ${sc.number} Has No Characters`, detail: `"${sc.title}" has logged intervals, but no Characters, Forms, or Variants.` });
       }
-
       const locMerged = mergeIntervals(
         scIvs.filter(iv => locIds.includes(iv.entityId))
           .map(iv => ({ inSec: Math.max(iv.inSec, sc.start), outSec: Math.min(iv.outSec, sc.end) }))
@@ -963,20 +1227,15 @@
   }
 
   // ===========================================================================
-  // 5. PLAYHEAD & SYNCED TIMER
+  // 5. PLAYHEAD, UNDO & LIVE HUD
   // ===========================================================================
   function setPlayhead(sec) {
     ui.playheadSec = Math.max(0, Math.floor(sec));
-    const r1 = document.getElementById('tlPlayheadReadout');
-    if (r1) r1.textContent = formatTime(ui.playheadSec);
-    const r2 = document.getElementById('logTimerReadout');
-    if (r2) r2.textContent = formatTime(ui.playheadSec);
-    const sl = document.getElementById('tlScrub');
-    if (sl) sl.value = ui.playheadSec;
+    const r1 = document.getElementById('tlPlayheadReadout'); if (r1) r1.textContent = formatTime(ui.playheadSec);
+    const r2 = document.getElementById('logTimerReadout'); if (r2) r2.textContent = formatTime(ui.playheadSec);
+    const sl = document.getElementById('tlScrub'); if (sl) sl.value = ui.playheadSec;
     const vid = document.getElementById('localVideoEl');
-    if (vid && ui.videoUrl && Math.abs(vid.currentTime - ui.playheadSec) > 1.2) {
-      vid.currentTime = ui.playheadSec;
-    }
+    if (vid && ui.videoUrl && Math.abs(vid.currentTime - ui.playheadSec) > 1.2) vid.currentTime = ui.playheadSec;
     updatePlayheadLine();
   }
 
@@ -994,10 +1253,8 @@
         else setPlayhead(ui.playheadSec + 1);
       }, 1000);
     }
-    const b1 = document.getElementById('tlPlayBtn');
-    if (b1) b1.textContent = ui.timerRunning ? '⏸ Pause' : '▶ Play';
-    const b2 = document.getElementById('logPlayBtn');
-    if (b2) b2.textContent = ui.timerRunning ? '⏸ Pause' : '▶ Play';
+    const b1 = document.getElementById('tlPlayBtn'); if (b1) b1.textContent = ui.timerRunning ? '⏸ Pause' : '▶ Play';
+    const b2 = document.getElementById('logPlayBtn'); if (b2) b2.textContent = ui.timerRunning ? '⏸ Pause' : '▶ Play';
   }
 
   function pushUndo(film) {
@@ -1008,12 +1265,10 @@
   function performUndo() {
     if (!ui.undoStack.length) { toast('Nothing to undo.', 'info'); return; }
     const last = ui.undoStack.pop();
-    const film = state.films.find(f => f.id === last.filmId);
-    if (!film) return;
+    const film = activeFilm();
+    if (film.id !== last.filmId) return;
     film.intervals = JSON.parse(last.intervalsJson);
-    if (ui.tlSelectedIvId && !film.intervals.some(iv => iv.id === ui.tlSelectedIvId)) {
-      ui.tlSelectedIvId = null;
-    }
+    if (ui.tlSelectedIvId && !film.intervals.some(iv => iv.id === ui.tlSelectedIvId)) ui.tlSelectedIvId = null;
     saveState(); renderAll();
     toast('Undid last timeline change.');
   }
@@ -1021,8 +1276,6 @@
   function deleteSelectedBar() {
     const film = activeFilm();
     if (!ui.tlSelectedIvId) return;
-    const iv = film.intervals.find(x => x.id === ui.tlSelectedIvId);
-    if (!iv) { ui.tlSelectedIvId = null; return; }
     pushUndo(film);
     film.intervals = film.intervals.filter(x => x.id !== ui.tlSelectedIvId);
     ui.tlSelectedIvId = null;
@@ -1053,14 +1306,12 @@
   function showLiveHud(clientX, clientY, startSec, endSec) {
     const hud = document.getElementById('tlLiveHud');
     if (!hud) return;
-    const s = Math.min(startSec, endSec);
-    const e = Math.max(startSec, endSec);
+    const s = Math.min(startSec, endSec), e = Math.max(startSec, endSec);
     hud.textContent = `Start: ${formatTime(s)}  →  End: ${formatTime(e)}  (Dur: ${formatTime(e - s)})`;
     hud.style.left = `${Math.max(120, Math.min(window.innerWidth - 120, clientX))}px`;
     hud.style.top = `${Math.max(48, clientY)}px`;
     hud.classList.remove('hidden');
   }
-
   function hideLiveHud() {
     const hud = document.getElementById('tlLiveHud');
     if (hud) hud.classList.add('hidden');
@@ -1069,84 +1320,373 @@
   document.addEventListener('keydown', (e) => {
     const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
     if (inField) return;
-
     if (e.code === 'Space' && (ui.activeTab === 'timeline' || ui.activeTab === 'log')) {
-      e.preventDefault();
-      toggleTimer();
-      return;
+      e.preventDefault(); toggleTimer(); return;
     }
     if (ui.activeTab === 'timeline' && (e.key === 'Delete' || e.key === 'Backspace') && ui.tlSelectedIvId) {
-      e.preventDefault();
-      deleteSelectedBar();
-      return;
+      e.preventDefault(); deleteSelectedBar(); return;
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && ui.activeTab === 'timeline') {
-      e.preventDefault();
-      performUndo();
+      e.preventDefault(); performUndo();
     }
   });
 
   // ===========================================================================
-  // 6. SHARED MODALS (FILM, SCENE / TITLE CARD, ENTITY)
+  // 6. MODALS (ENTITY, QUICK NEST, DELETE/MERGE, SCENE, HIERARCHY)
   // ===========================================================================
-  function openFilmModal(existing = null) {
-    const isEdit = !!existing;
-    openModal(isEdit ? `Edit ${existing.title}` : 'Add New Film', `
-      <form id="filmForm" class="flex-col gap-3">
-        <div class="grid-2">
-          <div>
-            <label class="field-label">Film Title</label>
-            <input name="title" required class="w-full" value="${esc(existing?.title || '')}" placeholder="e.g. The Incredible Hulk" />
-          </div>
-          <div>
-            <label class="field-label">Release Year</label>
-            <input name="year" type="number" required class="w-full" value="${esc(existing?.year || 2008)}" />
-          </div>
+  function openQuickNestModal(ent) {
+    const film = activeFilm();
+    const candidates = film.entities.filter(e => e.id !== ent.id && !wouldCreateCycle(film, ent.id, e.id));
+    openModal(`↳ Nest "${ent.name}"`, `
+      <form id="nestForm" class="flex-col gap-3">
+        <div style="font-size:12px;color:var(--ink-3);">
+          Temporarily nest <strong>${esc(ent.name)}</strong> inside any other entity (Character, Group, Location, Item, etc.). You can unnest anytime without losing intervals.
         </div>
-        <div class="grid-3">
-          <div>
-            <label class="field-label">Version</label>
-            <input name="version" class="w-full" value="${esc(existing?.version || 'Disney+')}" />
-          </div>
-          <div>
-            <label class="field-label">Credits Start</label>
-            <input name="creditsStart" class="w-full mono" value="${formatTime(existing?.creditsStart || 6600)}" placeholder="1:57:16" />
-          </div>
-          <div>
-            <label class="field-label">True End</label>
-            <input name="trueEnd" class="w-full mono" value="${formatTime(existing?.trueEnd || 7200)}" placeholder="2:05:42" />
-          </div>
+        <div>
+          <label class="field-label">Nest Inside Entity</label>
+          <select name="tempParentId" class="w-full">
+            <option value="">— None (Unnest) —</option>
+            ${candidates.map(c => {
+              const tm = ENTITY_TYPES.find(t => t.key === c.type);
+              return `<option value="${esc(c.id)}" ${ent.tempParentId === c.id ? 'selected' : ''}>${tm?.emoji || ''} ${esc(c.name)} (${tm?.singular || c.type})</option>`;
+            }).join('')}
+          </select>
         </div>
-        <div class="flex justify-between mt-3">
-          <button type="button" id="cancelFilmBtn" class="btn btn-slate">Cancel</button>
-          <button type="submit" class="btn btn-primary">${isEdit ? 'Save Film' : 'Create Film'}</button>
+        <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;">
+          <input type="checkbox" name="tempAccrue" ${ent.tempAccrue ? 'checked' : ''} />
+          Also accrue ${esc(ent.name)}'s time to this parent (default OFF for visual grouping)
+        </label>
+        <div class="flex justify-between mt-2">
+          <button type="button" id="cancelNestBtn" class="btn btn-slate">Cancel</button>
+          <button type="submit" class="btn btn-primary">Apply Nesting</button>
         </div>
       </form>
     `, () => {
-      document.getElementById('cancelFilmBtn').onclick = closeModal;
-      document.getElementById('filmForm').onsubmit = (e) => {
+      document.getElementById('cancelNestBtn').onclick = closeModal;
+      document.getElementById('nestForm').onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const cs = parseTime(fd.get('creditsStart')) ?? 6600;
-        const te = parseTime(fd.get('trueEnd')) ?? 7200;
-        if (isEdit) {
-          existing.title = fd.get('title').trim();
-          existing.year = parseInt(fd.get('year'), 10) || 2008;
-          existing.version = fd.get('version').trim() || 'Disney+';
-          existing.creditsStart = cs; existing.trueEnd = te;
-        } else {
-          const nf = {
-            id: uid('film'), title: fd.get('title').trim(),
-            year: parseInt(fd.get('year'), 10) || 2008,
-            version: fd.get('version').trim() || 'Disney+',
-            creditsStart: cs, trueEnd: te, scenes: [], entities: [], intervals: []
+        const tp = fd.get('tempParentId') || null;
+        if (tp && wouldCreateCycle(film, ent.id, tp)) {
+          toast('Cannot create a circular nesting loop.', 'err'); return;
+        }
+        ent.tempParentId = tp;
+        ent.tempAccrue = fd.get('tempAccrue') === 'on';
+        if (tp) ui.tlCollapsed.delete(tp);
+        saveState(); closeModal(); renderAll();
+        toast(tp ? `Nested "${ent.name}".` : `Unnested "${ent.name}".`);
+      };
+    });
+  }
+
+  function openDeleteEntityModal(ent) {
+    const film = activeFilm();
+    const ivCount = film.intervals.filter(iv => iv.entityId === ent.id).length;
+    const others = film.entities.filter(e => e.id !== ent.id);
+
+    openModal(`🗑️ Delete "${ent.name}"`, `
+      <div class="flex-col gap-3">
+        <div class="card-dark" style="font-size:13px;">
+          <strong>${esc(ent.name)}</strong> currently has <strong class="mono" style="color:#fcd34d;">${ivCount}</strong> logged interval${ivCount === 1 ? '' : 's'}.
+          Any child entities nested under it will automatically be promoted up one level so nothing is orphaned.
+        </div>
+
+        ${others.length ? `
+          <div class="card-dark flex-col gap-2" style="border-color:rgba(88,166,255,0.4);">
+            <div style="font-size:12px;font-weight:800;color:#79c0ff;">Option 1: Merge Intervals into Another Entity, then Delete</div>
+            <div style="font-size:11px;color:var(--ink-3);">Example: Merge "Ten Rings Camp" into "Ten Rings Cave" before deleting.</div>
+            <select id="mergeTargetSel" class="w-full">
+              ${others.map(o => `<option value="${esc(o.id)}">${esc(o.name)} (${o.type})</option>`).join('')}
+            </select>
+            <button id="mergeAndDelBtn" class="btn btn-sm btn-primary mt-2">🔀 Merge Intervals & Delete "${esc(ent.name)}"</button>
+          </div>
+        ` : ''}
+
+        <div class="card-dark flex-col gap-2" style="border-color:rgba(248,81,73,0.4);">
+          <div style="font-size:12px;font-weight:800;color:#fca5a5;">Option 2: Permanently Delete Entity & Its Intervals</div>
+          <button id="hardDelBtn" class="btn btn-sm btn-danger">🗑️ Delete "${esc(ent.name)}" & ${ivCount} Interval${ivCount === 1 ? '' : 's'}</button>
+        </div>
+
+        <div class="flex justify-between mt-2">
+          <button id="cancelDelEntBtn" class="btn btn-slate w-full">Cancel</button>
+        </div>
+      </div>
+    `, () => {
+      document.getElementById('cancelDelEntBtn').onclick = closeModal;
+
+      const promoteChildren = () => {
+        for (const e of film.entities) {
+          if (e.parentId === ent.id) e.parentId = ent.parentId || null;
+          if (e.tempParentId === ent.id) e.tempParentId = ent.tempParentId || null;
+        }
+      };
+
+      const mergeBtn = document.getElementById('mergeAndDelBtn');
+      if (mergeBtn) {
+        mergeBtn.onclick = () => {
+          const targetId = document.getElementById('mergeTargetSel').value;
+          if (!targetId) return;
+          pushUndo(film);
+          film.intervals.forEach(iv => { if (iv.entityId === ent.id) iv.entityId = targetId; });
+          promoteChildren();
+          film.entities = film.entities.filter(e => e.id !== ent.id);
+          if (ui.tlSelectedEntId === ent.id) ui.tlSelectedEntId = targetId;
+          saveState(); closeModal(); renderAll();
+          const tName = film.entities.find(e => e.id === targetId)?.name || 'target';
+          toast(`Merged into "${tName}" and deleted "${ent.name}".`);
+        };
+      }
+
+      document.getElementById('hardDelBtn').onclick = () => {
+        pushUndo(film);
+        promoteChildren();
+        film.intervals = film.intervals.filter(iv => iv.entityId !== ent.id);
+        film.entities = film.entities.filter(e => e.id !== ent.id);
+        if (ui.tlSelectedEntId === ent.id) ui.tlSelectedEntId = film.entities[0]?.id || null;
+        saveState(); closeModal(); renderAll();
+        toast(`Deleted "${ent.name}".`);
+      };
+    });
+  }
+
+  function openEntityModal({ existing = null, defaultType = 'character', scene = null, addFullInterval = false } = {}) {
+    const film = activeFilm();
+    const isEdit = !!existing;
+    const initType = existing?.type || defaultType;
+    const initColor = existing?.color || PALETTE[film.entities.length % PALETTE.length];
+    let tempAvatar = existing?.avatar || null;
+    const existingLocType = existing?.locationType || 'Location';
+    const isCustomLoc = existing?.type === 'location' && existingLocType && !LOCATION_TYPES.includes(existingLocType);
+    const others = film.entities.filter(e => !existing || (e.id !== existing.id && !wouldCreateCycle(film, existing.id, e.id)));
+
+    openModal(isEdit ? `Edit ${existing.name}` : 'Add New Entity', `
+      <form id="entForm" class="flex-col gap-3">
+        <!-- Profile Picture -->
+        <div class="card-dark flex items-center gap-3">
+          <div id="avPreview">${avatarHtml({ name: existing?.name || 'New', color: initColor, avatar: tempAvatar }, 52)}</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">Profile Picture (Optional)</div>
+            <div style="font-size:11px;color:var(--ink-3);margin:2px 0 6px;">Auto-cropped to 128×128 JPEG for fast offline storage.</div>
+            <div class="flex flex-wrap gap-2">
+              <label class="btn btn-xs btn-amber-soft" style="cursor:pointer;">
+                📷 Upload Photo <input type="file" id="avFileInput" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" id="avRemoveBtn" class="btn btn-xs btn-slate ${tempAvatar ? '' : 'hidden'}">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Entity Type</label>
+            <select name="type" id="entTypeSel" class="w-full">
+              ${ENTITY_TYPES.map(t => `<option value="${t.key}" ${t.key === initType ? 'selected' : ''}>${t.emoji} ${t.singular}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Name</label>
+            <input name="name" id="entNameInp" required class="w-full" value="${esc(existing?.name || '')}" placeholder="e.g. Tony Stark" />
+          </div>
+        </div>
+
+        <div id="entDynamicFields" class="flex-col gap-3"></div>
+
+        <!-- Universal Temporary Nesting -->
+        <div class="card-dark flex-col gap-2">
+          <label class="field-label" style="margin:0;color:#d2a8ff;">↳ Temporary Visual Nesting (Anything in Anything)</label>
+          <select name="tempParentId" class="w-full">
+            <option value="">— None —</option>
+            ${others.map(o => {
+              const tm = ENTITY_TYPES.find(t => t.key === o.type);
+              return `<option value="${esc(o.id)}" ${existing?.tempParentId === o.id ? 'selected' : ''}>${tm?.emoji || ''} ${esc(o.name)} (${tm?.singular || o.type})</option>`;
+            }).join('')}
+          </select>
+          <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;">
+            <input type="checkbox" name="tempAccrue" ${existing?.tempAccrue ? 'checked' : ''} />
+            Also accrue time to this temporary parent (default OFF)
+          </label>
+        </div>
+
+        <div>
+          <label class="field-label">Entity Color</label>
+          <input type="hidden" name="color" id="entColorInp" value="${esc(initColor)}" />
+          <div class="flex flex-wrap gap-2" id="colorSwatches">
+            ${PALETTE.map(hex => `
+              <button type="button" data-hex="${hex}" style="width:26px;height:26px;border-radius:7px;background:${hex};border:2px solid ${hex === initColor ? '#fcd34d' : 'transparent'};cursor:pointer;"></button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-2 mt-2">
+          <div class="flex gap-2">
+            <button type="button" id="cancelEntBtn" class="btn btn-slate">Cancel</button>
+            ${isEdit ? `<button type="button" id="delEntModalBtn" class="btn btn-danger">🗑️ Delete</button>` : ''}
+          </div>
+          <button type="submit" class="btn btn-green">${isEdit ? 'Save Changes' : 'Add Entity'}</button>
+        </div>
+      </form>
+    `, () => {
+      const typeSel = document.getElementById('entTypeSel');
+      const dyn = document.getElementById('entDynamicFields');
+      const nameInp = document.getElementById('entNameInp');
+      const colorInp = document.getElementById('entColorInp');
+      const avPrev = document.getElementById('avPreview');
+      const avRem = document.getElementById('avRemoveBtn');
+
+      const refreshAv = () => {
+        avPrev.innerHTML = avatarHtml({ name: nameInp.value || 'New', color: colorInp.value, avatar: tempAvatar }, 52);
+        avRem.classList.toggle('hidden', !tempAvatar);
+      };
+      nameInp.oninput = refreshAv;
+
+      document.getElementById('avFileInput').onchange = async (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        try { tempAvatar = await cropAvatarFile(f); refreshAv(); toast('Photo ready.'); }
+        catch (err) { toast(err.message, 'err'); }
+      };
+      avRem.onclick = () => { tempAvatar = null; document.getElementById('avFileInput').value = ''; refreshAv(); };
+
+      function renderDyn() {
+        const t = typeSel.value;
+        if (t === 'location') {
+          const locs = others.filter(e => e.type === 'location');
+          const initialLocType = isCustomLoc ? '__custom__' : existingLocType;
+          const initialParentId = existing?.parentId || '';
+          dyn.innerHTML = `
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Location Type</label>
+                <select name="locTypePreset" id="locTypeSel" class="w-full">
+                  ${LOCATION_TYPES.map(lt => `<option value="${esc(lt)}" ${existingLocType === lt ? 'selected' : ''}>${esc(lt)}</option>`).join('')}
+                  <option value="__custom__" ${isCustomLoc ? 'selected' : ''}>Custom...</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Parent Location (Auto-Rolls Up)</label>
+                <select name="parentId" id="locParentSel" class="w-full">
+                  ${buildParentLocationOptions(locs, initialLocType, initialParentId)}
+                </select>
+              </div>
+            </div>
+            <div id="customLocWrap" class="${isCustomLoc ? '' : 'hidden'}">
+              <label class="field-label">Custom Location Type</label>
+              <input name="locTypeCustom" class="w-full" value="${esc(isCustomLoc ? existingLocType : '')}" placeholder="e.g. Dimension, Space Station..." />
+            </div>
+            <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;">
+              <input type="checkbox" name="alsoItem" id="alsoItemChk" ${existing?.alsoItem ? 'checked' : ''} />
+              Also count as Item (e.g., The Valkyrie)
+            </label>
+            <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;">
+              <input type="checkbox" name="hideInSimple" id="hideSimpleChk" ${existing ? (existing.hideInSimple ? 'checked' : '') : ''} />
+              Hide in simple Leaderboard view (auto-checked for Universe & Planet)
+            </label>
+          `;
+          const ltSel = document.getElementById('locTypeSel');
+          const parentSel = document.getElementById('locParentSel');
+          const syncLocChecks = (isUserChange = false) => {
+            const v = ltSel.value;
+            const currentParent = isUserChange ? parentSel.value : initialParentId;
+            parentSel.innerHTML = buildParentLocationOptions(locs, v, currentParent);
+            parentSel.value = currentParent;
+            document.getElementById('customLocWrap').classList.toggle('hidden', v !== '__custom__');
+            if (!isEdit) {
+              document.getElementById('alsoItemChk').checked = (v === 'Vehicle');
+              document.getElementById('hideSimpleChk').checked = (v === 'Universe' || v === 'Planet');
+            }
           };
-          state.films.push(nf);
-          state.activeFilmId = nf.id;
-          state.activeSceneId = null;
+          ltSel.onchange = () => syncLocChecks(true);
+          syncLocChecks(false);
+        } else if (t === 'form' || t === 'variant') {
+          const parents = others.filter(e => e.type === 'character' || e.type === 'variant');
+          dyn.innerHTML = `
+            <div>
+              <label class="field-label">Parent Character (Auto-Rolls Up)</label>
+              <select name="parentId" class="w-full">
+                <option value="">— None —</option>
+                ${parents.map(p => `<option value="${esc(p.id)}" ${existing?.parentId === p.id ? 'selected' : ''}>${esc(p.name)} (${p.type})</option>`).join('')}
+              </select>
+            </div>
+          `;
+        } else if (t === 'song') {
+          dyn.innerHTML = `
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Artist / Composer</label>
+                <input name="artist" class="w-full" value="${esc(existing?.artist || '')}" placeholder="e.g. AC/DC" />
+              </div>
+              <div>
+                <label class="field-label">Music Type</label>
+                <select name="diegetic" class="w-full">
+                  <option value="non-diegetic" ${existing?.diegetic !== 'diegetic' ? 'selected' : ''}>Non-diegetic</option>
+                  <option value="diegetic" ${existing?.diegetic === 'diegetic' ? 'selected' : ''}>Diegetic</option>
+                </select>
+              </div>
+            </div>
+          `;
+        } else {
+          dyn.innerHTML = '';
+        }
+      }
+      typeSel.onchange = renderDyn; renderDyn();
+
+      document.querySelectorAll('#colorSwatches [data-hex]').forEach(btn => {
+        btn.onclick = () => {
+          colorInp.value = btn.dataset.hex;
+          document.querySelectorAll('#colorSwatches [data-hex]').forEach(b => b.style.borderColor = 'transparent');
+          btn.style.borderColor = '#fcd34d';
+          refreshAv();
+        };
+      });
+
+      document.getElementById('cancelEntBtn').onclick = closeModal;
+      const delBtn = document.getElementById('delEntModalBtn');
+      if (delBtn) delBtn.onclick = () => openDeleteEntityModal(existing);
+
+      document.getElementById('entForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const type = fd.get('type');
+        let locType = '';
+        if (type === 'location') {
+          const p = fd.get('locTypePreset');
+          locType = p === '__custom__' ? (fd.get('locTypeCustom') || 'Location').trim() : p;
+        }
+        const newParent = fd.get('parentId') || null;
+        const newTempParent = fd.get('tempParentId') || null;
+        if (isEdit) {
+          existing.name = fd.get('name').trim();
+          existing.type = type;
+          existing.color = fd.get('color') || initColor;
+          existing.parentId = newParent;
+          existing.tempParentId = newTempParent;
+          existing.tempAccrue = fd.get('tempAccrue') === 'on';
+          existing.avatar = tempAvatar;
+          existing.locationType = locType;
+          existing.alsoItem = fd.get('alsoItem') === 'on';
+          existing.hideInSimple = fd.get('hideInSimple') === 'on';
+          existing.artist = (fd.get('artist') || '').trim();
+          existing.diegetic = fd.get('diegetic') || 'non-diegetic';
+        } else {
+          const ne = {
+            id: uid('ent'), type, name: fd.get('name').trim(),
+            color: fd.get('color') || initColor,
+            parentId: newParent, tempParentId: newTempParent,
+            tempAccrue: fd.get('tempAccrue') === 'on',
+            sortOrder: film.entities.length,
+            avatar: tempAvatar, locationType: locType,
+            alsoItem: fd.get('alsoItem') === 'on',
+            hideInSimple: fd.get('hideInSimple') === 'on',
+            artist: (fd.get('artist') || '').trim(),
+            diegetic: fd.get('diegetic') || 'non-diegetic'
+          };
+          film.entities.push(ne);
+          ui.tlSelectedEntId = ne.id;
+          if (addFullInterval && scene) {
+            film.intervals.push({ id: uid('iv'), sceneId: scene.id, entityId: ne.id, inSec: scene.start, outSec: scene.end });
+          }
         }
         saveState(); closeModal(); renderAll();
-        toast(isEdit ? 'Film updated.' : 'Film added.');
+        toast(isEdit ? 'Entity updated.' : 'Entity added.');
       };
     });
   }
@@ -1194,7 +1734,7 @@
             <input name="end" id="scEndInput" required class="w-full mono" value="${formatTime(initEnd)}" />
           </div>
         </div>
-        <div id="scLiveSummary" class="card-dark mono" style="padding:10px 12px;font-size:12px;font-weight:700;color:#FCD34D;border-color:rgba(245,158,11,0.45);text-align:center;">
+        <div id="scLiveSummary" class="card-dark mono" style="padding:10px;font-size:12px;font-weight:700;color:#fcd34d;border-color:rgba(245,158,11,0.45);text-align:center;">
           Start: ${formatTime(initStart)} → End: ${formatTime(initEnd)} • ${initType === 'titlecard' ? '0:00 gap' : `Duration: ${formatTime(Math.max(0, initEnd - initStart))}`}
         </div>
         <div>
@@ -1207,21 +1747,14 @@
         </div>
       </form>
     `, () => {
-      const updateSceneLiveSummary = () => {
+      const updateSummary = () => {
         const k = document.getElementById('scTypeInput').value;
         const s = parseTime(document.getElementById('scStartInput').value);
         const en = parseTime(document.getElementById('scEndInput').value);
         const box = document.getElementById('scLiveSummary');
-        if (s == null || en == null) {
-          box.textContent = 'Enter valid M:SS or H:MM:SS timestamps';
-          box.style.color = '#FCA5A5';
-        } else if (en <= s) {
-          box.textContent = `Start: ${formatTime(s)} → End: ${formatTime(en)} • End must be after Start`;
-          box.style.color = '#FCA5A5';
-        } else {
-          box.textContent = `Start: ${formatTime(s)} → End: ${formatTime(en)}  •  ${k === 'titlecard' ? '0:00 gap' : `Duration: ${formatTime(en - s)}`}`;
-          box.style.color = '#FCD34D';
-        }
+        if (s == null || en == null) { box.textContent = 'Enter valid M:SS or H:MM:SS timestamps'; box.style.color = '#fca5a5'; }
+        else if (en <= s) { box.textContent = `Start: ${formatTime(s)} → End: ${formatTime(en)} • End must be after Start`; box.style.color = '#fca5a5'; }
+        else { box.textContent = `Start: ${formatTime(s)} → End: ${formatTime(en)}  •  ${k === 'titlecard' ? '0:00 gap' : `Duration: ${formatTime(en - s)}`}`; box.style.color = '#fcd34d'; }
       };
       const setKind = (k) => {
         document.getElementById('scTypeInput').value = k;
@@ -1229,14 +1762,14 @@
         document.getElementById('kindTcBtn').className = `btn w-full ${k === 'titlecard' ? 'btn-primary' : 'btn-outline'}`;
         document.getElementById('scNumWrap').classList.toggle('hidden', k === 'titlecard');
         document.getElementById('scTitleWrap').style.gridColumn = k === 'titlecard' ? 'span 2' : '';
-        updateSceneLiveSummary();
+        updateSummary();
       };
       document.getElementById('kindSceneBtn').onclick = () => setKind('scene');
       document.getElementById('kindTcBtn').onclick = () => setKind('titlecard');
-      document.getElementById('scStartInput').oninput = updateSceneLiveSummary;
-      document.getElementById('scEndInput').oninput = updateSceneLiveSummary;
-      document.getElementById('usePhStart').onclick = () => { document.getElementById('scStartInput').value = formatTime(ui.playheadSec); updateSceneLiveSummary(); };
-      document.getElementById('usePhEnd').onclick = () => { document.getElementById('scEndInput').value = formatTime(ui.playheadSec); updateSceneLiveSummary(); };
+      document.getElementById('scStartInput').oninput = updateSummary;
+      document.getElementById('scEndInput').oninput = updateSummary;
+      document.getElementById('usePhStart').onclick = () => { document.getElementById('scStartInput').value = formatTime(ui.playheadSec); updateSummary(); };
+      document.getElementById('usePhEnd').onclick = () => { document.getElementById('scEndInput').value = formatTime(ui.playheadSec); updateSummary(); };
       document.getElementById('cancelScBtn').onclick = closeModal;
       document.getElementById('sceneForm').onsubmit = (e) => {
         e.preventDefault();
@@ -1244,10 +1777,7 @@
         const type = fd.get('scType');
         const start = parseTime(fd.get('start'));
         const end = parseTime(fd.get('end'));
-        if (start == null || end == null || end <= start) {
-          toast('End time must be after Start time (M:SS).', 'err');
-          return;
-        }
+        if (start == null || end == null || end <= start) { toast('End time must be after Start time.', 'err'); return; }
         if (isEdit) {
           existing.type = type;
           existing.number = type === 'scene' ? (parseInt(fd.get('number'), 10) || nextNum) : null;
@@ -1258,8 +1788,8 @@
           const ns = {
             id: uid('sc'), type,
             number: type === 'scene' ? (parseInt(fd.get('number'), 10) || nextNum) : null,
-            title: fd.get('title').trim(),
-            start, end, assumptions: fd.get('assumptions').trim()
+            title: fd.get('title').trim(), start, end,
+            assumptions: fd.get('assumptions').trim()
           };
           film.scenes.push(ns);
           if (type === 'scene') state.activeSceneId = ns.id;
@@ -1271,241 +1801,99 @@
     });
   }
 
-  function openEntityModal({ existing = null, defaultType = 'character', scene = null, addFullInterval = false } = {}) {
-    const film = activeFilm();
+  function openFilmModal(existing = null) {
+    const ph = activePhase();
     const isEdit = !!existing;
-    const initType = existing?.type || defaultType;
-    const initColor = existing?.color || PALETTE[film.entities.length % PALETTE.length];
-    let tempAvatar = existing?.avatar || null;
-    const existingLocType = existing?.locationType || 'Location';
-    const isCustomLoc = existing?.type === 'location' && existingLocType && !LOCATION_TYPES.includes(existingLocType);
-
-    openModal(isEdit ? `Edit ${existing.name}` : 'Add New Entity', `
-      <form id="entForm" class="flex-col gap-3">
-        <!-- Profile Picture Upload -->
-        <div class="card-dark flex items-center gap-3">
-          <div id="avPreview">${avatarHtml({ name: existing?.name || 'New', color: initColor, avatar: tempAvatar }, 56)}</div>
-          <div style="flex:1;">
-            <div style="font-size:13px;font-weight:700;">Profile Picture (Optional)</div>
-            <div style="font-size:11px;color:var(--ink-3);margin:2px 0 8px;">Auto-cropped to 128×128 JPEG for fast offline storage.</div>
-            <div class="flex flex-wrap gap-2">
-              <label class="btn btn-xs btn-amber-soft" style="cursor:pointer;">
-                📷 Upload Photo
-                <input type="file" id="avFileInput" accept="image/*" class="hidden" />
-              </label>
-              <button type="button" id="avRemoveBtn" class="btn btn-xs btn-slate ${tempAvatar ? '' : 'hidden'}">Remove</button>
-            </div>
-          </div>
-        </div>
-
+    openModal(isEdit ? `Edit ${existing.title}` : `Add Film to ${ph.name}`, `
+      <form id="filmForm" class="flex-col gap-3">
         <div class="grid-2">
           <div>
-            <label class="field-label">Entity Type</label>
-            <select name="type" id="entTypeSel" class="w-full">
-              ${ENTITY_TYPES.map(t => `<option value="${t.key}" ${t.key === initType ? 'selected' : ''}>${t.emoji} ${t.singular}</option>`).join('')}
-            </select>
+            <label class="field-label">Film / Show Title</label>
+            <input name="title" required class="w-full" value="${esc(existing?.title || '')}" placeholder="e.g. The Incredible Hulk" />
           </div>
           <div>
-            <label class="field-label">Name</label>
-            <input name="name" id="entNameInp" required class="w-full" value="${esc(existing?.name || '')}" placeholder="e.g. Tony Stark" />
+            <label class="field-label">Release Year</label>
+            <input name="year" type="number" required class="w-full" value="${esc(existing?.year || 2008)}" />
           </div>
         </div>
-
-        <div id="entDynamicFields" class="flex-col gap-3"></div>
-
-        <div>
-          <label class="field-label">Entity Color</label>
-          <input type="hidden" name="color" id="entColorInp" value="${esc(initColor)}" />
-          <div class="flex flex-wrap gap-2" id="colorSwatches">
-            ${PALETTE.map(hex => `
-              <button type="button" data-hex="${hex}" style="width:28px;height:28px;border-radius:8px;background:${hex};border:2px solid ${hex === initColor ? '#FCD34D' : 'transparent'};cursor:pointer;"></button>
-            `).join('')}
+        <div class="grid-3">
+          <div>
+            <label class="field-label">Version</label>
+            <input name="version" class="w-full" value="${esc(existing?.version || 'Disney+')}" />
+          </div>
+          <div>
+            <label class="field-label">Credits Start</label>
+            <input name="creditsStart" class="w-full mono" value="${formatTime(existing?.creditsStart || 6600)}" />
+          </div>
+          <div>
+            <label class="field-label">True End</label>
+            <input name="trueEnd" class="w-full mono" value="${formatTime(existing?.trueEnd || 7200)}" />
           </div>
         </div>
-
-        <div class="flex justify-between mt-2">
-          <button type="button" id="cancelEntBtn" class="btn btn-slate">Cancel</button>
-          <button type="submit" class="btn btn-green">${isEdit ? 'Save Changes' : 'Add Entity'}</button>
+        <div class="flex justify-between mt-3">
+          <button type="button" id="cancelFilmBtn" class="btn btn-slate">Cancel</button>
+          <button type="submit" class="btn btn-primary">${isEdit ? 'Save Film' : 'Create Film'}</button>
         </div>
       </form>
     `, () => {
-      const typeSel = document.getElementById('entTypeSel');
-      const dyn = document.getElementById('entDynamicFields');
-      const nameInp = document.getElementById('entNameInp');
-      const colorInp = document.getElementById('entColorInp');
-      const avPrev = document.getElementById('avPreview');
-      const avRem = document.getElementById('avRemoveBtn');
-
-      const refreshAv = () => {
-        avPrev.innerHTML = avatarHtml({ name: nameInp.value || 'New', color: colorInp.value, avatar: tempAvatar }, 56);
-        avRem.classList.toggle('hidden', !tempAvatar);
-      };
-      nameInp.oninput = refreshAv;
-
-      document.getElementById('avFileInput').onchange = async (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        try {
-          tempAvatar = await cropAvatarFile(f);
-          refreshAv();
-          toast('Photo ready.');
-        } catch (err) { toast(err.message, 'err'); }
-      };
-      avRem.onclick = () => { tempAvatar = null; document.getElementById('avFileInput').value = ''; refreshAv(); };
-
-      function renderDyn() {
-        const t = typeSel.value;
-        const others = film.entities.filter(e => !existing || e.id !== existing.id);
-
-        if (t === 'location') {
-          const locs = others.filter(e => e.type === 'location');
-          dyn.innerHTML = `
-            <div class="grid-2">
-              <div>
-                <label class="field-label">Location Type</label>
-                <select name="locTypePreset" id="locTypeSel" class="w-full">
-                  ${LOCATION_TYPES.map(lt => `<option value="${esc(lt)}" ${existingLocType === lt ? 'selected' : ''}>${esc(lt)}</option>`).join('')}
-                  <option value="__custom__" ${isCustomLoc ? 'selected' : ''}>Custom...</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label">Parent Location (Auto-Rolls Up)</label>
-                <select name="parentId" class="w-full">
-                  <option value="">— Top-Level (No Parent) —</option>
-                  ${locs.map(l => `<option value="${esc(l.id)}" ${existing?.parentId === l.id ? 'selected' : ''}>${esc(l.name)} (${esc(l.locationType || 'Location')})</option>`).join('')}
-                </select>
-              </div>
-            </div>
-            <div id="customLocWrap" class="${isCustomLoc ? '' : 'hidden'}">
-              <label class="field-label">Custom Location Type</label>
-              <input name="locTypeCustom" class="w-full" value="${esc(isCustomLoc ? existingLocType : '')}" placeholder="e.g. Dimension, Space Station..." />
-            </div>
-            <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;">
-              <input type="checkbox" name="alsoItem" id="alsoItemChk" ${existing?.alsoItem ? 'checked' : ''} />
-              Also count as Item (e.g., The Valkyrie — appears in both Locations & Items)
-            </label>
-            <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;">
-              <input type="checkbox" name="hideInSimple" id="hideSimpleChk" ${existing ? (existing.hideInSimple ? 'checked' : '') : ''} />
-              Hide in simple Leaderboard view (auto-checked for Universe & Planet)
-            </label>
-          `;
-          const ltSel = document.getElementById('locTypeSel');
-          const syncLocChecks = () => {
-            const v = ltSel.value;
-            document.getElementById('customLocWrap').classList.toggle('hidden', v !== '__custom__');
-            if (!isEdit) {
-              document.getElementById('alsoItemChk').checked = (v === 'Vehicle');
-              document.getElementById('hideSimpleChk').checked = (v === 'Universe' || v === 'Planet');
-            }
-          };
-          ltSel.onchange = syncLocChecks;
-          syncLocChecks();
-        } else if (t === 'form') {
-          const parents = others.filter(e => e.type === 'character' || e.type === 'variant');
-          dyn.innerHTML = `
-            <div>
-              <label class="field-label">Parent Character or Variant (Auto-Rolls Up)</label>
-              <select name="parentId" class="w-full">
-                <option value="">— Select Parent —</option>
-                ${parents.map(p => `<option value="${esc(p.id)}" ${existing?.parentId === p.id ? 'selected' : ''}>${esc(p.name)} (${p.type})</option>`).join('')}
-              </select>
-            </div>
-          `;
-        } else if (t === 'variant') {
-          const chars = others.filter(e => e.type === 'character');
-          dyn.innerHTML = `
-            <div>
-              <label class="field-label">Parent Character (Optional — Auto-Rolls Up)</label>
-              <select name="parentId" class="w-full">
-                <option value="">— Independent Variant —</option>
-                ${chars.map(c => `<option value="${esc(c.id)}" ${existing?.parentId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
-              </select>
-            </div>
-          `;
-        } else if (t === 'song') {
-          dyn.innerHTML = `
-            <div class="grid-2">
-              <div>
-                <label class="field-label">Artist / Composer</label>
-                <input name="artist" class="w-full" value="${esc(existing?.artist || '')}" placeholder="e.g. AC/DC or Ramin Djawadi" />
-              </div>
-              <div>
-                <label class="field-label">Music Type</label>
-                <select name="diegetic" class="w-full">
-                  <option value="non-diegetic" ${existing?.diegetic !== 'diegetic' ? 'selected' : ''}>Non-diegetic</option>
-                  <option value="diegetic" ${existing?.diegetic === 'diegetic' ? 'selected' : ''}>Diegetic</option>
-                </select>
-              </div>
-            </div>
-          `;
-        } else {
-          dyn.innerHTML = '';
-        }
-      }
-      typeSel.onchange = renderDyn;
-      renderDyn();
-
-      document.querySelectorAll('#colorSwatches [data-hex]').forEach(btn => {
-        btn.onclick = () => {
-          colorInp.value = btn.dataset.hex;
-          document.querySelectorAll('#colorSwatches [data-hex]').forEach(b => b.style.borderColor = 'transparent');
-          btn.style.borderColor = '#FCD34D';
-          refreshAv();
-        };
-      });
-
-      document.getElementById('cancelEntBtn').onclick = closeModal;
-      document.getElementById('entForm').onsubmit = (e) => {
+      document.getElementById('cancelFilmBtn').onclick = closeModal;
+      document.getElementById('filmForm').onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const type = fd.get('type');
-        let locType = '';
-        if (type === 'location') {
-          const p = fd.get('locTypePreset');
-          locType = p === '__custom__' ? (fd.get('locTypeCustom') || 'Location').trim() : p;
-        }
+        const cs = parseTime(fd.get('creditsStart')) ?? 6600;
+        const te = parseTime(fd.get('trueEnd')) ?? 7200;
         if (isEdit) {
-          existing.name = fd.get('name').trim();
-          existing.type = type;
-          existing.color = fd.get('color') || initColor;
-          existing.parentId = fd.get('parentId') || null;
-          existing.avatar = tempAvatar;
-          existing.locationType = locType;
-          existing.alsoItem = fd.get('alsoItem') === 'on';
-          existing.hideInSimple = fd.get('hideInSimple') === 'on';
-          existing.artist = (fd.get('artist') || '').trim();
-          existing.diegetic = fd.get('diegetic') || 'non-diegetic';
+          existing.title = fd.get('title').trim();
+          existing.year = parseInt(fd.get('year'), 10) || 2008;
+          existing.version = fd.get('version').trim() || 'Disney+';
+          existing.creditsStart = cs; existing.trueEnd = te;
         } else {
-          const ne = {
-            id: uid('ent'), type, name: fd.get('name').trim(),
-            color: fd.get('color') || initColor,
-            parentId: fd.get('parentId') || null,
-            avatar: tempAvatar,
-            locationType: locType,
-            alsoItem: fd.get('alsoItem') === 'on',
-            hideInSimple: fd.get('hideInSimple') === 'on',
-            artist: (fd.get('artist') || '').trim(),
-            diegetic: fd.get('diegetic') || 'non-diegetic'
+          const nf = {
+            id: uid('film'), title: fd.get('title').trim(),
+            year: parseInt(fd.get('year'), 10) || 2008,
+            version: fd.get('version').trim() || 'Disney+',
+            creditsStart: cs, trueEnd: te, scenes: [], entities: [], intervals: []
           };
-          film.entities.push(ne);
-          ui.tlSelectedEntId = ne.id;
-          if (addFullInterval && scene) {
-            film.intervals.push({ id: uid('iv'), sceneId: scene.id, entityId: ne.id, inSec: scene.start, outSec: scene.end });
-          }
+          ph.films.push(nf);
+          state.activeFilmId = nf.id;
+          state.activeSceneId = null;
         }
         saveState(); closeModal(); renderAll();
-        toast(isEdit ? 'Entity updated.' : 'Entity added.');
+        toast(isEdit ? 'Film updated.' : 'Film added.');
+      };
+    });
+  }
+
+  function openNameModal({ title, label, value = '', placeholder = '', onSave }) {
+    openModal(title, `
+      <form id="nameForm" class="flex-col gap-3">
+        <div>
+          <label class="field-label">${esc(label)}</label>
+          <input name="val" required class="w-full" value="${esc(value)}" placeholder="${esc(placeholder)}" />
+        </div>
+        <div class="flex justify-between mt-2">
+          <button type="button" id="cancelNameBtn" class="btn btn-slate">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    `, () => {
+      document.getElementById('cancelNameBtn').onclick = closeModal;
+      document.getElementById('nameForm').onsubmit = (e) => {
+        e.preventDefault();
+        const v = new FormData(e.target).get('val').trim();
+        if (!v) return;
+        onSave(v);
+        saveState(); closeModal(); renderAll();
       };
     });
   }
 
   // ===========================================================================
-  // 7. TAB 1: 📊 TIMELINE (PER-SECOND INTERACTIVE GRAPH)
+  // 7. TAB 1: 📊 TIMELINE (NO SNAP-BACK, SORTING, UNIVERSAL NESTING, EDIT SCENE)
   // ===========================================================================
   function getFocusedScene(film) {
     if (!ui.tlScope.startsWith('scene:')) return null;
-    const id = ui.tlScope.slice(6);
-    return film.scenes.find(s => s.id === id && s.type === 'scene') || null;
+    return film.scenes.find(s => s.id === ui.tlScope.slice(6) && s.type === 'scene') || null;
   }
 
   function setTimelineScope(film, newScope) {
@@ -1513,17 +1901,14 @@
     const focused = getFocusedScene(film);
     if (focused) {
       state.activeSceneId = focused.id;
-      if (ui.playheadSec < focused.start || ui.playheadSec > focused.end) {
-        ui.playheadSec = focused.start;
-      }
-      // Auto-fit zoom nicely to viewport width for single-scene focus
-      const availW = Math.max(480, Math.min(window.innerWidth - 340, 1050));
+      if (ui.playheadSec < focused.start || ui.playheadSec > focused.end) ui.playheadSec = focused.start;
+      const availW = Math.max(480, Math.min(window.innerWidth - 380, 1020));
       const dur = Math.max(10, focused.end - focused.start);
       ui.tlZoom = Math.max(1, Math.min(12, Math.round((availW / dur) * 2) / 2));
     } else if (newScope === 'full') {
       ui.tlZoom = Math.min(ui.tlZoom, 2);
     }
-    renderTimelineTab();
+    renderTimelineTab(false);
   }
 
   function timelineBounds(film) {
@@ -1543,11 +1928,17 @@
     line.style.left = `${Math.max(0, (ui.playheadSec - bounds.start) * ui.tlZoom)}px`;
   }
 
-  function renderTimelineTab() {
+  function renderTimelineTab(preserveScroll = true) {
+    // CRITICAL BUGFIX: Capture scroll position BEFORE replacing DOM
+    const prevScrollEl = document.getElementById('tlScrollWrap');
+    const savedScrollLeft = preserveScroll && prevScrollEl ? prevScrollEl.scrollLeft : null;
+    const savedScrollTop = preserveScroll && prevScrollEl ? prevScrollEl.scrollTop : null;
+
     const film = activeFilm();
     const container = document.getElementById('tab-timeline');
     const bounds = timelineBounds(film);
     const focusedScene = bounds.focusedScene;
+    const scFilterId = focusedScene ? focusedScene.id : null;
     const px = ui.tlZoom;
     const totalW = Math.max(660, Math.round((bounds.end - bounds.start) * px));
     const scenesOnly = film.scenes.filter(s => s.type === 'scene');
@@ -1555,27 +1946,22 @@
     const allTypesOn = ALL_TYPE_KEYS.every(k => ui.tlTypes.has(k));
     const locVisible = ui.tlTypes.has('location');
     const q = ui.tlSearch.trim().toLowerCase();
+    const hasTempNested = film.entities.some(e => e.tempParentId);
 
-    // Build grouped rows
-    const groups = [];
-    const visibleEntities = [];
-    for (const tm of ENTITY_TYPES) {
-      if (!ui.tlTypes.has(tm.key)) continue;
-      const list = film.entities.filter(e => {
-        const inGroup = (e.type === tm.key) || (tm.key === 'item' && e.type === 'location' && e.alsoItem);
-        if (!inGroup) return false;
-        if (tm.key === 'location' && !ui.tlLocTypes.has('__ALL__') && !ui.tlLocTypes.has(e.locationType || 'Location')) return false;
-        if (q && !e.name.toLowerCase().includes(q)) return false;
-        if (focusedScene && ui.tlOnlyPresent) {
-          if (getEffectiveIntervals(film, e.id, focusedScene.id).totalSeconds <= 0) return false;
-        }
-        return true;
-      });
-      if (list.length) {
-        groups.push({ meta: tm, items: list });
-        list.forEach(e => visibleEntities.push(e));
+    // Filter visible entities
+    const visibleList = film.entities.filter(e => {
+      if (!matchesTypeSelection(e, ui.tlTypes)) return false;
+      if (e.type === 'location' && !ui.tlLocTypes.has('__ALL__') && !ui.tlLocTypes.has(e.locationType || 'Location')) return false;
+      if (q && !e.name.toLowerCase().includes(q)) return false;
+      if (focusedScene && ui.tlOnlyPresent) {
+        if (getEffectiveIntervals(film, e.id, focusedScene.id).totalSeconds <= 0) return false;
       }
-    }
+      return true;
+    });
+
+    // Build unified indented tree (supports cross-type temporary nesting!)
+    const treeRows = buildTreeRows(film, visibleList, scFilterId);
+    const visibleEntities = treeRows.map(r => r.ent);
 
     if (visibleEntities.length && !visibleEntities.some(e => e.id === ui.tlSelectedEntId)) {
       ui.tlSelectedEntId = visibleEntities[0].id;
@@ -1590,7 +1976,7 @@
 
     container.innerHTML = `
       <div class="flex-col gap-3">
-        <!-- Multi-Select Entity Type Filter Bar -->
+        <!-- Multi-Select Entity Type Filter & Quick Actions -->
         <div class="card flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1">
@@ -1602,17 +1988,16 @@
               }).join('')}
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <input id="tlSearchInp" type="text" value="${esc(ui.tlSearch)}" placeholder="Search tracks..." style="width:155px;" />
-              <button id="tlQuickAddEntBtn" class="btn btn-sm btn-green">+ Quick Add Entity</button>
+              <input id="tlSearchInp" type="text" value="${esc(ui.tlSearch)}" placeholder="Search tracks..." style="width:150px;" />
+              <button id="tlQuickAddEntBtn" class="btn btn-sm btn-green">+ Add Entity</button>
               <button id="tlAddSceneBtn" class="btn btn-sm btn-primary">+ Add Scene / Title Card</button>
             </div>
           </div>
 
-          <!-- Secondary Location Type Multi-Select Bar -->
           ${locVisible ? `
             <div class="flex flex-wrap items-center gap-1" style="border-top:1px solid var(--border-soft);padding-top:10px;">
               <span style="font-size:11px;font-weight:700;color:var(--ink-3);margin-right:4px;">📍 LOCATION TYPE:</span>
-              <button data-tl-lt="__ALL__" class="pill pill-sub ${ui.tlLocTypes.has('__ALL__') ? 'active' : ''}">All Location Types</button>
+              <button data-tl-lt="__ALL__" class="pill pill-sub ${ui.tlLocTypes.has('__ALL__') ? 'active' : ''}">All</button>
               ${LOCATION_TYPES.map(lt => `
                 <button data-tl-lt="${esc(lt)}" class="pill pill-sub ${!ui.tlLocTypes.has('__ALL__') && ui.tlLocTypes.has(lt) ? 'active' : ''}">${esc(lt)}</button>
               `).join('')}
@@ -1620,59 +2005,65 @@
           ` : ''}
         </div>
 
-        <!-- Timeline Scope & Selection Toolbar -->
-        <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:12px 16px;">
+        <!-- Scope, Inline Edit Scene, Sort Switch & Tools -->
+        <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:11px 14px;">
           <div class="flex flex-wrap items-center gap-2">
             <span style="font-size:11px;font-weight:800;color:var(--ink-3);text-transform:uppercase;">Scope:</span>
-            <button id="tlPrevScBtn" class="btn btn-xs btn-outline" title="Previous Scene" ${!scenesOnly.length ? 'disabled' : ''}>◀</button>
-            <select id="tlScopeSel" style="padding:7px 10px;font-size:12px;max-width:300px;font-weight:700;">
+            <button id="tlPrevScBtn" class="btn btn-xs btn-outline" ${!scenesOnly.length ? 'disabled' : ''}>◀</button>
+            <select id="tlScopeSel" style="padding:6px 9px;font-size:12px;max-width:270px;font-weight:700;">
               <option value="full" ${ui.tlScope === 'full' ? 'selected' : ''}>Full Film (0:00 – ${formatTime(film.trueEnd)})</option>
               <option value="logged" ${ui.tlScope === 'logged' ? 'selected' : ''}>Logged Range</option>
               ${scenesOnly.map(s => `<option value="scene:${esc(s.id)}" ${ui.tlScope === `scene:${s.id}` ? 'selected' : ''}>Scene ${s.number} — ${esc(s.title)} (${formatTime(s.start)}–${formatTime(s.end)})</option>`).join('')}
             </select>
-            <button id="tlNextScBtn" class="btn btn-xs btn-outline" title="Next Scene" ${!scenesOnly.length ? 'disabled' : ''}>▶</button>
+            <button id="tlNextScBtn" class="btn btn-xs btn-outline" ${!scenesOnly.length ? 'disabled' : ''}>▶</button>
+            <button id="tlEditActiveScBtn" class="btn btn-xs btn-amber-soft" title="Edit Scene title, start & end time" ${!scenesOnly.length ? 'disabled' : ''}>✏️ Edit Scene</button>
             ${focusedScene ? `
               <button id="tlOnlyPresBtn" class="pill pill-sub ${ui.tlOnlyPresent ? 'active' : ''}">
-                ${ui.tlOnlyPresent ? '👁️ Only present in scene' : '👁️ Show all entities'}
+                ${ui.tlOnlyPresent ? '👁️ Present only' : '👁️ All entities'}
               </button>
             ` : ''}
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="tlSplitSelBtn" class="btn btn-sm btn-outline" title="Split selected bar at playhead">✂️ Split Selected</button>
-            ${selIv ? `<button id="tlDelSelBtn" class="btn btn-sm btn-danger" title="Or press Delete / Backspace">🗑️ Delete Selected</button>` : ''}
-            <button id="tlUndoBtn" class="btn btn-sm btn-slate" ${!ui.undoStack.length ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>↩️ Undo</button>
+            <!-- Sort Toggle Switch -->
+            <div class="seg-switch" title="Sort entities by Highest Time or Manual Order">
+              <button id="sortTimeBtn" class="seg-btn ${ui.tlSortMode === 'time' ? 'active' : ''}">⏱ Highest Time</button>
+              <button id="sortManualBtn" class="seg-btn ${ui.tlSortMode === 'manual' ? 'active' : ''}">✋ Manual Order</button>
+            </div>
+            ${hasTempNested ? `<button id="unnestAllBtn" class="btn btn-xs btn-purple-soft">✕ Unnest All Temp</button>` : ''}
+            <button id="tlSplitSelBtn" class="btn btn-xs btn-outline" title="Split selected bar at playhead">✂️ Split</button>
+            ${selIv ? `<button id="tlDelSelBtn" class="btn btn-xs btn-danger">🗑️ Delete Bar</button>` : ''}
+            <button id="tlUndoBtn" class="btn btn-xs btn-slate" ${!ui.undoStack.length ? 'disabled' : ''}>↩️ Undo</button>
             <div class="flex items-center gap-1">
               <button id="tlZoomOut" class="btn btn-xs btn-outline">−</button>
-              <input id="tlZoomRange" type="range" min="0.5" max="12" step="0.5" value="${ui.tlZoom}" style="width:74px;" />
+              <input id="tlZoomRange" type="range" min="0.5" max="12" step="0.5" value="${ui.tlZoom}" style="width:68px;" />
               <button id="tlZoomIn" class="btn btn-xs btn-outline">+</button>
             </div>
-            <button id="tlExportPngBtn" class="btn btn-sm btn-green-soft">📸 Export PNG</button>
+            <button id="tlExportPngBtn" class="btn btn-xs btn-green-soft">📸 PNG</button>
           </div>
         </div>
 
-        <!-- Selected Bar Status Strip (when a bar is clicked) -->
         ${selIv && selIvEnt ? `
           <div class="card-dark flex flex-wrap items-center justify-between gap-2" style="padding:8px 14px;border-color:rgba(250,204,21,0.55);background:rgba(245,158,11,0.08);">
             <div class="flex flex-wrap items-center gap-2" style="font-size:12px;">
               <span class="tag tag-amber">SELECTED BAR</span>
               <strong>${esc(selIvEnt.name)}</strong>
-              <span class="mono" style="color:#FCD34D;">${formatTime(selIv.inSec)} → ${formatTime(selIv.outSec)}</span>
-              <span class="mono" style="color:#34D399;">(Dur: ${formatTime(selIv.outSec - selIv.inSec)})</span>
+              <span class="mono" style="color:#fcd34d;">${formatTime(selIv.inSec)} → ${formatTime(selIv.outSec)}</span>
+              <span class="mono" style="color:#34d399;">(Dur: ${formatTime(selIv.outSec - selIv.inSec)})</span>
             </div>
             <span style="font-size:11px;color:var(--ink-3);">Press <strong>Delete / Backspace</strong> to remove, or drag edges to trim.</span>
           </div>
         ` : ''}
 
         <!-- Playhead & Stamp In / Out Bar -->
-        <div class="card flex flex-wrap items-center gap-2" style="padding:10px 16px;">
-          <button id="tlPlayBtn" class="btn btn-sm btn-primary" style="min-width:78px;">${ui.timerRunning ? '⏸ Pause' : '▶ Play'}</button>
-          <span id="tlPlayheadReadout" class="mono" style="font-size:15px;font-weight:800;color:#FCD34D;min-width:52px;">${formatTime(ui.playheadSec)}</span>
+        <div class="card flex flex-wrap items-center gap-2" style="padding:10px 14px;">
+          <button id="tlPlayBtn" class="btn btn-sm btn-primary" style="min-width:74px;">${ui.timerRunning ? '⏸ Pause' : '▶ Play'}</button>
+          <span id="tlPlayheadReadout" class="mono" style="font-size:15px;font-weight:800;color:#fcd34d;min-width:50px;">${formatTime(ui.playheadSec)}</span>
           <button id="tlNudgeM1" class="btn btn-xs btn-outline mono">-1s</button>
           <button id="tlNudgeP1" class="btn btn-xs btn-outline mono">+1s</button>
-          <input id="tlScrub" type="range" min="${bounds.start}" max="${bounds.end}" value="${Math.min(bounds.end, Math.max(bounds.start, ui.playheadSec))}" style="flex:1;min-width:140px;" />
+          <input id="tlScrub" type="range" min="${bounds.start}" max="${bounds.end}" value="${Math.min(bounds.end, Math.max(bounds.start, ui.playheadSec))}" style="flex:1;min-width:120px;" />
           <div class="flex flex-wrap items-center gap-1" style="border-left:1px solid var(--border);padding-left:10px;">
-            <select id="tlStampEntSel" style="padding:6px 8px;font-size:12px;max-width:155px;">
+            <select id="tlStampEntSel" style="padding:5px 8px;font-size:12px;max-width:150px;">
               ${visibleEntities.map(e => `<option value="${esc(e.id)}" ${e.id === ui.tlSelectedEntId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
             </select>
             <button id="tlStampInBtn" class="btn btn-xs btn-amber-soft">⏱ Stamp In</button>
@@ -1685,47 +2076,59 @@
           <div class="tl-scroll no-select" id="tlScrollWrap">
             <!-- Left Sticky Labels -->
             <div class="tl-left">
-              <div class="tl-head-left"><span>Entity</span><span>${focusedScene ? `Sc. ${focusedScene.number} Total` : 'Film Total'}</span></div>
-              ${groups.length === 0 ? `<div style="padding:18px;font-size:12px;color:var(--ink-3);">No tracks match your filter.</div>` : groups.map(g => `
-                <div class="tl-group-hdr">${g.meta.emoji} ${g.meta.label}</div>
-                ${g.items.map(ent => {
-                  const eff = getEffectiveIntervals(film, ent.id, focusedScene ? focusedScene.id : null).totalSeconds;
-                  const parent = ent.parentId ? film.entities.find(p => p.id === ent.parentId) : null;
-                  const sel = ent.id === ui.tlSelectedEntId ? 'selected' : '';
-                  return `
-                    <div class="tl-label-row ${sel}" data-sel-ent="${esc(ent.id)}">
-                      <div class="flex items-center gap-2 truncate" style="flex:1;min-width:0;">
-                        <span data-edit-ent="${esc(ent.id)}" title="Click to Edit / Upload Photo" style="cursor:pointer;">${avatarHtml(ent, 26)}</span>
-                        <div class="truncate">
-                          <div class="truncate" style="font-size:12px;font-weight:700;color:var(--ink-1);">${esc(ent.name)}</div>
-                          <div class="flex items-center gap-1" style="margin-top:1px;">
-                            ${ent.type === 'location' && ent.locationType ? `<span class="tag tag-amber">${esc(ent.locationType)}</span>` : ''}
-                            ${ent.alsoItem ? `<span class="tag tag-blue">Item</span>` : ''}
-                            ${parent ? `<span class="truncate" style="font-size:10px;color:var(--ink-3);">↳ ${esc(parent.name)}</span>` : ''}
-                          </div>
+              <div class="tl-head-left">
+                <span>Entity (${treeRows.length})</span>
+                <span>${focusedScene ? `Sc. ${focusedScene.number}` : 'Total'}</span>
+              </div>
+              ${treeRows.length === 0 ? `<div style="padding:18px;font-size:12px;color:var(--ink-3);">No tracks match your filter.</div>` : treeRows.map((row, idx) => {
+                const ent = row.ent;
+                const eff = getEffectiveIntervals(film, ent.id, scFilterId).totalSeconds;
+                const sel = ent.id === ui.tlSelectedEntId ? 'selected' : '';
+                const indent = Math.min(row.depth * 16, 64);
+                const tm = ENTITY_TYPES.find(t => t.key === ent.type);
+                return `
+                  <div class="tl-label-row ${sel}" data-sel-ent="${esc(ent.id)}" ${ui.tlSortMode === 'manual' ? `draggable="true" data-drag-ent="${esc(ent.id)}"` : ''}>
+                    <div class="flex items-center gap-1 truncate" style="flex:1;min-width:0;padding-left:${indent}px;">
+                      ${ui.tlSortMode === 'manual' ? `<span class="drag-handle" title="Drag to reorder">⋮⋮</span>` : ''}
+                      ${row.hasKids ? `<button class="tree-chev" data-toggle-col="${esc(ent.id)}">${row.collapsed ? '▸' : '▾'}</button>` : `<span style="width:12px;flex-shrink:0;"></span>`}
+                      <span data-edit-ent="${esc(ent.id)}" title="Click to Edit / Photo" style="cursor:pointer;">${avatarHtml(ent, 24)}</span>
+                      <div class="truncate">
+                        <div class="truncate" style="font-size:12px;font-weight:700;color:var(--ink-1);">${esc(ent.name)}</div>
+                        <div class="flex items-center gap-1" style="margin-top:1px;">
+                          <span style="font-size:10px;color:var(--ink-4);">${tm?.emoji || ''}</span>
+                          ${ent.type === 'location' && ent.locationType ? `<span class="tag tag-amber" style="padding:1px 4px;font-size:9px;">${esc(ent.locationType)}</span>` : ''}
+                          ${ent.tempParentId ? `<span class="tag tag-purple" style="padding:1px 4px;font-size:9px;">Temp</span>` : ''}
                         </div>
                       </div>
-                      <div class="flex items-center gap-1" style="flex-shrink:0;">
-                        <span class="mono" style="font-size:11px;font-weight:700;color:#34D399;">${formatTime(eff)}</span>
-                        <button data-edit-ent="${esc(ent.id)}" class="btn btn-xs btn-outline" style="padding:3px 6px;">✏️</button>
-                      </div>
                     </div>
-                  `;
-                }).join('')}
-              `).join('')}
+                    <div class="flex items-center gap-1" style="flex-shrink:0;">
+                      <span class="mono" style="font-size:11px;font-weight:700;color:#34d399;">${formatTime(eff)}</span>
+                      ${ui.tlSortMode === 'manual' ? `
+                        <button data-move-up="${idx}" class="btn btn-xs btn-outline" style="padding:2px 4px;" title="Move Up" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                        <button data-move-dn="${idx}" class="btn btn-xs btn-outline" style="padding:2px 4px;" title="Move Down" ${idx === treeRows.length - 1 ? 'disabled' : ''}>▼</button>
+                      ` : ''}
+                      ${ent.tempParentId
+                        ? `<button data-unnest-ent="${esc(ent.id)}" class="btn btn-xs btn-purple-soft" style="padding:2px 5px;" title="Unnest">✕</button>`
+                        : `<button data-nest-ent="${esc(ent.id)}" class="btn btn-xs btn-outline" style="padding:2px 5px;" title="Nest inside another entity">↳</button>`
+                      }
+                      <button data-edit-ent="${esc(ent.id)}" class="btn btn-xs btn-outline" style="padding:2px 5px;" title="Edit">✏️</button>
+                      <button data-del-ent="${esc(ent.id)}" class="btn btn-xs btn-danger" style="padding:2px 5px;" title="Delete or Merge">🗑️</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
 
             <!-- Right Scrollable Time Tracks -->
             <div class="tl-tracks" style="width:${totalW}px;" id="tlTracksArea">
-              <!-- Time Ruler -->
               <div class="tl-ruler" id="tlRuler">
                 ${ticks.map(t => `<div class="tl-tick" style="left:${(t - bounds.start) * px}px;">${formatTime(t)}</div>`).join('')}
                 ${film.scenes.map(sc => {
                   if (sc.end <= bounds.start || sc.start >= bounds.end) return '';
                   const left = Math.max(0, (sc.start - bounds.start) * px);
                   const style = sc.type === 'titlecard'
-                    ? 'background:#334155;color:#CBD5E1;'
-                    : 'background:rgba(245,158,11,0.2);color:#FCD34D;border:1px solid rgba(245,158,11,0.4);';
+                    ? 'background:#30363d;color:#c9d1d9;'
+                    : 'background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);';
                   return `<div class="tl-seg-label" style="left:${left}px;${style}">${sc.type === 'titlecard' ? 'Title Card' : `S${sc.number}: ${esc(sc.title)}`}</div>`;
                 }).join('')}
               </div>
@@ -1737,83 +2140,78 @@
                   const left = (sc.start - bounds.start) * px;
                   const w = Math.max(2, (sc.end - sc.start) * px);
                   if (sc.type === 'titlecard') {
-                    return `<div class="title-card-hatch" style="position:absolute;top:0;bottom:0;left:${left}px;width:${w}px;border-left:1px solid #64748B;border-right:1px solid #64748B;"></div>`;
+                    return `<div class="title-card-hatch" style="position:absolute;top:0;bottom:0;left:${left}px;width:${w}px;border-left:1px solid #6e7681;border-right:1px solid #6e7681;"></div>`;
                   }
-                  return `<div style="position:absolute;top:0;bottom:0;left:${left}px;border-left:1px dashed rgba(251,191,36,0.5);"></div>`;
+                  return `<div style="position:absolute;top:0;bottom:0;left:${left}px;border-left:1px dashed rgba(251,191,36,0.45);"></div>`;
                 }).join('')}
                 <div id="tlPlayheadLine" class="tl-playhead" style="left:${Math.max(0, (ui.playheadSec - bounds.start) * px)}px;"></div>
               </div>
 
               <!-- Track Rows -->
-              ${groups.map(g => `
-                <div class="tl-group-spacer"></div>
-                ${g.items.map(ent => {
-                  const directIvs = film.intervals.filter(iv => iv.entityId === ent.id && iv.outSec > iv.inSec && iv.outSec > bounds.start && iv.inSec < bounds.end);
-                  const inheritedIvs = getInheritedIntervals(film, ent.id).filter(iv => iv.outSec > bounds.start && iv.inSec < bounds.end);
-                  const fg = contrastText(ent.color);
-                  const sel = ent.id === ui.tlSelectedEntId ? 'selected' : '';
-                  return `
-                    <div class="tl-row ${sel}" data-row-ent="${esc(ent.id)}">
-                      ${inheritedIvs.map(iv => {
-                        const s = Math.max(bounds.start, iv.inSec);
-                        const e = Math.min(bounds.end, iv.outSec);
-                        const l = (s - bounds.start) * px;
-                        const w = Math.max(4, (e - s) * px);
-                        return `<div class="tl-bar-inherited" style="left:${l}px;width:${w}px;background-color:${esc(ent.color)};" title="Auto-tracked from child: ${formatTime(iv.inSec)}–${formatTime(iv.outSec)} (${formatTime(iv.outSec - iv.inSec)})"></div>`;
-                      }).join('')}
-                      ${directIvs.map(iv => {
-                        const s = Math.max(bounds.start, iv.inSec);
-                        const e = Math.min(bounds.end, iv.outSec);
-                        const l = (s - bounds.start) * px;
-                        const w = Math.max(6, (e - s) * px);
-                        const isSelBar = iv.id === ui.tlSelectedIvId ? 'selected-bar' : '';
-                        return `
-                          <div class="tl-bar ${isSelBar}" data-bar-iv="${esc(iv.id)}" style="left:${l}px;width:${w}px;background:${esc(ent.color)};color:${fg};" title="${esc(ent.name)}: ${formatTime(iv.inSec)}–${formatTime(iv.outSec)} (${formatTime(iv.outSec - iv.inSec)})">
-                            <div class="resize-handle resize-left" data-resize="left" data-iv="${esc(iv.id)}"></div>
-                            <span class="truncate" style="pointer-events:none;">${w > 38 ? formatTime(iv.outSec - iv.inSec) : ''}</span>
-                            <div class="resize-handle resize-right" data-resize="right" data-iv="${esc(iv.id)}"></div>
-                          </div>
-                        `;
-                      }).join('')}
-                    </div>
-                  `;
-                }).join('')}
-              `).join('')}
+              ${treeRows.map(row => {
+                const ent = row.ent;
+                const directIvs = film.intervals.filter(iv => iv.entityId === ent.id && iv.outSec > iv.inSec && iv.outSec > bounds.start && iv.inSec < bounds.end);
+                const inheritedIvs = getInheritedIntervals(film, ent.id).filter(iv => iv.outSec > bounds.start && iv.inSec < bounds.end);
+                const fg = contrastText(ent.color);
+                const sel = ent.id === ui.tlSelectedEntId ? 'selected' : '';
+                return `
+                  <div class="tl-row ${sel}" data-row-ent="${esc(ent.id)}">
+                    ${inheritedIvs.map(iv => {
+                      const s = Math.max(bounds.start, iv.inSec), e = Math.min(bounds.end, iv.outSec);
+                      const l = (s - bounds.start) * px, w = Math.max(4, (e - s) * px);
+                      return `<div class="tl-bar-inherited" style="left:${l}px;width:${w}px;background-color:${esc(ent.color)};" title="Auto-tracked from child: ${formatTime(iv.inSec)}–${formatTime(iv.outSec)}"></div>`;
+                    }).join('')}
+                    ${directIvs.map(iv => {
+                      const s = Math.max(bounds.start, iv.inSec), e = Math.min(bounds.end, iv.outSec);
+                      const l = (s - bounds.start) * px, w = Math.max(6, (e - s) * px);
+                      const isSelBar = iv.id === ui.tlSelectedIvId ? 'selected-bar' : '';
+                      return `
+                        <div class="tl-bar ${isSelBar}" data-bar-iv="${esc(iv.id)}" style="left:${l}px;width:${w}px;background:${esc(ent.color)};color:${fg};" title="${esc(ent.name)}: ${formatTime(iv.inSec)}–${formatTime(iv.outSec)} (${formatTime(iv.outSec - iv.inSec)})">
+                          <div class="resize-handle resize-left" data-resize="left" data-iv="${esc(iv.id)}"></div>
+                          <span class="truncate" style="pointer-events:none;">${w > 38 ? formatTime(iv.outSec - iv.inSec) : ''}</span>
+                          <div class="resize-handle resize-right" data-resize="right" data-iv="${esc(iv.id)}"></div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         </div>
       </div>
     `;
 
-    // Bind Multi-Select Entity Types
+    // CRITICAL BUGFIX: Restore exact scrollLeft & scrollTop immediately!
+    const newScrollEl = document.getElementById('tlScrollWrap');
+    if (newScrollEl && savedScrollLeft !== null) {
+      newScrollEl.scrollLeft = savedScrollLeft;
+      newScrollEl.scrollTop = savedScrollTop;
+    }
+
+    // Bind Filters & Toolbar
     container.querySelectorAll('[data-tl-type]').forEach(btn => {
       btn.onclick = () => {
         const k = btn.dataset.tlType;
-        if (k === 'all') {
-          ui.tlTypes = new Set(ALL_TYPE_KEYS);
-        } else {
+        if (k === 'all') ui.tlTypes = new Set(ALL_TYPE_KEYS);
+        else {
           const wasAll = ALL_TYPE_KEYS.every(x => ui.tlTypes.has(x));
           if (wasAll) ui.tlTypes = new Set([k]);
-          else if (ui.tlTypes.has(k)) {
-            ui.tlTypes.delete(k);
-            if (!ui.tlTypes.size) ui.tlTypes = new Set(ALL_TYPE_KEYS);
-          } else ui.tlTypes.add(k);
+          else if (ui.tlTypes.has(k)) { ui.tlTypes.delete(k); if (!ui.tlTypes.size) ui.tlTypes = new Set(ALL_TYPE_KEYS); }
+          else ui.tlTypes.add(k);
         }
         renderTimelineTab();
       };
     });
 
-    // Bind Multi-Select Location Types
     container.querySelectorAll('[data-tl-lt]').forEach(btn => {
       btn.onclick = () => {
         const lt = btn.dataset.tlLt;
         if (lt === '__ALL__') ui.tlLocTypes = new Set(['__ALL__']);
         else {
           if (ui.tlLocTypes.has('__ALL__')) ui.tlLocTypes = new Set([lt]);
-          else if (ui.tlLocTypes.has(lt)) {
-            ui.tlLocTypes.delete(lt);
-            if (!ui.tlLocTypes.size) ui.tlLocTypes = new Set(['__ALL__']);
-          } else ui.tlLocTypes.add(lt);
+          else if (ui.tlLocTypes.has(lt)) { ui.tlLocTypes.delete(lt); if (!ui.tlLocTypes.size) ui.tlLocTypes = new Set(['__ALL__']); }
+          else ui.tlLocTypes.add(lt);
         }
         renderTimelineTab();
       };
@@ -1822,11 +2220,10 @@
     document.getElementById('tlSearchInp').oninput = (e) => { ui.tlSearch = e.target.value; renderTimelineTab(); };
     document.getElementById('tlQuickAddEntBtn').onclick = () => {
       const defType = ui.tlTypes.size === 1 ? Array.from(ui.tlTypes)[0] : 'character';
-      openEntityModal({ defaultType: defType, scene: focusedScene || activeScene(film), addFullInterval: false });
+      openEntityModal({ defaultType: defType, scene: focusedScene || activeScene(film) });
     };
     document.getElementById('tlAddSceneBtn').onclick = () => openSceneModal({ defaultType: 'scene' });
 
-    // Scope & Prev/Next Scene Controls
     document.getElementById('tlScopeSel').onchange = (e) => setTimelineScope(film, e.target.value);
     document.getElementById('tlPrevScBtn').onclick = () => {
       if (!scenesOnly.length) return;
@@ -1838,8 +2235,24 @@
       const nextIdx = focusedIdx < 0 || focusedIdx >= scenesOnly.length - 1 ? 0 : focusedIdx + 1;
       setTimelineScope(film, `scene:${scenesOnly[nextIdx].id}`);
     };
+    document.getElementById('tlEditActiveScBtn').onclick = () => {
+      const targetSc = focusedScene || activeScene(film);
+      if (targetSc) openSceneModal({ existing: targetSc });
+    };
     const onlyPresBtn = document.getElementById('tlOnlyPresBtn');
     if (onlyPresBtn) onlyPresBtn.onclick = () => { ui.tlOnlyPresent = !ui.tlOnlyPresent; renderTimelineTab(); };
+
+    // Sort Toggle
+    document.getElementById('sortTimeBtn').onclick = () => { ui.tlSortMode = 'time'; renderTimelineTab(); };
+    document.getElementById('sortManualBtn').onclick = () => { ui.tlSortMode = 'manual'; renderTimelineTab(); };
+
+    const unnestAllBtn = document.getElementById('unnestAllBtn');
+    if (unnestAllBtn) {
+      unnestAllBtn.onclick = () => {
+        film.entities.forEach(e => { e.tempParentId = null; e.tempAccrue = false; });
+        saveState(); renderTimelineTab(); toast('Cleared all temporary nesting.');
+      };
+    }
 
     document.getElementById('tlSplitSelBtn').onclick = splitSelectedBarAtPlayhead;
     const delSelBtn = document.getElementById('tlDelSelBtn');
@@ -1888,11 +2301,28 @@
       };
     }
 
-    container.querySelectorAll('[data-sel-ent]').forEach(row => {
-      row.onclick = (e) => {
-        if (e.target.closest('[data-edit-ent]')) return;
-        ui.tlSelectedEntId = row.dataset.selEnt;
+    // Row actions: Select, Collapse, Nest, Unnest, Edit, Delete, Manual Reorder
+    container.querySelectorAll('[data-toggle-col]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.toggleCol;
+        if (ui.tlCollapsed.has(id)) ui.tlCollapsed.delete(id);
+        else ui.tlCollapsed.add(id);
         renderTimelineTab();
+      };
+    });
+    container.querySelectorAll('[data-nest-ent]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const ent = film.entities.find(x => x.id === btn.dataset.nestEnt);
+        if (ent) openQuickNestModal(ent);
+      };
+    });
+    container.querySelectorAll('[data-unnest-ent]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const ent = film.entities.find(x => x.id === btn.dataset.unnestEnt);
+        if (ent) { ent.tempParentId = null; ent.tempAccrue = false; saveState(); renderTimelineTab(); toast(`Unnested "${ent.name}".`); }
       };
     });
     container.querySelectorAll('[data-edit-ent]').forEach(btn => {
@@ -1900,6 +2330,48 @@
         e.stopPropagation();
         const ent = film.entities.find(x => x.id === btn.dataset.editEnt);
         if (ent) openEntityModal({ existing: ent });
+      };
+    });
+    container.querySelectorAll('[data-del-ent]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const ent = film.entities.find(x => x.id === btn.dataset.delEnt);
+        if (ent) openDeleteEntityModal(ent);
+      };
+    });
+    container.querySelectorAll('[data-move-up]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const i = parseInt(btn.dataset.moveUp, 10);
+        if (i > 0) swapManualOrder(film, treeRows[i].ent.id, treeRows[i - 1].ent.id);
+      };
+    });
+    container.querySelectorAll('[data-move-dn]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const i = parseInt(btn.dataset.moveDn, 10);
+        if (i < treeRows.length - 1) swapManualOrder(film, treeRows[i].ent.id, treeRows[i + 1].ent.id);
+      };
+    });
+
+    // Drag-and-drop manual reordering
+    let dragSrcId = null;
+    container.querySelectorAll('[data-drag-ent]').forEach(row => {
+      row.ondragstart = () => { dragSrcId = row.dataset.dragEnt; };
+      row.ondragover = (e) => { e.preventDefault(); row.classList.add('drag-over'); };
+      row.ondragleave = () => row.classList.remove('drag-over');
+      row.ondrop = (e) => {
+        e.preventDefault(); row.classList.remove('drag-over');
+        const targetId = row.dataset.dragEnt;
+        if (dragSrcId && targetId && dragSrcId !== targetId) swapManualOrder(film, dragSrcId, targetId);
+      };
+    });
+
+    container.querySelectorAll('[data-sel-ent]').forEach(row => {
+      row.onclick = (e) => {
+        if (e.target.closest('button') || e.target.closest('[data-edit-ent]')) return;
+        ui.tlSelectedEntId = row.dataset.selEnt;
+        renderTimelineTab();
       };
     });
 
@@ -1910,7 +2382,6 @@
     const area = document.getElementById('tlTracksArea');
     if (!area) return;
 
-    // Click bar to select it
     area.querySelectorAll('[data-bar-iv]').forEach(bar => {
       bar.onclick = (e) => {
         if (e.target.classList.contains('resize-handle')) return;
@@ -1923,7 +2394,7 @@
       };
     });
 
-    // Edge-trimming with Live Timecode HUD
+    // Edge-trimming with Live Timecode HUD (no scroll snap-back!)
     area.querySelectorAll('.resize-handle').forEach(h => {
       const begin = (startX, startY) => {
         const iv = film.intervals.find(x => x.id === h.dataset.iv);
@@ -1939,28 +2410,24 @@
           if (side === 'left') iv.inSec = Math.max(bounds.start, Math.min(origOut - 1, origIn + d));
           else iv.outSec = Math.min(bounds.end, Math.max(origIn + 1, origOut + d));
           showLiveHud(cx, cy, iv.inSec, iv.outSec);
-          renderTimelineTab();
+          renderTimelineTab(true);
         };
         const mm = (ev) => onMove(ev.clientX, ev.clientY);
         const tm = (ev) => { if (ev.touches[0]) onMove(ev.touches[0].clientX, ev.touches[0].clientY); };
         const up = () => {
           hideLiveHud();
-          window.removeEventListener('mousemove', mm);
-          window.removeEventListener('mouseup', up);
-          window.removeEventListener('touchmove', tm);
-          window.removeEventListener('touchend', up);
+          window.removeEventListener('mousemove', mm); window.removeEventListener('mouseup', up);
+          window.removeEventListener('touchmove', tm); window.removeEventListener('touchend', up);
           saveState(); renderHeader();
         };
-        window.addEventListener('mousemove', mm);
-        window.addEventListener('mouseup', up);
-        window.addEventListener('touchmove', tm, { passive: true });
-        window.addEventListener('touchend', up);
+        window.addEventListener('mousemove', mm); window.addEventListener('mouseup', up);
+        window.addEventListener('touchmove', tm, { passive: true }); window.addEventListener('touchend', up);
       };
       h.addEventListener('mousedown', (e) => { e.stopPropagation(); begin(e.clientX, e.clientY); });
       h.addEventListener('touchstart', (e) => { e.stopPropagation(); if (e.touches[0]) begin(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     });
 
-    // Drag on empty track space to create new bar with Live Timecode HUD
+    // Drag on empty track space to create new bar (no scroll snap-back!)
     area.querySelectorAll('.tl-row').forEach(row => {
       row.addEventListener('mousedown', (e) => {
         if (e.target.closest('.tl-bar')) return;
@@ -1982,54 +2449,111 @@
           newIv.inSec = Math.min(startSec, cur);
           newIv.outSec = Math.max(newIv.inSec + 1, Math.max(startSec, cur));
           showLiveHud(ev.clientX, ev.clientY, newIv.inSec, newIv.outSec);
-          renderTimelineTab();
+          renderTimelineTab(true);
         };
         const up = () => {
           hideLiveHud();
-          window.removeEventListener('mousemove', mm);
-          window.removeEventListener('mouseup', up);
+          window.removeEventListener('mousemove', mm); window.removeEventListener('mouseup', up);
           saveState(); renderHeader();
         };
-        window.addEventListener('mousemove', mm);
-        window.addEventListener('mouseup', up);
+        window.addEventListener('mousemove', mm); window.addEventListener('mouseup', up);
       });
     });
   }
 
   // ===========================================================================
-  // 8. TAB 2: 🎬 FILM & SCENES
+  // 8. TAB 2: 🎬 FRANCHISE & SCENES (4-LEVEL HIERARCHY MANAGER)
   // ===========================================================================
-  function renderFilmTab() {
+  function renderFranchiseTab() {
+    const fr = activeFranchise();
+    const sg = activeSaga();
+    const ph = activePhase();
     const film = activeFilm();
-    const container = document.getElementById('tab-film');
+    const container = document.getElementById('tab-franchise');
+
     container.innerHTML = `
       <div class="flex-col gap-4">
+        <!-- 4-Level Hierarchy Manager -->
         <div class="card flex-col gap-3">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="section-title">🎬 Active Film Project</div>
-              <div class="section-sub">Films are stored in release order. Everything stays 100% local in your browser.</div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <select id="filmSel">
-                ${state.films.map(f => `<option value="${esc(f.id)}" ${f.id === film.id ? 'selected' : ''}>${esc(f.title)} (${f.year}) — ${esc(f.version)}</option>`).join('')}
-              </select>
-              <button id="editFilmBtn" class="btn btn-sm btn-slate">✏️ Edit Film</button>
-              <button id="addFilmBtn" class="btn btn-sm btn-primary">+ Add Film</button>
-            </div>
+          <div>
+            <div class="section-title">🏛️ 4-Level Franchise Hierarchy</div>
+            <div class="section-sub">Organize your projects by Franchise → Saga → Phase → Film / Show.</div>
           </div>
           <div class="grid-4">
+            <!-- Franchise -->
+            <div class="card-dark flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <span class="field-label" style="margin:0;">1. Franchise</span>
+                <button id="addFrBtn" class="btn btn-xs btn-primary">+ Add</button>
+              </div>
+              <select id="mgrFrSel" class="w-full">
+                ${state.franchises.map(x => `<option value="${esc(x.id)}" ${x.id === fr.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+              </select>
+              <div class="flex gap-1">
+                <button id="editFrBtn" class="btn btn-xs btn-slate w-full">✏️ Rename</button>
+                <button id="delFrBtn" class="btn btn-xs btn-danger" ${state.franchises.length <= 1 ? 'disabled' : ''}>🗑️</button>
+              </div>
+            </div>
+
+            <!-- Saga -->
+            <div class="card-dark flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <span class="field-label" style="margin:0;">2. Saga</span>
+                <button id="addSgBtn" class="btn btn-xs btn-primary">+ Add</button>
+              </div>
+              <select id="mgrSgSel" class="w-full">
+                ${fr.sagas.map(x => `<option value="${esc(x.id)}" ${x.id === sg.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+              </select>
+              <div class="flex gap-1">
+                <button id="editSgBtn" class="btn btn-xs btn-slate w-full">✏️ Rename</button>
+                <button id="delSgBtn" class="btn btn-xs btn-danger" ${fr.sagas.length <= 1 ? 'disabled' : ''}>🗑️</button>
+              </div>
+            </div>
+
+            <!-- Phase -->
+            <div class="card-dark flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <span class="field-label" style="margin:0;">3. Phase / Era</span>
+                <button id="addPhBtn" class="btn btn-xs btn-primary">+ Add</button>
+              </div>
+              <select id="mgrPhSel" class="w-full">
+                ${sg.phases.map(x => `<option value="${esc(x.id)}" ${x.id === ph.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+              </select>
+              <div class="flex gap-1">
+                <button id="editPhBtn" class="btn btn-xs btn-slate w-full">✏️ Rename</button>
+                <button id="delPhBtn" class="btn btn-xs btn-danger" ${sg.phases.length <= 1 ? 'disabled' : ''}>🗑️</button>
+              </div>
+            </div>
+
+            <!-- Film -->
+            <div class="card-dark flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <span class="field-label" style="margin:0;">4. Film / Title</span>
+                <button id="addFilmBtn" class="btn btn-xs btn-green">+ Add</button>
+              </div>
+              <select id="mgrFilmSel" class="w-full">
+                ${ph.films.map(x => `<option value="${esc(x.id)}" ${x.id === film.id ? 'selected' : ''}>${esc(x.title)} (${x.year})</option>`).join('')}
+              </select>
+              <div class="flex gap-1">
+                <button id="editFilmBtn" class="btn btn-xs btn-slate w-full">✏️ Edit</button>
+                <button id="delFilmBtn" class="btn btn-xs btn-danger" ${ph.films.length <= 1 ? 'disabled' : ''}>🗑️</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-4">
             <div class="card-dark"><div class="field-label">Version</div><div style="font-weight:700;">${esc(film.version)}</div></div>
-            <div class="card-dark"><div class="field-label">Credits Start</div><div class="mono" style="font-weight:700;color:#FCD34D;">${formatTime(film.creditsStart)}</div></div>
-            <div class="card-dark"><div class="field-label">True End</div><div class="mono" style="font-weight:700;color:#34D399;">${formatTime(film.trueEnd)}</div></div>
-            <div class="card-dark"><div class="field-label">Entities</div><div style="font-weight:700;">${film.entities.length}</div></div>
+            <div class="card-dark"><div class="field-label">Credits Start</div><div class="mono" style="font-weight:700;color:#fcd34d;">${formatTime(film.creditsStart)}</div></div>
+            <div class="card-dark"><div class="field-label">True End</div><div class="mono" style="font-weight:700;color:#34d399;">${formatTime(film.trueEnd)}</div></div>
+            <div class="card-dark"><div class="field-label">Entities Logged</div><div style="font-weight:700;">${film.entities.length}</div></div>
           </div>
         </div>
 
+        <!-- Scenes & Title Cards -->
         <div class="card flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="section-title">🎞️ Scenes & Title Cards</div>
+              <div class="section-title">🎞️ Scenes & Title Cards — ${esc(film.title)} (${film.year})</div>
               <div class="section-sub">Title cards count 0:00 and render as grey hatched gaps on the timeline.</div>
             </div>
             <div class="flex gap-2">
@@ -2068,8 +2592,8 @@
                     </div>
                     <div class="flex flex-wrap gap-3 mt-2" style="font-size:12px;color:var(--ink-3);">
                       <span class="mono" style="color:var(--ink-1);">${formatTime(sc.start)} – ${formatTime(sc.end)}</span>
-                      <span>Duration: <strong class="mono" style="color:#34D399;">${formatTime(dur)}</strong></span>
-                      <span>Direct Intervals: <strong style="color:var(--ink-1);">${ivCnt}</strong></span>
+                      <span>Duration: <strong class="mono" style="color:#34d399;">${formatTime(dur)}</strong></span>
+                      <span>Intervals: <strong style="color:var(--ink-1);">${ivCnt}</strong></span>
                     </div>
                     ${sc.assumptions ? `<div style="font-size:12px;color:var(--ink-3);font-style:italic;margin-top:6px;">Assumptions: ${esc(sc.assumptions)}</div>` : ''}
                   </div>
@@ -2087,9 +2611,74 @@
       </div>
     `;
 
-    document.getElementById('filmSel').onchange = (e) => { state.activeFilmId = e.target.value; state.activeSceneId = null; saveState(); renderAll(); };
-    document.getElementById('editFilmBtn').onclick = () => openFilmModal(film);
+    // Hierarchy selectors
+    document.getElementById('mgrFrSel').onchange = (e) => { state.activeFranchiseId = e.target.value; state.activeSagaId = null; state.activePhaseId = null; state.activeFilmId = null; state.activeSceneId = null; saveState(); renderAll(); };
+    document.getElementById('mgrSgSel').onchange = (e) => { state.activeSagaId = e.target.value; state.activePhaseId = null; state.activeFilmId = null; state.activeSceneId = null; saveState(); renderAll(); };
+    document.getElementById('mgrPhSel').onchange = (e) => { state.activePhaseId = e.target.value; state.activeFilmId = null; state.activeSceneId = null; saveState(); renderAll(); };
+    document.getElementById('mgrFilmSel').onchange = (e) => { state.activeFilmId = e.target.value; state.activeSceneId = null; saveState(); renderAll(); };
+
+    // Add / Rename / Delete Franchise, Saga, Phase, Film
+    document.getElementById('addFrBtn').onclick = () => openNameModal({
+      title: 'Add Franchise', label: 'Franchise Name', placeholder: 'e.g. Star Wars, DCU',
+      onSave: (v) => {
+        const nf = { id: uid('fr'), name: v, sagas: [{ id: uid('sg'), name: 'Main Saga', phases: [{ id: uid('ph'), name: 'Phase 1', films: [createDefaultIronManFilm()] }] }] };
+        state.franchises.push(nf); state.activeFranchiseId = nf.id; state.activeSagaId = nf.sagas[0].id; state.activePhaseId = nf.sagas[0].phases[0].id; state.activeFilmId = nf.sagas[0].phases[0].films[0].id;
+        toast(`Added franchise "${v}".`);
+      }
+    });
+    document.getElementById('editFrBtn').onclick = () => openNameModal({ title: 'Rename Franchise', label: 'Franchise Name', value: fr.name, onSave: (v) => { fr.name = v; toast('Renamed.'); } });
+    document.getElementById('delFrBtn').onclick = () => {
+      if (state.franchises.length <= 1) return;
+      openModal('Delete Franchise?', `<p style="font-size:14px;">Delete <strong>${esc(fr.name)}</strong> and all its sagas, phases, and films?</p><div class="flex justify-between mt-4"><button id="cD" class="btn btn-slate">Cancel</button><button id="yD" class="btn btn-danger">Delete</button></div>`, () => {
+        document.getElementById('cD').onclick = closeModal;
+        document.getElementById('yD').onclick = () => { state.franchises = state.franchises.filter(x => x.id !== fr.id); state.activeFranchiseId = state.franchises[0].id; saveState(); closeModal(); renderAll(); toast('Deleted franchise.'); };
+      });
+    };
+
+    document.getElementById('addSgBtn').onclick = () => openNameModal({
+      title: `Add Saga to ${fr.name}`, label: 'Saga Name', placeholder: 'e.g. The Multiverse Saga',
+      onSave: (v) => {
+        const ns = { id: uid('sg'), name: v, phases: [{ id: uid('ph'), name: 'Phase 4', films: [] }] };
+        fr.sagas.push(ns); state.activeSagaId = ns.id; state.activePhaseId = ns.phases[0].id; state.activeFilmId = null;
+        toast(`Added saga "${v}".`);
+      }
+    });
+    document.getElementById('editSgBtn').onclick = () => openNameModal({ title: 'Rename Saga', label: 'Saga Name', value: sg.name, onSave: (v) => { sg.name = v; toast('Renamed.'); } });
+    document.getElementById('delSgBtn').onclick = () => {
+      if (fr.sagas.length <= 1) return;
+      openModal('Delete Saga?', `<p style="font-size:14px;">Delete <strong>${esc(sg.name)}</strong>?</p><div class="flex justify-between mt-4"><button id="cD" class="btn btn-slate">Cancel</button><button id="yD" class="btn btn-danger">Delete</button></div>`, () => {
+        document.getElementById('cD').onclick = closeModal;
+        document.getElementById('yD').onclick = () => { fr.sagas = fr.sagas.filter(x => x.id !== sg.id); state.activeSagaId = fr.sagas[0].id; saveState(); closeModal(); renderAll(); toast('Deleted saga.'); };
+      });
+    };
+
+    document.getElementById('addPhBtn').onclick = () => openNameModal({
+      title: `Add Phase to ${sg.name}`, label: 'Phase / Era Name', placeholder: 'e.g. Phase 2',
+      onSave: (v) => {
+        const np = { id: uid('ph'), name: v, films: [] };
+        sg.phases.push(np); state.activePhaseId = np.id; state.activeFilmId = null;
+        toast(`Added "${v}".`);
+      }
+    });
+    document.getElementById('editPhBtn').onclick = () => openNameModal({ title: 'Rename Phase', label: 'Phase Name', value: ph.name, onSave: (v) => { ph.name = v; toast('Renamed.'); } });
+    document.getElementById('delPhBtn').onclick = () => {
+      if (sg.phases.length <= 1) return;
+      openModal('Delete Phase?', `<p style="font-size:14px;">Delete <strong>${esc(ph.name)}</strong>?</p><div class="flex justify-between mt-4"><button id="cD" class="btn btn-slate">Cancel</button><button id="yD" class="btn btn-danger">Delete</button></div>`, () => {
+        document.getElementById('cD').onclick = closeModal;
+        document.getElementById('yD').onclick = () => { sg.phases = sg.phases.filter(x => x.id !== ph.id); state.activePhaseId = sg.phases[0].id; saveState(); closeModal(); renderAll(); toast('Deleted phase.'); };
+      });
+    };
+
     document.getElementById('addFilmBtn').onclick = () => openFilmModal(null);
+    document.getElementById('editFilmBtn').onclick = () => openFilmModal(film);
+    document.getElementById('delFilmBtn').onclick = () => {
+      if (ph.films.length <= 1) return;
+      openModal('Delete Film?', `<p style="font-size:14px;">Delete <strong>${esc(film.title)}</strong>?</p><div class="flex justify-between mt-4"><button id="cD" class="btn btn-slate">Cancel</button><button id="yD" class="btn btn-danger">Delete</button></div>`, () => {
+        document.getElementById('cD').onclick = closeModal;
+        document.getElementById('yD').onclick = () => { ph.films = ph.films.filter(x => x.id !== film.id); state.activeFilmId = ph.films[0].id; saveState(); closeModal(); renderAll(); toast('Deleted film.'); };
+      });
+    };
+
     document.getElementById('addScBtn').onclick = () => openSceneModal({ defaultType: 'scene' });
     document.getElementById('addTcBtn').onclick = () => openSceneModal({ defaultType: 'titlecard' });
 
@@ -2101,6 +2690,7 @@
     });
     container.querySelectorAll('[data-tl-sc]').forEach(b => b.onclick = () => {
       state.activeSceneId = b.dataset.tlSc;
+      ui.tlScope = `scene:${state.activeSceneId}`;
       const sc = film.scenes.find(s => s.id === state.activeSceneId);
       if (sc) setPlayhead(sc.start);
       saveState(); switchTab('timeline');
@@ -2112,13 +2702,7 @@
     container.querySelectorAll('[data-del-sc]').forEach(b => b.onclick = () => {
       const sc = film.scenes.find(s => s.id === b.dataset.delSc);
       if (!sc) return;
-      openModal('Delete Segment?', `
-        <p style="font-size:14px;">Delete <strong>${esc(sc.title)}</strong> and its intervals?</p>
-        <div class="flex justify-between mt-4">
-          <button id="cDel" class="btn btn-slate">Cancel</button>
-          <button id="yDel" class="btn btn-danger">Delete</button>
-        </div>
-      `, () => {
+      openModal('Delete Segment?', `<p style="font-size:14px;">Delete <strong>${esc(sc.title)}</strong> and its intervals?</p><div class="flex justify-between mt-4"><button id="cDel" class="btn btn-slate">Cancel</button><button id="yDel" class="btn btn-danger">Delete</button></div>`, () => {
         document.getElementById('cDel').onclick = closeModal;
         document.getElementById('yDel').onclick = () => {
           film.scenes = film.scenes.filter(s => s.id !== sc.id);
@@ -2144,7 +2728,8 @@
       return;
     }
 
-    const ents = film.entities.filter(e => ui.logTypeFilter === 'all' || e.type === ui.logTypeFilter || (ui.logTypeFilter === 'item' && e.type === 'location' && e.alsoItem));
+    const filtered = film.entities.filter(e => ui.logTypeFilter === 'all' || e.type === ui.logTypeFilter || (ui.logTypeFilter === 'item' && e.type === 'location' && e.alsoItem));
+    const ents = sortEntitiesList(film, filtered, sc.id);
 
     container.innerHTML = `
       <div class="flex-col gap-4">
@@ -2155,6 +2740,7 @@
                 ${scenes.map(s => `<option value="${esc(s.id)}" ${s.id === sc.id ? 'selected' : ''}>Scene ${s.number}: ${esc(s.title)} (${formatTime(s.start)}–${formatTime(s.end)})</option>`).join('')}
               </select>
               <span class="tag tag-green mono">Length: ${formatTime(sc.end - sc.start)}</span>
+              <button id="logEditScBtn" class="btn btn-xs btn-amber-soft">✏️ Edit Scene</button>
             </div>
             <button id="toggleVidBtn" class="btn btn-sm btn-slate">🎥 ${ui.videoOpen ? 'Hide' : 'Open'} Local-Only Video Player</button>
           </div>
@@ -2164,13 +2750,13 @@
               <span style="font-size:12px;color:var(--ink-3);">Plays locally in your browser only — never uploaded or saved.</span>
               <label class="btn btn-xs btn-amber-soft" style="cursor:pointer;">📂 Open Local Video <input type="file" id="vidFileInp" accept="video/*" class="hidden" /></label>
             </div>
-            <video id="localVideoEl" controls class="${ui.videoUrl ? '' : 'hidden'}" style="width:100%;max-height:280px;border-radius:10px;background:#020617;" src="${ui.videoUrl || ''}"></video>
+            <video id="localVideoEl" controls class="${ui.videoUrl ? '' : 'hidden'}" style="width:100%;max-height:280px;border-radius:10px;background:#010409;" src="${ui.videoUrl || ''}"></video>
           </div>
 
           <div class="card-dark flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <button id="logPlayBtn" class="btn btn-sm btn-primary" style="min-width:80px;">${ui.timerRunning ? '⏸ Pause' : '▶ Play'}</button>
-              <span id="logTimerReadout" class="mono" style="font-size:18px;font-weight:800;color:#FCD34D;">${formatTime(ui.playheadSec)}</span>
+              <span id="logTimerReadout" class="mono" style="font-size:18px;font-weight:800;color:#fcd34d;">${formatTime(ui.playheadSec)}</span>
             </div>
             <div class="flex flex-wrap gap-1">
               <button data-nudge="-5" class="btn btn-xs btn-outline mono">-5s</button>
@@ -2187,7 +2773,13 @@
             <button data-log-f="all" class="pill ${ui.logTypeFilter === 'all' ? 'active' : ''}">All (${film.entities.length})</button>
             ${ENTITY_TYPES.map(t => `<button data-log-f="${t.key}" class="pill ${ui.logTypeFilter === t.key ? 'active' : ''}">${t.emoji} ${t.label}</button>`).join('')}
           </div>
-          <button id="logAddEntBtn" class="btn btn-sm btn-green">+ Add Entity</button>
+          <div class="flex items-center gap-2">
+            <div class="seg-switch">
+              <button id="logSortTime" class="seg-btn ${ui.tlSortMode === 'time' ? 'active' : ''}">⏱ Highest Time</button>
+              <button id="logSortMan" class="seg-btn ${ui.tlSortMode === 'manual' ? 'active' : ''}">✋ Manual</button>
+            </div>
+            <button id="logAddEntBtn" class="btn btn-sm btn-green">+ Add Entity</button>
+          </div>
         </div>
 
         <div class="flex-col gap-3">
@@ -2212,6 +2804,7 @@
                     <button data-add-iv="${esc(ent.id)}" class="btn btn-xs btn-slate">+ Interval</button>
                     <button data-full-iv="${esc(ent.id)}" class="btn btn-xs btn-amber-soft">Full Scene</button>
                     <button data-edit-ent="${esc(ent.id)}" class="btn btn-xs btn-outline">✏️</button>
+                    <button data-del-ent="${esc(ent.id)}" class="btn btn-xs btn-danger">🗑️</button>
                   </div>
                 </div>
                 ${directIvs.length ? directIvs.map(iv => `
@@ -2222,7 +2815,7 @@
                     <span style="font-size:12px;color:var(--ink-3);">Out</span>
                     <input data-out="${esc(iv.id)}" value="${formatTime(iv.outSec)}" class="mono" style="width:76px;padding:5px 8px;font-size:12px;" />
                     <button data-st-out="${esc(iv.id)}" class="btn btn-xs btn-green-soft">⏱</button>
-                    <span class="mono" style="margin-left:auto;font-weight:700;color:#34D399;font-size:12px;">${formatTime(Math.max(0, iv.outSec - iv.inSec))}</span>
+                    <span class="mono" style="margin-left:auto;font-weight:700;color:#34d399;font-size:12px;">${formatTime(Math.max(0, iv.outSec - iv.inSec))}</span>
                     <button data-del-iv="${esc(iv.id)}" class="btn btn-xs btn-danger">✕</button>
                   </div>
                 `).join('') : `<div style="font-size:12px;color:var(--ink-4);">${effSec > 0 ? `Auto-tracked ${formatTime(effSec)} from child entities.` : 'Not logged in this scene yet (0:00).'}</div>`}
@@ -2244,10 +2837,10 @@
       if (s) setPlayhead(s.start);
       saveState(); renderLogTab();
     };
+    document.getElementById('logEditScBtn').onclick = () => openSceneModal({ existing: sc });
     document.getElementById('toggleVidBtn').onclick = () => { ui.videoOpen = !ui.videoOpen; renderLogTab(); };
     document.getElementById('vidFileInp').onchange = (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
+      const f = e.target.files?.[0]; if (!f) return;
       if (ui.videoUrl) URL.revokeObjectURL(ui.videoUrl);
       ui.videoUrl = URL.createObjectURL(f);
       renderLogTab(); toast('Local video loaded.');
@@ -2256,10 +2849,16 @@
     document.getElementById('logJumpStart').onclick = () => setPlayhead(sc.start);
     container.querySelectorAll('[data-nudge]').forEach(b => b.onclick = () => setPlayhead(ui.playheadSec + parseInt(b.dataset.nudge, 10)));
     container.querySelectorAll('[data-log-f]').forEach(b => b.onclick = () => { ui.logTypeFilter = b.dataset.logF; renderLogTab(); });
+    document.getElementById('logSortTime').onclick = () => { ui.tlSortMode = 'time'; renderLogTab(); };
+    document.getElementById('logSortMan').onclick = () => { ui.tlSortMode = 'manual'; renderLogTab(); };
     document.getElementById('logAddEntBtn').onclick = () => openEntityModal({ defaultType: ui.logTypeFilter === 'all' ? 'character' : ui.logTypeFilter, scene: sc, addFullInterval: true });
     container.querySelectorAll('[data-edit-ent]').forEach(b => b.onclick = () => {
       const ent = film.entities.find(x => x.id === b.dataset.editEnt);
       if (ent) openEntityModal({ existing: ent });
+    });
+    container.querySelectorAll('[data-del-ent]').forEach(b => b.onclick = () => {
+      const ent = film.entities.find(x => x.id === b.dataset.delEnt);
+      if (ent) openDeleteEntityModal(ent);
     });
     container.querySelectorAll('[data-add-iv]').forEach(b => b.onclick = () => {
       film.intervals.push({ id: uid('iv'), sceneId: sc.id, entityId: b.dataset.addIv, inSec: Math.max(sc.start, Math.min(sc.end - 1, ui.playheadSec)), outSec: sc.end });
@@ -2297,7 +2896,7 @@
   }
 
   // ===========================================================================
-  // 10. TAB 4: 🏆 LEADERBOARD (SCENE MATRIX), 16:9 RACE CHART & CROSS-FILM
+  // 10. TAB 4: 🏆 LEADERBOARD (MATRIX, CROSS-FILM SCOPE, 16:9 RACE CHART)
   // ===========================================================================
   function buildMatrixRows(film) {
     const scenes = film.scenes.filter(s => s.type === 'scene');
@@ -2324,9 +2923,9 @@
       <div class="flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-2">
-            <button data-lb-sub="matrix" class="btn btn-sm ${ui.lbSub === 'matrix' ? 'btn-primary' : 'btn-outline'}">📋 Scene-by-Scene Matrix</button>
+            <button data-lb-sub="matrix" class="btn btn-sm ${ui.lbSub === 'matrix' ? 'btn-primary' : 'btn-outline'}">📋 Current Film Matrix</button>
+            <button data-lb-sub="cross" class="btn btn-sm ${ui.lbSub === 'cross' ? 'btn-primary' : 'btn-outline'}">🌍 Phase / Saga / Franchise Totals</button>
             <button data-lb-sub="race" class="btn btn-sm ${ui.lbSub === 'race' ? 'btn-primary' : 'btn-outline'}">🏎️ 16:9 YouTube Race Chart</button>
-            <button data-lb-sub="cross" class="btn btn-sm ${ui.lbSub === 'cross' ? 'btn-primary' : 'btn-outline'}">🌍 Cross-Film Totals</button>
           </div>
           <button id="expLbPngBtn" class="btn btn-sm btn-green">📸 Export 1920×1080 Leaderboard PNG</button>
         </div>
@@ -2373,8 +2972,8 @@
               <tr>
                 <th style="width:44px;text-align:center;">#</th>
                 <th class="sticky-col" style="min-width:230px;">Entity</th>
-                ${scenes.map(s => `<th style="text-align:right;" title="Scene ${s.number}: ${esc(s.title)}"><div style="color:#FCD34D;">Sc. ${s.number}</div><div style="font-size:10px;font-weight:400;text-transform:none;max-width:105px;" class="truncate">${esc(s.title)}</div></th>`).join('')}
-                <th style="text-align:right;background:rgba(245,158,11,0.12);color:#FCD34D;">Film Total</th>
+                ${scenes.map(s => `<th style="text-align:right;" title="Scene ${s.number}: ${esc(s.title)}"><div style="color:#fcd34d;">Sc. ${s.number}</div><div style="font-size:10px;font-weight:400;text-transform:none;max-width:105px;" class="truncate">${esc(s.title)}</div></th>`).join('')}
+                <th style="text-align:right;background:rgba(245,158,11,0.12);color:#fcd34d;">Film Total</th>
               </tr>
             </thead>
             <tbody>
@@ -2399,7 +2998,7 @@
                       </div>
                     </td>
                     ${r.perScene.map(sec => `<td class="mono" style="text-align:right;color:${sec > 0 ? 'var(--ink-1)' : 'var(--ink-4)'};font-weight:${sec > 0 ? '600' : '400'};">${sec > 0 ? formatTime(sec) : '—'}</td>`).join('')}
-                    <td class="mono" style="text-align:right;font-weight:800;color:#FCD34D;background:rgba(245,158,11,0.08);">${formatTime(r.total)}</td>
+                    <td class="mono" style="text-align:right;font-weight:800;color:#fcd34d;background:rgba(245,158,11,0.08);">${formatTime(r.total)}</td>
                   </tr>
                 `;
               }).join('')}
@@ -2425,9 +3024,19 @@
   }
 
   function renderCrossFilmView() {
-    const box = document.getElementById('lbContent');
+    const fr = activeFranchise(), sg = activeSaga(), ph = activePhase();
+    let films = [];
+    let scopeLabel = '';
+    if (ui.lbCrossScope === 'phase') {
+      films = ph.films; scopeLabel = `${ph.name}`;
+    } else if (ui.lbCrossScope === 'saga') {
+      films = sg.phases.flatMap(p => p.films); scopeLabel = `${sg.name}`;
+    } else {
+      films = fr.sagas.flatMap(s => s.phases.flatMap(p => p.films)); scopeLabel = `${fr.name}`;
+    }
+
     const map = new Map();
-    for (const f of state.films) {
+    for (const f of films) {
       for (const e of f.entities) {
         if (!state.showUniversePlanet && e.hideInSimple) continue;
         const key = `${e.type}::${e.name.toLowerCase()}`;
@@ -2439,17 +3048,26 @@
       }
     }
     const rows = Array.from(map.values()).sort((a, b) => b.total - a.total);
+    const box = document.getElementById('lbContent');
+
     box.innerHTML = `
       <div class="card flex-col gap-3">
-        <div class="section-title">🌍 Cross-Film Totals (${state.films.length} Film${state.films.length === 1 ? '' : 's'})</div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="section-title">🌍 Cross-Film Totals — ${esc(scopeLabel)} (${films.length} Film${films.length === 1 ? '' : 's'})</div>
+          <div class="seg-switch">
+            <button data-cs="phase" class="seg-btn ${ui.lbCrossScope === 'phase' ? 'active' : ''}">Current Phase</button>
+            <button data-cs="saga" class="seg-btn ${ui.lbCrossScope === 'saga' ? 'active' : ''}">Current Saga</button>
+            <button data-cs="franchise" class="seg-btn ${ui.lbCrossScope === 'franchise' ? 'active' : ''}">Entire Franchise</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th style="width:44px;text-align:center;">#</th>
                 <th class="sticky-col">Entity</th>
-                ${state.films.map(f => `<th style="text-align:right;">${esc(f.title)} (${f.year})</th>`).join('')}
-                <th style="text-align:right;color:#FCD34D;">All-Time Total</th>
+                ${films.map(f => `<th style="text-align:right;">${esc(f.title)} (${f.year})</th>`).join('')}
+                <th style="text-align:right;color:#fcd34d;">Cumulative Total</th>
               </tr>
             </thead>
             <tbody>
@@ -2457,8 +3075,8 @@
                 <tr>
                   <td class="mono" style="text-align:center;color:var(--ink-3);">${i + 1}</td>
                   <td class="sticky-col"><div class="flex items-center gap-2">${avatarHtml(r.ent, 26)}<strong>${esc(r.ent.name)}</strong><span class="tag">${r.ent.type}</span></div></td>
-                  ${state.films.map(f => `<td class="mono" style="text-align:right;">${r.byFilm[f.id] ? formatTime(r.byFilm[f.id]) : '—'}</td>`).join('')}
-                  <td class="mono" style="text-align:right;font-weight:800;color:#FCD34D;">${formatTime(r.total)}</td>
+                  ${films.map(f => `<td class="mono" style="text-align:right;">${r.byFilm[f.id] ? formatTime(r.byFilm[f.id]) : '—'}</td>`).join('')}
+                  <td class="mono" style="text-align:right;font-weight:800;color:#fcd34d;">${formatTime(r.total)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -2466,6 +3084,7 @@
         </div>
       </div>
     `;
+    box.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { ui.lbCrossScope = b.dataset.cs; renderCrossFilmView(); });
   }
 
   // --- 16:9 YouTube Race Chart ---
@@ -2473,10 +3092,7 @@
   function getAvatarImg(ent) {
     if (!ent.avatar) return null;
     if (imgCache.has(ent.avatar)) return imgCache.get(ent.avatar);
-    const img = new Image();
-    img.src = ent.avatar;
-    imgCache.set(ent.avatar, img);
-    return img;
+    const img = new Image(); img.src = ent.avatar; imgCache.set(ent.avatar, img); return img;
   }
 
   function drawCanvasAvatar(ctx, ent, cx, cy, r) {
@@ -2522,7 +3138,7 @@
               ${ENTITY_TYPES.map(t => `<option value="${t.key}" ${ui.raceType === t.key ? 'selected' : ''}>${t.emoji} ${t.label}</option>`).join('')}
             </select>
           </div>
-          <span id="raceReadout" class="mono" style="font-weight:800;color:#FCD34D;">${formatTime(ui.raceSec)} / ${formatTime(maxSec)}</span>
+          <span id="raceReadout" class="mono" style="font-weight:800;color:#fcd34d;">${formatTime(ui.raceSec)} / ${formatTime(maxSec)}</span>
         </div>
         <input id="raceScrub" type="range" min="0" max="${maxSec}" value="${Math.floor(ui.raceSec)}" class="w-full" />
         <div class="race-box"><canvas id="raceCanvas" width="1280" height="720"></canvas></div>
@@ -2553,22 +3169,20 @@
   }
 
   function drawRace(film, maxSec) {
-    const c = document.getElementById('raceCanvas');
-    if (!c) return;
-    const ctx = c.getContext('2d');
-    const W = c.width, H = c.height;
+    const c = document.getElementById('raceCanvas'); if (!c) return;
+    const ctx = c.getContext('2d'), W = c.width, H = c.height;
     const ro = document.getElementById('raceReadout'); if (ro) ro.textContent = `${formatTime(ui.raceSec)} / ${formatTime(maxSec)}`;
     const sc = document.getElementById('raceScrub'); if (sc) sc.value = Math.floor(ui.raceSec);
 
-    ctx.fillStyle = '#0B1120'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#E2E8F0'; ctx.font = '800 34px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#e6edf3'; ctx.font = '800 34px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText(`${film.title} (${film.year}) — Screen Time Race`, 54, 66);
 
-    ctx.fillStyle = '#FBBF24'; ctx.font = '700 40px monospace'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#fbbf24'; ctx.font = '700 40px monospace'; ctx.textAlign = 'right';
     ctx.fillText(formatTime(ui.raceSec), W - 54, 68);
 
     const curSeg = film.scenes.find(s => ui.raceSec >= s.start && ui.raceSec <= s.end);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '600 18px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#8b949e'; ctx.font = '600 18px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText(curSeg ? (curSeg.type === 'titlecard' ? curSeg.title : `Scene ${curSeg.number}: ${curSeg.title}`) : 'Scenetime Studio', 54, 100);
 
     const items = film.entities
@@ -2587,11 +3201,11 @@
       const y = 140 + i * 52;
       const bw = Math.max(10, (it.sec / maxV) * (W - 470));
       drawCanvasAvatar(ctx, it.ent, 74, y + 20, 18);
-      ctx.fillStyle = '#E2E8F0'; ctx.font = '600 19px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#e6edf3'; ctx.font = '600 19px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(it.ent.name.slice(0, 22), 104, y + 20);
       ctx.fillStyle = it.ent.color || '#3B82F6';
       ctx.beginPath(); ctx.roundRect(290, y + 4, bw, 32, 8); ctx.fill();
-      ctx.fillStyle = '#E2E8F0'; ctx.font = '700 18px monospace';
+      ctx.fillStyle = '#e6edf3'; ctx.font = '700 18px monospace';
       ctx.fillText(formatTime(it.sec), 290 + bw + 14, y + 20);
     });
   }
@@ -2601,24 +3215,24 @@
     const rows = buildMatrixRows(film).slice(0, 15);
     const c = document.createElement('canvas'); c.width = 1920; c.height = 1080;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#0B1120'; ctx.fillRect(0, 0, 1920, 1080);
-    ctx.fillStyle = '#E2E8F0'; ctx.font = '800 46px sans-serif';
+    ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, 1920, 1080);
+    ctx.fillStyle = '#e6edf3'; ctx.font = '800 46px sans-serif';
     ctx.fillText(`${film.title} (${film.year}) — Screen Time Leaderboard`, 80, 92);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '500 22px sans-serif';
+    ctx.fillStyle = '#8b949e'; ctx.font = '500 22px sans-serif';
     ctx.fillText(`${film.version} • Scenetime Studio`, 80, 132);
 
     const maxV = Math.max(1, rows[0]?.total || 1);
     rows.forEach((r, i) => {
       const y = 185 + i * 56;
       const bw = Math.max(12, (r.total / maxV) * 1200);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#8b949e'; ctx.font = '700 22px monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       ctx.fillText(`#${i + 1}`, 110, y + 22);
       drawCanvasAvatar(ctx, r.ent, 150, y + 22, 20);
-      ctx.fillStyle = '#E2E8F0'; ctx.font = '600 24px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#e6edf3'; ctx.font = '600 24px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(r.ent.name.slice(0, 24), 186, y + 22);
       ctx.fillStyle = r.ent.color || '#3B82F6';
       ctx.beginPath(); ctx.roundRect(470, y + 4, bw, 36, 8); ctx.fill();
-      ctx.fillStyle = '#FBBF24'; ctx.font = '700 24px monospace';
+      ctx.fillStyle = '#fbbf24'; ctx.font = '700 24px monospace';
       ctx.fillText(formatTime(r.total), 470 + bw + 20, y + 22);
     });
     const a = document.createElement('a');
@@ -2632,24 +3246,24 @@
     const W = 1920, rowH = 44, H = Math.max(540, 150 + ents.length * rowH);
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#0B1120'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#E2E8F0'; ctx.font = '800 34px sans-serif';
+    ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#e6edf3'; ctx.font = '800 34px sans-serif';
     ctx.fillText(`${film.title} (${film.year}) — Per-Second Timeline`, 60, 64);
 
     const labelW = 340, trackW = W - labelW - 60, span = Math.max(1, bounds.end - bounds.start);
     film.scenes.forEach(s => {
       const x = labelW + ((s.start - bounds.start) / span) * trackW;
       const w = ((s.end - s.start) / span) * trackW;
-      if (s.type === 'titlecard') { ctx.fillStyle = 'rgba(100,116,139,0.28)'; ctx.fillRect(x, 105, Math.max(2, w), H - 125); }
+      if (s.type === 'titlecard') { ctx.fillStyle = 'rgba(139,148,158,0.28)'; ctx.fillRect(x, 105, Math.max(2, w), H - 125); }
       else {
         ctx.strokeStyle = 'rgba(251,191,36,0.5)'; ctx.beginPath(); ctx.moveTo(x, 105); ctx.lineTo(x, H - 20); ctx.stroke();
-        ctx.fillStyle = '#FBBF24'; ctx.font = '700 14px sans-serif'; ctx.fillText(`S${s.number}`, x + 4, 98);
+        ctx.fillStyle = '#fbbf24'; ctx.font = '700 14px sans-serif'; ctx.fillText(`S${s.number}`, x + 4, 98);
       }
     });
     ents.forEach((ent, i) => {
       const y = 115 + i * rowH;
       drawCanvasAvatar(ctx, ent, 80, y + 18, 14);
-      ctx.fillStyle = '#E2E8F0'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#e6edf3'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(ent.name.slice(0, 22), 104, y + 18);
       const eff = getEffectiveIntervals(film, ent.id).merged;
       ctx.fillStyle = ent.color || '#3B82F6';
@@ -2685,9 +3299,9 @@
             </div>
             <span class="tag ${warns.length ? 'tag-amber' : 'tag-green'}">${warns.length ? `${warns.length} Warning${warns.length === 1 ? '' : 's'}` : '✓ All Clear'}</span>
           </div>
-          ${warns.length === 0 ? `<div class="card-dark" style="border-color:rgba(16,185,129,0.4);color:#A7F3D0;">No validation issues found in <strong>${esc(film.title)}</strong>!</div>` : warns.map(w => `
-            <div class="card-dark" style="border-color:${w.level === 'error' ? 'rgba(239,68,68,0.5)' : 'rgba(245,158,11,0.45)'};">
-              <div style="font-size:12px;font-weight:800;color:${w.level === 'error' ? '#FCA5A5' : '#FCD34D'};">${esc(w.title)}</div>
+          ${warns.length === 0 ? `<div class="card-dark" style="border-color:rgba(16,185,129,0.4);color:#a7f3d0;">No validation issues found in <strong>${esc(film.title)}</strong>!</div>` : warns.map(w => `
+            <div class="card-dark" style="border-color:${w.level === 'error' ? 'rgba(248,81,73,0.5)' : 'rgba(245,158,11,0.45)'};">
+              <div style="font-size:12px;font-weight:800;color:${w.level === 'error' ? '#fca5a5' : '#fcd34d'};">${esc(w.title)}</div>
               <div style="font-size:13px;margin-top:3px;">${esc(w.detail)}</div>
             </div>
           `).join('')}
@@ -2700,15 +3314,15 @@
           </div>
           <div class="grid-3">
             <button id="csvMatrixBtn" class="card-dark" style="text-align:left;cursor:pointer;">
-              <div style="font-weight:800;color:#FCD34D;">📋 Scene-by-Scene Matrix CSV</div>
+              <div style="font-weight:800;color:#fcd34d;">📋 Scene-by-Scene Matrix CSV</div>
               <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">Each Scene as a column + Film Total.</div>
             </button>
             <button id="csvSummaryBtn" class="card-dark" style="text-align:left;cursor:pointer;">
-              <div style="font-weight:800;color:#34D399;">🏆 Summary Leaderboard CSV</div>
+              <div style="font-weight:800;color:#34d399;">🏆 Summary Leaderboard CSV</div>
               <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">Ranked entities with totals & colors.</div>
             </button>
             <button id="csvIntervalsBtn" class="card-dark" style="text-align:left;cursor:pointer;">
-              <div style="font-weight:800;color:#7DD3FC;">⏱️ Detailed Interval Log CSV</div>
+              <div style="font-weight:800;color:#79c0ff;">⏱️ Detailed Interval Log CSV</div>
               <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">Every direct In/Out timestamp.</div>
             </button>
           </div>
@@ -2717,7 +3331,7 @@
         <div class="card flex-col gap-3">
           <div>
             <div class="section-title">💾 Local JSON Backup & Restore</div>
-            <div class="section-sub">Saves all films, scenes, entities, Location Types, and profile pictures. Backwards-compatible with older backups.</div>
+            <div class="section-sub">Saves your entire Franchise → Saga → Phase → Film hierarchy, entities, and avatars. Imports both old and new backups cleanly.</div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="expJsonBtn" class="btn btn-primary">⬇️ Export JSON Backup</button>
@@ -2778,7 +3392,7 @@
 
     document.getElementById('resetDemoBtn').onclick = () => {
       openModal('Reset to Iron Man Demo?', `
-        <p style="font-size:14px;">Replace current local data with the default Iron Man (2008) Scene 1 demo? Export JSON first if you want to keep your changes.</p>
+        <p style="font-size:14px;">Replace current local data with the default MCU → Infinity Saga → Phase 1 → Iron Man (2008) demo? Export JSON first if you want to keep your changes.</p>
         <div class="flex justify-between mt-4">
           <button id="cRst" class="btn btn-slate">Cancel</button>
           <button id="yRst" class="btn btn-danger">Reset Data</button>
@@ -2794,11 +3408,34 @@
   }
 
   // ===========================================================================
-  // 12. HEADER, NAVIGATION & BOOTSTRAP
+  // 12. HEADER, BREADCRUMB, NAVIGATION & BOOTSTRAP
   // ===========================================================================
   function renderHeader() {
-    const film = activeFilm();
-    document.getElementById('hdrFilm').textContent = `${film.title} (${film.year}) • ${film.version}`;
+    const fr = activeFranchise(), sg = activeSaga(), ph = activePhase(), film = activeFilm();
+    const bc = document.getElementById('breadcrumbBar');
+    bc.innerHTML = `
+      <select id="bcFr" class="bc-select" title="Franchise">
+        ${state.franchises.map(x => `<option value="${esc(x.id)}" ${x.id === fr.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+      </select>
+      <span class="bc-sep">▸</span>
+      <select id="bcSg" class="bc-select" title="Saga">
+        ${fr.sagas.map(x => `<option value="${esc(x.id)}" ${x.id === sg.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+      </select>
+      <span class="bc-sep">▸</span>
+      <select id="bcPh" class="bc-select" title="Phase">
+        ${sg.phases.map(x => `<option value="${esc(x.id)}" ${x.id === ph.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+      </select>
+      <span class="bc-sep">▸</span>
+      <select id="bcFilm" class="bc-select" title="Film / Title" style="border-color:rgba(245,158,11,0.55);color:#fcd34d;">
+        ${ph.films.map(x => `<option value="${esc(x.id)}" ${x.id === film.id ? 'selected' : ''}>${esc(x.title)} (${x.year})</option>`).join('')}
+      </select>
+    `;
+
+    document.getElementById('bcFr').onchange = (e) => { state.activeFranchiseId = e.target.value; state.activeSagaId = null; state.activePhaseId = null; state.activeFilmId = null; state.activeSceneId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
+    document.getElementById('bcSg').onchange = (e) => { state.activeSagaId = e.target.value; state.activePhaseId = null; state.activeFilmId = null; state.activeSceneId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
+    document.getElementById('bcPh').onchange = (e) => { state.activePhaseId = e.target.value; state.activeFilmId = null; state.activeSceneId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
+    document.getElementById('bcFilm').onchange = (e) => { state.activeFilmId = e.target.value; state.activeSceneId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
+
     const warns = computeWarnings(film);
     const badge = document.getElementById('navWarnBadge');
     if (warns.length) { badge.textContent = warns.length; badge.classList.remove('hidden'); }
@@ -2817,7 +3454,7 @@
   function renderAll() {
     renderHeader();
     if (ui.activeTab === 'timeline') renderTimelineTab();
-    else if (ui.activeTab === 'film') renderFilmTab();
+    else if (ui.activeTab === 'franchise') renderFranchiseTab();
     else if (ui.activeTab === 'log') renderLogTab();
     else if (ui.activeTab === 'leaderboard') renderLeaderboardTab();
     else if (ui.activeTab === 'validate') renderValidateTab();
@@ -2825,7 +3462,10 @@
 
   document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-  window.onload = () => switchTab('timeline');
+  window.onload = () => {
+    saveState();
+    switchTab('timeline');
+  };
 })();
 </script>
 </body>
