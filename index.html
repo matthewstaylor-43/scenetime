@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Scenetime Studio v8 — Mobile-Ready</title>
+  <title>Scenetime Studio v9</title>
   <style>
     :root {
       --bg-app: #0b101b;
@@ -18,7 +18,6 @@
       --ink-3: #94a3b8;
       --ink-4: #64748b;
       --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
       --accent-ink: #0b101b;
       --amber: #f59e0b;
       --green: #10b981;
@@ -47,7 +46,7 @@
     ::-webkit-scrollbar-thumb { background: #2a364d; border-radius: 999px; }
 
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
-    .container { width: 100%; max-width: 1460px; margin: 0 auto; padding: 0 12px; }
+    .container { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 12px; }
     .flex { display: flex; }
     .flex-col { display: flex; flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
@@ -90,6 +89,7 @@
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
       margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft);
     }
+    .bc-group { display: inline-flex; align-items: center; gap: 3px; }
     .bc-select {
       background: var(--bg-surface); border: 1px solid var(--border);
       color: var(--ink-1); border-radius: 8px; padding: 5px 8px;
@@ -148,7 +148,7 @@
     label.field-label { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
 
     .pill {
-      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700;
       border: 1px solid var(--border); background: var(--bg-input); color: var(--ink-3);
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
@@ -173,13 +173,12 @@
     .avatar {
       border-radius: 50%; object-fit: cover; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; background: #1b2436;
+      font-weight: 800; background: #1b2436; line-height: 1;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
-    /* Timeline (Solid Opaque Left Column + Crisp Full-Height Gridlines) */
+    /* Timeline (Solid Opaque Left Column + Slimmer Bars + Stacked Scene Pills) */
     .tl-shell { background: #0e1422; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .tl-scroll {
       display: flex; align-items: flex-start;
@@ -197,74 +196,98 @@
     }
     .tl-col-resizer:hover, .tl-col-resizer.dragging { background: rgba(56, 189, 248, 0.55); }
     .tl-head-left {
-      position: sticky; top: 0; z-index: 45; height: 48px; padding: 0 10px;
+      position: sticky; top: 0; z-index: 45; padding: 0 10px;
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid #2a364d; border-right: 1px solid #2a364d;
       font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--ink-3);
       background: #0f1522;
     }
+    .tl-sec-hdr-left {
+      position: relative; z-index: 25; height: 26px; padding: 0 10px;
+      display: flex; align-items: center; gap: 6px;
+      background: #0f1522; border-bottom: 1px solid #2a364d; border-right: 1px solid #2a364d;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; color: #7dd3fc; letter-spacing: 0.05em;
+    }
+    .tl-sec-hdr-right {
+      height: 26px; background: rgba(15, 21, 34, 0.85);
+      border-bottom: 1px solid #2a364d; position: relative; z-index: 2;
+    }
+
     .tl-label-row {
-      position: relative; z-index: 25; height: 56px; padding: 0 6px;
+      position: relative; z-index: 25; height: 42px; padding: 0 6px;
       display: flex; align-items: center; justify-content: space-between; gap: 4px;
       background: #131926; border-bottom: 1px solid #222d42; border-right: 1px solid #2a364d;
       cursor: pointer;
     }
+    .tl-label-row.is-slim { height: 30px; }
     .tl-label-row:nth-child(even) { background: #161e2e; }
     .tl-label-row.selected { background: #19273d; box-shadow: inset 3px 0 0 #38bdf8; }
+    .tl-label-row.is-hidden-ent { opacity: 0.58; }
+
+    .ent-click-zone { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+    .ent-click-zone:hover .ent-name-wrap { color: #7dd3fc; text-decoration: underline; }
     .ent-name-wrap {
-      font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--ink-1);
+      font-size: 12px; font-weight: 700; line-height: 1.15; color: var(--ink-1);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
       overflow: hidden; word-break: break-word;
     }
-    .ent-meta-line { display: flex; align-items: center; gap: 3px; margin-top: 2px; overflow: hidden; }
+    .is-slim .ent-name-wrap { font-size: 11px; -webkit-line-clamp: 1; }
+    .ent-sub-line {
+      font-size: 10px; color: var(--ink-4); line-height: 1.1; margin-top: 1px;
+      display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
     .tree-chev { background: transparent; border: none; color: var(--ink-3); font-size: 11px; cursor: pointer; width: 14px; flex-shrink: 0; }
 
     .tl-tracks { position: relative; flex-shrink: 0; background: #0e1422; }
     .tl-ruler {
-      position: sticky; top: 0; z-index: 20; height: 48px;
+      position: sticky; top: 0; z-index: 20;
       background: #0f1522; border-bottom: 1px solid #2a364d; cursor: pointer;
     }
     .tl-tick {
       position: absolute; top: 0; bottom: 0; border-left: 1px solid #2a364d;
-      padding: 4px 0 0 4px; font-size: 10px; font-family: var(--font-mono);
+      padding: 3px 0 0 4px; font-size: 10px; font-family: var(--font-mono);
       color: var(--ink-3); pointer-events: none;
     }
     .tl-seg-label {
-      position: absolute; bottom: 3px; padding: 2px 6px; border-radius: 5px;
-      font-size: 10px; font-weight: 700; max-width: 185px; overflow: hidden;
+      position: absolute; height: 19px; line-height: 19px; padding: 0 6px; border-radius: 5px;
+      font-size: 10px; font-weight: 700; max-width: 190px; overflow: hidden;
       text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
+      background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
     }
     .tl-rows-wrap { position: relative; width: 100%; }
     .tl-grid-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
     .tl-grid-line { position: absolute; top: 0; bottom: 0; border-left: 1px solid #1b2436; }
     .tl-scene-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 14; }
     .tl-row {
-      height: 56px; position: relative; z-index: 2;
+      height: 42px; position: relative; z-index: 2;
       border-bottom: 1px solid #222d42; touch-action: pan-x pan-y;
     }
+    .tl-row.is-slim { height: 30px; }
     .tl-row:nth-child(even) { background: rgba(255, 255, 255, 0.015); }
     .tl-row.selected { background: rgba(56, 189, 248, 0.08); }
 
     .tl-bar {
-      position: absolute; top: 10px; bottom: 10px; border-radius: 7px;
-      display: flex; align-items: center; padding: 0 6px;
+      position: absolute; top: 10px; bottom: 10px; border-radius: 6px;
+      display: flex; align-items: center; padding: 0 5px;
       font-size: 10px; font-family: var(--font-mono); font-weight: 700;
       overflow: hidden; cursor: pointer; z-index: 5; touch-action: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
     }
+    .is-slim .tl-bar { top: 7px; bottom: 7px; font-size: 9px; border-radius: 5px; }
     .tl-bar.selected-bar { outline: 2px solid #fde047; outline-offset: 1px; z-index: 12; }
     .tl-bar-inherited {
-      position: absolute; top: 13px; bottom: 13px; border-radius: 7px;
-      opacity: 0.42; z-index: 4; pointer-events: auto;
+      position: absolute; top: 12px; bottom: 12px; border-radius: 6px;
+      opacity: 0.42; z-index: 4; pointer-events: none;
       background-image: repeating-linear-gradient(-45deg, rgba(226,232,240,0.22), rgba(226,232,240,0.22) 5px, transparent 5px, transparent 10px);
       border: 1px dashed rgba(226, 232, 240, 0.5);
     }
-    .resize-handle { position: absolute; top: 0; bottom: 0; width: 11px; cursor: ew-resize; z-index: 10; touch-action: none; }
+    .is-slim .tl-bar-inherited { top: 8px; bottom: 8px; }
+    .resize-handle { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; z-index: 10; touch-action: none; }
     .resize-left { left: 0; }
     .resize-right { right: 0; }
 
-    .title-card-hatch, .intercut-barrier {
-      background-image: repeating-linear-gradient(-45deg, rgba(148,163,184,0.25), rgba(148,163,184,0.25) 6px, rgba(15,23,42,0.75) 6px, rgba(15,23,42,0.75) 12px);
+    .hatch-gap, .intercut-barrier {
+      background-image: repeating-linear-gradient(-45deg, rgba(148,163,184,0.22), rgba(148,163,184,0.22) 6px, rgba(15,23,42,0.72) 6px, rgba(15,23,42,0.72) 12px);
     }
     .intercut-barrier { border-left: 1px solid #64748b; border-right: 1px solid #64748b; display: flex; align-items: center; justify-content: center; }
     .intercut-barrier-txt { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9px; font-weight: 800; color: #cbd5e1; }
@@ -283,11 +306,31 @@
       color: #bae6fd; font-size: 12px; font-weight: 700;
     }
 
+    /* Entities Visual Tree & Drag-and-Drop */
+    .tree-drop-root {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 10px;
+      text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-3);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .tree-drop-root.drag-over { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+    .tree-node {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: grab; transition: border-color 0.12s, background 0.12s;
+    }
+    .tree-node:active { cursor: grabbing; }
+    .tree-node.drag-over { border-color: var(--accent); background: rgba(56, 189, 248, 0.16); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .tree-node.is-dragging { opacity: 0.45; }
+
+    /* Race Chart & Leaderboard */
+    .race-bar-track { flex: 1; height: 22px; background: #0e1422; border-radius: 6px; overflow: hidden; position: relative; }
+    .race-bar-fill { height: 100%; border-radius: 6px; transition: width 0.22s linear; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+
     /* Smart Searchable Combobox */
     .combo-wrap { position: relative; width: 100%; }
     .combo-list {
       position: absolute; top: calc(100% + 4px); left: 0; right: 0;
-      max-height: 220px; overflow-y: auto; z-index: 80;
+      max-height: 210px; overflow-y: auto; z-index: 80;
       background: #0e1422; border: 1px solid var(--accent); border-radius: 10px;
       box-shadow: 0 14px 32px rgba(0,0,0,0.7);
     }
@@ -300,9 +343,7 @@
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
     thead th { background: var(--bg-surface); padding: 9px 11px; font-size: 11px; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--border); white-space: nowrap; }
-    tbody td { padding: 9px 11px; border-bottom: 1px solid rgba(42, 54, 77, 0.6); vertical-align: middle; }
-    .sticky-col { position: sticky; left: 0; background: var(--bg-card); z-index: 5; }
-    thead .sticky-col { background: var(--bg-surface); z-index: 10; }
+    tbody td { padding: 8px 11px; border-bottom: 1px solid rgba(42, 54, 77, 0.6); vertical-align: middle; }
 
     /* Modal & Toast */
     .modal-overlay {
@@ -312,7 +353,7 @@
     }
     .modal-card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; width: 100%; max-width: 560px;
+      border-radius: 16px; width: 100%; max-width: 580px;
       max-height: 90vh; overflow-y: auto; padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
@@ -323,16 +364,13 @@
     .toast-err { background: #881337; border-color: #f43f5e; color: #ffe4e6; }
     .toast-info { background: #1b2436; border-color: #38bdf8; color: #e0f2fe; }
 
-    /* Mobile Responsive Overrides (< 768px) */
     @media (max-width: 768px) {
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
-      .bc-select { max-width: 145px; font-size: 11px; padding: 4px 6px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .bc-select { max-width: 140px; font-size: 11px; padding: 4px 6px; }
       .tl-left { width: 215px; min-width: 215px; max-width: 215px; }
-      .tl-label-row { height: 60px; padding: 0 4px; }
-      .tl-row { height: 60px; }
       .modal-overlay { align-items: flex-end; padding: 0; }
       .modal-card { border-radius: 18px 18px 0 0; max-height: 88vh; padding: 16px; }
-      .btn-sm, .btn-xs { min-height: 32px; }
+      .btn-sm, .btn-xs { min-height: 30px; }
     }
   </style>
 </head>
@@ -344,13 +382,13 @@
         <div class="brand">
           <div class="brand-icon">🎬</div>
           <div>
-            <div class="brand-title">Scenetime Studio <span class="tag tag-sky">v8</span></div>
+            <div class="brand-title">Scenetime Studio <span class="tag tag-sky">v9</span></div>
             <div class="brand-sub"><span id="hdrSave" class="save-ok">✓ Saved locally</span></div>
           </div>
         </div>
         <nav class="main-nav">
-          <button class="nav-btn active" data-tab="timeline">📊 Timeline</button>
-          <button class="nav-btn" data-tab="franchise">🎬 Franchise & Scenes</button>
+          <button class="nav-btn active" data-tab="timeline">⏱️ Timeline</button>
+          <button class="nav-btn" data-tab="scenes">🎬 Scenes</button>
           <button class="nav-btn" data-tab="entities">🧩 Entities</button>
           <button class="nav-btn" data-tab="leaderboard">🏆 Leaderboard & Race</button>
           <button class="nav-btn" data-tab="validate">⚠️ Validate & Export <span id="navWarnBadge" class="badge-warn hidden">0</span></button>
@@ -362,7 +400,7 @@
 
   <main class="container">
     <section id="tab-timeline" class="tab-panel"></section>
-    <section id="tab-franchise" class="tab-panel hidden"></section>
+    <section id="tab-scenes" class="tab-panel hidden"></section>
     <section id="tab-entities" class="tab-panel hidden"></section>
     <section id="tab-leaderboard" class="tab-panel hidden"></section>
     <section id="tab-validate" class="tab-panel hidden"></section>
@@ -386,41 +424,27 @@
   'use strict';
 
   // =========================================================================
-  // 1. CONSTANTS & HELPERS
+  // 1. CONSTANTS, EMOJIS & HELPERS
   // =========================================================================
-  const STORAGE_KEY = 'scenetime_studio_v8';
+  const STORAGE_KEY = 'scenetime_studio_v9';
   const COL_WIDTH_KEY = 'scenetime_tl_col_width';
-  const LEGACY_KEYS = ['scenetime_studio_v7', 'scenetime_studio_v6', 'scenetime_studio_v5', 'scenetime_studio_data', 'scenetime_studio_v3'];
+  const LEGACY_KEYS = ['scenetime_studio_v8', 'scenetime_studio_v7', 'scenetime_studio_v6', 'scenetime_studio_v5', 'scenetime_studio_data', 'scenetime_studio_v3'];
 
   const ENTITY_TYPES = [
     { key: 'character', label: 'Characters', singular: 'Character', emoji: '👤' },
     { key: 'group',     label: 'Groups',     singular: 'Group',     emoji: '🛡️' },
     { key: 'location',  label: 'Locations',  singular: 'Location',  emoji: '📍' },
-    { key: 'item',      label: 'Items',      singular: 'Item',      emoji: '🎒' },
+    { key: 'item',      label: 'Items',      singular: 'Item',      emoji: '🔧' },
     { key: 'song',      label: 'Music',      singular: 'Music',     emoji: '🎵' }
   ];
   const ALL_TYPE_KEYS = ENTITY_TYPES.map(t => t.key);
-  const CHAR_SUB_TYPES = ['Character', 'Form', 'Variant'];
-  const GROUP_TYPES = [
-    { key: 'Organization', emoji: '⚔️' }, { key: 'Team', emoji: '🦸' },
-    { key: 'Military / Gov', emoji: '🏛️' }, { key: 'Species', emoji: '🧬' },
-    { key: 'Family', emoji: '👪' }, { key: 'Company', emoji: '🏢' }, { key: 'Other', emoji: '🏷️' }
-  ];
-  const GROUP_TYPE_KEYS = GROUP_TYPES.map(g => g.key);
-  const LOCATION_TYPES = [
-    'Universe', 'Dimension / Realm', 'Galaxy / Planet', 'Continent',
-    'Country', 'State / Region', 'City / Town', 'District / Area', 'Specific Site / Building'
-  ];
+  const CHAR_SUB_TYPES = ['Character', 'Form', 'Alias'];
+  const DEFAULT_GROUP_SUBGROUPS = ['Business', 'Crime Organization', 'Military / Gov', 'News / Media', 'Species'];
+  const DEFAULT_ITEM_SUBGROUPS = ['Suit', 'Vehicle', 'Weapon', 'Element', 'Tech / Gadget'];
+  const LOCATION_TYPES = ['Universe', 'Planet', 'Country', 'State / Region', 'City / Town', 'Specific Site / Building'];
   const RECOMMENDED_PARENT_LOC = {
-    'Universe': null,
-    'Dimension / Realm': 'Universe',
-    'Galaxy / Planet': 'Universe',
-    'Continent': 'Galaxy / Planet',
-    'Country': 'Continent',
-    'State / Region': 'Country',
-    'City / Town': 'State / Region',
-    'District / Area': 'City / Town',
-    'Specific Site / Building': 'City / Town'
+    'Universe': null, 'Planet': 'Universe', 'Country': 'Planet',
+    'State / Region': 'Country', 'City / Town': 'State / Region', 'Specific Site / Building': 'City / Town'
   };
   const PALETTE = [
     '#DC2626', '#EA580C', '#D97706', '#65A30D', '#0D9488', '#0EA5E9',
@@ -452,21 +476,33 @@
     const lum = (0.299 * (parseInt(c.slice(0, 2), 16) || 0) + 0.587 * (parseInt(c.slice(2, 4), 16) || 0) + 0.114 * (parseInt(c.slice(4, 6), 16) || 0)) / 255;
     return lum > 0.62 ? '#0b101b' : '#e2e8f0';
   }
-  function initials(name) {
-    const p = String(name || '?').trim().split(/\s+/).filter(Boolean);
-    return !p.length ? '?' : (p.length === 1 ? p[0].slice(0, 2).toUpperCase() : (p[0][0] + p[p.length - 1][0]).toUpperCase());
+  function entityTypeEmoji(ent) {
+    if (ent.type === 'character') return ent.charSubType === 'Form' ? '🦸' : ent.charSubType === 'Alias' ? '🏷️' : '👤';
+    if (ent.type === 'group') return (ent.subgroups || []).includes('Species') ? '🧬' : '🛡️';
+    if (ent.type === 'location') return '📍';
+    if (ent.type === 'item') return '🔧';
+    return '🎵';
   }
-  function avatarHtml(ent, size = 24) {
+  function avatarHtml(ent, size = 22) {
     const border = `2px solid ${esc(ent.color || '#64748b')}`;
     if (ent.avatar) return `<img src="${ent.avatar}" alt="" class="avatar" style="width:${size}px;height:${size}px;border:${border};" />`;
-    return `<span class="avatar" style="width:${size}px;height:${size}px;background:${esc(ent.color || '#475569')};color:${contrastText(ent.color)};font-size:${Math.max(9, Math.floor(size * 0.38))}px;">${esc(initials(ent.name))}</span>`;
+    return `<span class="avatar" style="width:${size}px;height:${size}px;background:${esc(ent.color || '#475569')};font-size:${Math.max(10, Math.floor(size * 0.56))}px;">${entityTypeEmoji(ent)}</span>`;
   }
-  function groupTypeEmoji(gt) { return GROUP_TYPES.find(g => g.key === gt)?.emoji || '🛡️'; }
   function entitySubLabel(ent) {
     if (ent.type === 'character') return ent.charSubType || 'Character';
-    if (ent.type === 'group') return ent.groupType || 'Organization';
+    if (ent.type === 'group') return (ent.subgroups && ent.subgroups.length) ? ent.subgroups.join(', ') : 'Group';
     if (ent.type === 'location') return ent.locationType || 'Specific Site / Building';
-    return ent.type === 'item' ? 'Item' : 'Music';
+    if (ent.type === 'item') return (ent.subgroups && ent.subgroups.length) ? ent.subgroups.join(', ') : 'Item';
+    return 'Music';
+  }
+  function getEntitySubtitle(fr, ent) {
+    if (ent.hideSubtitle) return '';
+    if (ent.customSubtitle && ent.customSubtitle.trim()) return ent.customSubtitle.trim();
+    if (ent.parentId) {
+      const p = fr.entities.find(x => x.id === ent.parentId);
+      if (p) return p.name;
+    }
+    return '';
   }
   function cropAvatarFile(file) {
     return new Promise((resolve, reject) => {
@@ -490,7 +526,7 @@
     const box = document.getElementById('toastBox'), el = document.createElement('div');
     el.className = `toast toast-${kind}`; el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2600);
+    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2500);
   }
   function openModal(title, html, onReady) {
     document.getElementById('modalTitle').textContent = title;
@@ -526,33 +562,60 @@
   }
 
   // =========================================================================
-  // 2. DEFAULT DATA & ZERO-DATA-LOSS MIGRATION
+  // 2. DEFAULT DATA & ZERO-DATA-LOSS MIGRATION (v1–v8 -> v9)
   // =========================================================================
   function mapLegacyLocType(lt) {
     if (!lt) return 'Specific Site / Building';
-    const m = { 'Planet': 'Galaxy / Planet', 'Galaxy': 'Galaxy / Planet', 'Planet / Realm': 'Galaxy / Planet', 'Location': 'Specific Site / Building', 'Neighborhood / Borough': 'District / Area' };
+    const m = { 'Galaxy / Planet': 'Planet', 'Planet / Realm': 'Planet', 'Dimension / Realm': 'Universe', 'Continent': 'Planet', 'District / Area': 'City / Town', 'Location': 'Specific Site / Building' };
     return m[lt] || (LOCATION_TYPES.includes(lt) ? lt : 'Specific Site / Building');
+  }
+  function mapLegacyGroupType(gt) {
+    if (!gt) return [];
+    const m = { 'Company': 'Business', 'Organization': 'Crime Organization', 'Military / Gov': 'Military / Gov', 'Species': 'Species' };
+    return [m[gt] || gt];
+  }
+
+  function ensureMcuSagas(fr) {
+    if (!fr.name.toLowerCase().includes('marvel') && !fr.name.toLowerCase().includes('mcu')) return;
+    let inf = fr.sagas.find(s => s.name.toLowerCase().includes('infinity'));
+    if (inf) {
+      inf.name = 'Infinity Saga';
+      ['Phase 1', 'Phase 2', 'Phase 3'].forEach(pn => {
+        if (!inf.phases.some(p => p.name === pn)) inf.phases.push({ id: uid('ph'), name: pn, films: [] });
+      });
+    }
+    if (!fr.sagas.some(s => s.name.toLowerCase().includes('multiverse'))) {
+      fr.sagas.push({
+        id: 'sg_multiverse', name: 'Multiverse Saga',
+        phases: [
+          { id: 'ph_4', name: 'Phase 4', films: [] },
+          { id: 'ph_5', name: 'Phase 5', films: [] },
+          { id: 'ph_6', name: 'Phase 6', films: [] }
+        ]
+      });
+    }
   }
 
   function createDefaultState() {
     const frId = 'fr_mcu';
-    const eTony = 'ent_tony', eIM = 'ent_im', eSI = 'ent_si', eUSAF = 'ent_usaf', eTR = 'ent_tenrings',
-          eEarth = 'ent_earth', eAfghan = 'ent_afghan', eLB = 'ent_longbeach', eSHQ = 'ent_starkhq';
+    const eTony = 'ent_tony', eIM = 'ent_im', eHuman = 'ent_human', eSI = 'ent_si', eUSAF = 'ent_usaf', eTR = 'ent_tenrings',
+          eEarth = 'ent_earth', eAfghan = 'ent_afghan', eMk3 = 'ent_mk3';
     const entities = [
-      { id: eTony,   franchiseId: frId, type: 'character', charSubType: 'Character', name: 'Tony Stark', color: '#DC2626', parentId: null, extraRollups: [], sortOrder: 0, avatar: null },
-      { id: eIM,     franchiseId: frId, type: 'character', charSubType: 'Form',      name: 'Iron Man',   color: '#D97706', parentId: eTony, extraRollups: [], sortOrder: 1, avatar: null },
-      { id: eSI,     franchiseId: frId, type: 'group', groupType: 'Company',         name: 'Stark Industries', color: '#0EA5E9', parentId: null, extraRollups: [], sortOrder: 2, avatar: null },
-      { id: eUSAF,   franchiseId: frId, type: 'group', groupType: 'Military / Gov',  name: 'U.S. Air Force',   color: '#2563EB', parentId: null, extraRollups: [], sortOrder: 3, avatar: null },
-      { id: eTR,     franchiseId: frId, type: 'group', groupType: 'Organization',    name: 'Ten Rings',        color: '#991B1B', parentId: null, extraRollups: [], sortOrder: 4, avatar: null },
-      { id: eEarth,  franchiseId: frId, type: 'location', locationType: 'Galaxy / Planet', name: 'Earth', color: '#3B82F6', parentId: null, extraRollups: [], sortOrder: 5, avatar: null, hideInSimple: true },
-      { id: eAfghan, franchiseId: frId, type: 'location', locationType: 'Country',         name: 'Afghanistan', color: '#EA580C', parentId: eEarth, extraRollups: [], sortOrder: 6, avatar: null },
-      { id: eLB,     franchiseId: frId, type: 'location', locationType: 'City / Town',     name: 'Long Beach',  color: '#0D9488', parentId: eEarth, extraRollups: [], sortOrder: 7, avatar: null },
-      { id: eSHQ,    franchiseId: frId, type: 'location', locationType: 'Specific Site / Building', name: 'Stark Industries Headquarters', color: '#6366F1', parentId: eLB, extraRollups: [{ id: 'erl_shq_si', targetId: eSI }], sortOrder: 8, avatar: null }
+      { id: eTony,   franchiseId: frId, type: 'character', charSubType: 'Character', name: 'Tony Stark', color: '#DC2626', parentId: null, speciesId: eHuman, extraRollups: [], subgroups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eIM,     franchiseId: frId, type: 'character', charSubType: 'Form',      name: 'Iron Man',   color: '#D97706', parentId: eTony, speciesId: null, extraRollups: [], subgroups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eHuman,  franchiseId: frId, type: 'group', subgroups: ['Species'],          name: 'Human',            color: '#10B981', parentId: null, extraRollups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eSI,     franchiseId: frId, type: 'group', subgroups: ['Business'],         name: 'Stark Industries', color: '#0EA5E9', parentId: null, extraRollups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eUSAF,   franchiseId: frId, type: 'group', subgroups: ['Military / Gov'],   name: 'U.S. Air Force',   color: '#2563EB', parentId: null, extraRollups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eTR,     franchiseId: frId, type: 'group', subgroups: ['Crime Organization'], name: 'Ten Rings',      color: '#991B1B', parentId: null, extraRollups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eEarth,  franchiseId: frId, type: 'location', locationType: 'Planet',  name: 'Earth',       color: '#3B82F6', parentId: null, extraRollups: [], subgroups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eAfghan, franchiseId: frId, type: 'location', locationType: 'Country', name: 'Afghanistan', color: '#EA580C', parentId: eEarth, extraRollups: [], subgroups: [], customSubtitle: '', hideSubtitle: false, avatar: null },
+      { id: eMk3,    franchiseId: frId, type: 'item', subgroups: ['Suit', 'Weapon'], name: 'Mark III Armor', color: '#E11D48', parentId: null, extraRollups: [], customSubtitle: '', hideSubtitle: false, avatar: null }
     ];
     const ironMan = {
       id: 'film_ironman_2008', title: 'Iron Man', year: 2008, version: 'Disney+',
       creditsStart: 7036, trueEnd: 7542,
       entityIds: entities.map(e => e.id),
+      hiddenEntityIds: [],
       filmRollups: [
         { id: 'rl_tony_si', entityId: eTony, targetId: eSI, isPrimary: true, mode: 'partial', blockChildren: true, excludedDirectIds: [], excludedChildKeys: [] }
       ],
@@ -566,44 +629,59 @@
         { id: 'iv_4', sceneId: 'sc_im_1', entityId: eTR,     inSec: 151, outSec: 208 }
       ]
     };
+    const fr = {
+      id: frId, name: 'Marvel Cinematic Universe (MCU)',
+      customSubgroups: { group: [...DEFAULT_GROUP_SUBGROUPS], item: [...DEFAULT_ITEM_SUBGROUPS] },
+      entities,
+      sagas: [
+        { id: 'sg_inf', name: 'Infinity Saga', phases: [
+          { id: 'ph_1', name: 'Phase 1', films: [ironMan] },
+          { id: 'ph_2', name: 'Phase 2', films: [] },
+          { id: 'ph_3', name: 'Phase 3', films: [] }
+        ] },
+        { id: 'sg_multiverse', name: 'Multiverse Saga', phases: [
+          { id: 'ph_4', name: 'Phase 4', films: [] },
+          { id: 'ph_5', name: 'Phase 5', films: [] },
+          { id: 'ph_6', name: 'Phase 6', films: [] }
+        ] }
+      ]
+    };
     return {
-      version: 8, activeFranchiseId: frId, activeSagaId: 'sg_inf', activePhaseId: 'ph_1',
-      activeFilmId: ironMan.id, activeSceneId: 'sc_im_1', showUniversePlanet: false,
-      franchises: [{ id: frId, name: 'Marvel Cinematic Universe (MCU)', entities, sagas: [{ id: 'sg_inf', name: 'The Infinity Saga', phases: [{ id: 'ph_1', name: 'Phase 1', films: [ironMan] }] }] }]
+      version: 9, activeFranchiseId: frId, activeSagaId: 'sg_inf', activePhaseId: 'ph_1',
+      activeFilmId: ironMan.id, activeSceneId: 'sc_im_1', franchises: [fr]
     };
   }
 
-  function normalizeEntityV8(e, franchiseId, idx = 0) {
+  function normalizeEntityV9(e, franchiseId) {
     let type = e.type || 'character', charSubType = e.charSubType || 'Character';
     if (type === 'form') { type = 'character'; charSubType = 'Form'; }
-    else if (type === 'variant') { type = 'character'; charSubType = 'Variant'; }
+    else if (type === 'variant' || charSubType === 'Variant') { type = 'character'; charSubType = 'Alias'; }
     else if (type === 'music') { type = 'song'; }
     const locationType = type === 'location' ? mapLegacyLocType(e.locationType) : '';
-    const groupType = type === 'group' ? (GROUP_TYPE_KEYS.includes(e.groupType) ? e.groupType : 'Organization') : '';
-    let parentId = e.parentId || null, legacyMode = e.nestingMode || 'permanent';
-    if (!e.nestingMode && e.tempParentId) { parentId = e.tempParentId; legacyMode = e.tempAccrue ? 'permanent' : 'temporary'; }
+    let subgroups = Array.isArray(e.subgroups) ? [...e.subgroups] : [];
+    if (type === 'group' && !subgroups.length && e.groupType) subgroups = mapLegacyGroupType(e.groupType);
     return {
       id: e.id || uid('ent'), franchiseId, type,
-      charSubType: type === 'character' ? charSubType : '',
-      groupType, locationType, name: e.name || 'Unnamed', color: e.color || '#38bdf8',
-      parentId: legacyMode === 'permanent' ? parentId : null,
+      charSubType: type === 'character' ? (CHAR_SUB_TYPES.includes(charSubType) ? charSubType : 'Character') : '',
+      locationType, subgroups, name: e.name || 'Unnamed', color: e.color || '#38bdf8',
+      parentId: e.parentId || null,
+      speciesId: e.speciesId || null,
       extraRollups: Array.isArray(e.extraRollups) ? e.extraRollups.map(r => ({ id: r.id || uid('erl'), targetId: r.targetId })) : [],
-      _legacyParentId: legacyMode !== 'permanent' ? parentId : null,
-      _legacyMode: legacyMode !== 'permanent' ? legacyMode : null,
-      sortOrder: typeof e.sortOrder === 'number' ? e.sortOrder : idx,
-      avatar: e.avatar || null, hideInSimple: Boolean(e.hideInSimple),
-      artist: e.artist || '', diegetic: e.diegetic || 'non-diegetic'
+      customSubtitle: e.customSubtitle || '',
+      hideSubtitle: Boolean(e.hideSubtitle),
+      avatar: e.avatar || null
     };
   }
 
-  function normalizeSceneV8(s) {
+  function normalizeSceneV9(s) {
     const segs = Array.isArray(s.segments) && s.segments.length
       ? s.segments.map(g => ({ start: g.start ?? 0, end: g.end ?? 0 })).filter(g => g.end > g.start).sort((a, b) => a.start - b.start)
       : [{ start: s.start ?? s.startSec ?? 0, end: s.end ?? s.endSec ?? 60 }];
+    const isTitle = s.type === 'titlecard' || s.isTitleCard || (s.number == null && s.sceneNumber == null);
     return {
       id: s.id || uid('sc'),
-      type: s.type || (s.isTitleCard ? 'titlecard' : 'scene'),
-      number: s.number ?? s.sceneNumber ?? null,
+      type: isTitle ? 'titlecard' : 'scene',
+      number: isTitle ? null : (s.number ?? s.sceneNumber ?? 1),
       title: s.title || 'Untitled',
       isIntercut: Boolean(s.isIntercut || segs.length > 1),
       segments: segs,
@@ -617,34 +695,41 @@
     if (!rawFranchises) {
       const legacyFilms = Array.isArray(raw.films) && raw.films.length ? raw.films : null;
       if (!legacyFilms) return createDefaultState();
-      rawFranchises = [{ id: 'fr_mcu', name: 'Marvel Cinematic Universe (MCU)', entities: [], sagas: [{ id: 'sg_inf', name: 'The Infinity Saga', phases: [{ id: 'ph_1', name: 'Phase 1', films: legacyFilms }] }] }];
+      rawFranchises = [{ id: 'fr_mcu', name: 'Marvel Cinematic Universe (MCU)', entities: [], sagas: [{ id: 'sg_inf', name: 'Infinity Saga', phases: [{ id: 'ph_1', name: 'Phase 1', films: legacyFilms }] }] }];
     }
 
     const franchises = rawFranchises.map(fr => {
       const frId = fr.id || uid('fr');
       const registry = [], regById = new Map(), regByKey = new Map();
+      const customSubgroups = {
+        group: Array.isArray(fr.customSubgroups?.group) && fr.customSubgroups.group.length ? [...fr.customSubgroups.group] : [...DEFAULT_GROUP_SUBGROUPS],
+        item: Array.isArray(fr.customSubgroups?.item) && fr.customSubgroups.item.length ? [...fr.customSubgroups.item] : [...DEFAULT_ITEM_SUBGROUPS]
+      };
       if (Array.isArray(fr.entities)) {
-        fr.entities.forEach((e, idx) => {
-          const ne = normalizeEntityV8(e, frId, idx);
+        fr.entities.forEach(e => {
+          const ne = normalizeEntityV9(e, frId);
+          if (ne.type === 'group') ne.subgroups.forEach(sg => { if (!customSubgroups.group.includes(sg)) customSubgroups.group.push(sg); });
+          if (ne.type === 'item') ne.subgroups.forEach(sg => { if (!customSubgroups.item.includes(sg)) customSubgroups.item.push(sg); });
           registry.push(ne); regById.set(ne.id, ne); regByKey.set(`${ne.type}::${ne.name.toLowerCase()}`, ne.id);
         });
       }
-      const sagas = (fr.sagas?.length ? fr.sagas : [{ id: uid('sg'), name: 'Main Saga', phases: [] }]).map(sg => ({
-        id: sg.id || uid('sg'), name: sg.name || 'Saga',
+      const sagas = (fr.sagas?.length ? fr.sagas : [{ id: uid('sg'), name: 'Infinity Saga', phases: [] }]).map(sg => ({
+        id: sg.id || uid('sg'),
+        name: sg.name === 'The Infinity Saga' ? 'Infinity Saga' : (sg.name || 'Saga'),
         phases: (sg.phases?.length ? sg.phases : [{ id: uid('ph'), name: 'Phase 1', films: [] }]).map(ph => ({
           id: ph.id || uid('ph'), name: ph.name || 'Phase 1',
           films: (ph.films || []).map(f => {
             const idRemap = new Map(), entityIds = new Set(Array.isArray(f.entityIds) ? f.entityIds : []);
             if (Array.isArray(f.entities)) {
-              f.entities.forEach((e, idx) => {
-                const ne = normalizeEntityV8(e, frId, registry.length + idx);
+              f.entities.forEach(e => {
+                const ne = normalizeEntityV9(e, frId);
                 const dk = `${ne.type}::${ne.name.toLowerCase()}`;
                 if (regById.has(ne.id)) entityIds.add(ne.id);
                 else if (regByKey.has(dk)) { const tid = regByKey.get(dk); idRemap.set(ne.id, tid); entityIds.add(tid); }
                 else { registry.push(ne); regById.set(ne.id, ne); regByKey.set(dk, ne.id); entityIds.add(ne.id); }
               });
             }
-            const scenes = (f.scenes || f.segments || []).map(normalizeSceneV8).sort((a, b) => getSceneBounds(a).start - getSceneBounds(b).start);
+            const scenes = (f.scenes || f.segments || []).map(normalizeSceneV9).sort((a, b) => getSceneBounds(a).start - getSceneBounds(b).start);
             const intervals = (f.intervals || []).map(iv => {
               const eid = idRemap.get(iv.entityId) || iv.entityId;
               entityIds.add(eid);
@@ -652,53 +737,46 @@
             });
             const filmRollups = Array.isArray(f.filmRollups) ? f.filmRollups.map(r => ({
               id: r.id || uid('rl'), entityId: idRemap.get(r.entityId) || r.entityId, targetId: idRemap.get(r.targetId) || r.targetId,
-              isPrimary: Boolean(r.isPrimary), mode: r.mode === 'temporary' ? 'temporary' : 'partial',
+              isPrimary: Boolean(r.isPrimary),
+              mode: ['film_full', 'partial', 'temporary'].includes(r.mode) ? r.mode : 'partial',
               blockChildren: Boolean(r.blockChildren),
               excludedDirectIds: Array.isArray(r.excludedDirectIds) ? [...r.excludedDirectIds] : [],
               excludedChildKeys: Array.isArray(r.excludedChildKeys) ? [...r.excludedChildKeys] : []
             })) : [];
-            registry.forEach(e => {
-              if (e._legacyParentId && entityIds.has(e.id) && !filmRollups.some(r => r.entityId === e.id && r.isPrimary)) {
-                filmRollups.push({ id: uid('rl'), entityId: e.id, targetId: e._legacyParentId, isPrimary: true, mode: e._legacyMode === 'temporary' ? 'temporary' : 'partial', blockChildren: false, excludedDirectIds: [], excludedChildKeys: [] });
-              }
-            });
             return {
               id: f.id || uid('film'), title: f.title || 'Untitled', year: f.year || 2008, version: f.version || 'Disney+',
               creditsStart: f.creditsStart ?? 6600, trueEnd: f.trueEnd ?? 7200,
-              entityIds: Array.from(entityIds).filter(id => regById.has(id)), filmRollups, scenes, intervals
+              entityIds: Array.from(entityIds).filter(id => regById.has(id)),
+              hiddenEntityIds: Array.isArray(f.hiddenEntityIds) ? [...f.hiddenEntityIds] : [],
+              filmRollups, scenes, intervals
             };
           })
         }))
       }));
-      registry.forEach(e => { delete e._legacyParentId; delete e._legacyMode; });
-      return { id: frId, name: fr.name || 'Franchise', entities: registry, sagas };
+      const frObj = { id: frId, name: fr.name || 'Franchise', customSubgroups, entities: registry, sagas };
+      ensureMcuSagas(frObj);
+      return frObj;
     });
 
     const f0 = franchises[0], s0 = f0.sagas[0], p0 = s0.phases[0];
-    if (!p0.films.length) return createDefaultState();
     return {
-      version: 8, activeFranchiseId: raw.activeFranchiseId || f0.id, activeSagaId: raw.activeSagaId || s0.id,
-      activePhaseId: raw.activePhaseId || p0.id, activeFilmId: raw.activeFilmId || p0.films[0].id,
-      activeSceneId: raw.activeSceneId || null, showUniversePlanet: Boolean(raw.showUniversePlanet), franchises
+      version: 9,
+      activeFranchiseId: raw.activeFranchiseId || f0.id,
+      activeSagaId: raw.activeSagaId || s0.id,
+      activePhaseId: raw.activePhaseId || p0.id,
+      activeFilmId: raw.activeFilmId || p0.films[0]?.id || null,
+      activeSceneId: raw.activeSceneId || null,
+      franchises
     };
   }
 
   function loadState() {
     try {
-      const v8 = localStorage.getItem(STORAGE_KEY);
-      if (v8) return normalizeState(JSON.parse(v8));
+      const v9 = localStorage.getItem(STORAGE_KEY);
+      if (v9) return normalizeState(JSON.parse(v9));
       for (const k of LEGACY_KEYS) {
         const old = localStorage.getItem(k);
         if (old) { const m = normalizeState(JSON.parse(old)); localStorage.setItem(STORAGE_KEY, JSON.stringify(m)); return m; }
-      }
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith('scenetime_') && k !== STORAGE_KEY && k !== COL_WIDTH_KEY) {
-          const parsed = JSON.parse(localStorage.getItem(k) || 'null');
-          if (parsed && (Array.isArray(parsed.films) || Array.isArray(parsed.franchises))) {
-            const m = normalizeState(parsed); localStorage.setItem(STORAGE_KEY, JSON.stringify(m)); return m;
-          }
-        }
       }
     } catch (err) { console.warn('Load fallback:', err); }
     return createDefaultState();
@@ -711,16 +789,20 @@
 
   const ui = {
     activeTab: 'timeline', playheadSec: 34, timerRunning: false, timerHandle: null,
-    tlColWidth: initW, tlTypes: new Set(ALL_TYPE_KEYS), tlCharSubTypes: new Set(['__ALL__']),
-    tlGroupTypes: new Set(['__ALL__']), tlLocTypes: new Set(['__ALL__']), tlSearch: '',
-    tlZoom: 3, tlScope: 'full', tlOnlyPresent: false, tlSortMode: 'time',
+    tlColWidth: initW, tlTypes: new Set(ALL_TYPE_KEYS), tlCharSub: '__ALL__',
+    tlGroupSub: '__ALL__', tlItemSub: '__ALL__', tlLocSub: '__ALL__', tlSearch: '',
+    tlZoom: 3, tlScope: 'full', tlOnlyPresent: false, tlShowHidden: false,
+    tlSortMode: 'time', // 'time' | 'type'
     tlCollapsed: new Set(), tlSelectedEntId: null, tlSelectedIvId: null, tlSelectedIvIds: new Set(),
     tlClipboard: null, undoStack: [],
     entFilter: 'all', entSearch: '',
-    lbScope: 'film', lbTypes: new Set(ALL_TYPE_KEYS), lbGroupType: '__ALL__', lbSearch: ''
+    lbScope: 'film', lbType: 'all', lbSub: '__ALL__', lbSearch: '', lbExcluded: new Set(),
+    racePlaying: false, raceSec: 0, raceTimer: null
   };
 
-  function saveState() {
+  // Debounced Save (300ms) for zero drag stall
+  let saveTimer = null;
+  function flushSave() {
     const el = document.getElementById('hdrSave');
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -729,17 +811,41 @@
       if (el) { el.className = 'save-warn'; el.textContent = '⚠ Storage blocked — Export JSON!'; }
     }
   }
+  function saveState(immediate = false) {
+    if (immediate) { clearTimeout(saveTimer); flushSave(); return; }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushSave, 300);
+  }
+  window.addEventListener('beforeunload', flushSave);
 
   function activeFranchise() { return state.franchises.find(x => x.id === state.activeFranchiseId) || (state.activeFranchiseId = state.franchises[0].id, state.franchises[0]); }
   function activeSaga() { const fr = activeFranchise(); return fr.sagas.find(x => x.id === state.activeSagaId) || (state.activeSagaId = fr.sagas[0].id, fr.sagas[0]); }
   function activePhase() { const sg = activeSaga(); return sg.phases.find(x => x.id === state.activePhaseId) || (state.activePhaseId = sg.phases[0].id, sg.phases[0]); }
-  function activeFilm() { const ph = activePhase(); return ph.films.find(x => x.id === state.activeFilmId) || (state.activeFilmId = ph.films[0].id, ph.films[0]); }
-  function activeScene(film) { const scs = film.scenes.filter(s => s.type === 'scene'); return scs.find(s => s.id === state.activeSceneId) || (scs[0] ? (state.activeSceneId = scs[0].id, scs[0]) : null); }
-  function filmEntities(fr, film) { const s = new Set(film.entityIds || []); return fr.entities.filter(e => s.has(e.id)); }
+  function activeFilm() {
+    const ph = activePhase();
+    if (!ph.films.length) return null;
+    return ph.films.find(x => x.id === state.activeFilmId) || (state.activeFilmId = ph.films[0].id, ph.films[0]);
+  }
+  function activeScene(film) {
+    if (!film) return null;
+    const scs = film.scenes.filter(s => s.type === 'scene');
+    return scs.find(s => s.id === state.activeSceneId) || (scs[0] ? (state.activeSceneId = scs[0].id, scs[0]) : null);
+  }
+  function filmEntities(fr, film) {
+    if (!film) return [];
+    const s = new Set(film.entityIds || []);
+    return fr.entities.filter(e => s.has(e.id));
+  }
 
   // =========================================================================
-  // 3. MULTI-PARENT & PARTIAL CHILD-BLOCK ROLL-UP ENGINE (v8)
+  // 3. MEMOIZED ROLL-UP ENGINE (CACHE + SPECIES + MULTI-PARENT)
   // =========================================================================
+  const rollupCache = new Map();
+  function invalidateCache(filmId = null) {
+    if (filmId) rollupCache.delete(filmId);
+    else rollupCache.clear();
+  }
+
   function mergeIntervals(list) {
     const valid = list.filter(iv => iv.outSec > iv.inSec).map(iv => ({ inSec: iv.inSec, outSec: iv.outSec })).sort((a, b) => a.inSec - b.inSec);
     if (!valid.length) return [];
@@ -753,7 +859,7 @@
   }
 
   function getEffectivePrimaryLink(fr, film, entityId) {
-    const filmPrim = (film.filmRollups || []).find(r => r.entityId === entityId && r.isPrimary);
+    const filmPrim = (film?.filmRollups || []).find(r => r.entityId === entityId && r.isPrimary);
     if (filmPrim) return { source: 'film', id: filmPrim.id, targetId: filmPrim.targetId, mode: filmPrim.mode, ref: filmPrim };
     const ent = fr.entities.find(e => e.id === entityId);
     if (ent && ent.parentId) return { source: 'franchise', id: 'perm_primary', targetId: ent.parentId, mode: 'permanent', ref: ent };
@@ -762,10 +868,11 @@
 
   function getAdditionalRollupLinks(fr, film, entityId) {
     const ent = fr.entities.find(e => e.id === entityId), out = [];
+    if (ent && ent.speciesId) out.push({ source: 'species', id: 'species_link', targetId: ent.speciesId, mode: 'permanent', ref: ent });
     if (ent && Array.isArray(ent.extraRollups)) {
       ent.extraRollups.forEach(r => { if (r.targetId) out.push({ source: 'franchise', id: r.id, targetId: r.targetId, mode: 'permanent', ref: r }); });
     }
-    (film.filmRollups || []).forEach(r => {
+    (film?.filmRollups || []).forEach(r => {
       if (r.entityId === entityId && !r.isPrimary && r.targetId) out.push({ source: 'film', id: r.id, targetId: r.targetId, mode: r.mode, ref: r });
     });
     return out;
@@ -792,48 +899,73 @@
     return false;
   }
 
-  function collectDescendantOnlyIntervals(fr, film, entityId, visited = new Set()) {
-    const nextV = new Set(visited); nextV.add(entityId);
-    const out = [];
+  function getFilmCache(fr, film) {
+    if (rollupCache.has(film.id)) return rollupCache.get(film.id);
+    const directMap = new Map();
+    for (const iv of film.intervals) {
+      if (iv.outSec <= iv.inSec) continue;
+      if (!directMap.has(iv.entityId)) directMap.set(iv.entityId, []);
+      directMap.get(iv.entityId).push(iv);
+    }
+    // Build reverse adjacency: targetId -> [{ childId, link }]
+    const incoming = new Map();
     for (const ent of fr.entities) {
-      if (ent.id === entityId || nextV.has(ent.id)) continue;
       for (const link of getAllOutgoingLinks(fr, film, ent.id)) {
-        if (link.targetId === entityId && link.mode !== 'temporary') {
-          out.push(...collectContributingForLink(fr, film, ent.id, link, nextV));
-        }
+        if (link.mode === 'temporary' || !link.targetId) continue;
+        if (!incoming.has(link.targetId)) incoming.set(link.targetId, []);
+        incoming.get(link.targetId).push({ childId: ent.id, link });
       }
     }
-    return out;
-  }
 
-  function collectContributingForLink(fr, film, childId, link, visited) {
-    if (visited.has(childId)) return [];
-    const nextV = new Set(visited); nextV.add(childId);
-    const direct = film.intervals.filter(iv => iv.entityId === childId && iv.outSec > iv.inSec).map(iv => ({ id: iv.id, entityId: iv.entityId, inSec: iv.inSec, outSec: iv.outSec }));
-    if (link.mode === 'permanent') return [...direct, ...collectDescendantOnlyIntervals(fr, film, childId, nextV)];
-    const r = link.ref;
-    const exclD = new Set(r.excludedDirectIds || []), exclC = new Set(r.excludedChildKeys || []);
-    const keptD = direct.filter(iv => !exclD.has(iv.id));
-    if (r.blockChildren) return keptD;
-    const desc = collectDescendantOnlyIntervals(fr, film, childId, nextV).filter(iv => !exclC.has(`${iv.entityId}::${iv.id}`));
-    return [...keptD, ...desc];
+    const descRawMemo = new Map();
+    const getDescRaw = (entityId, visited) => {
+      if (!visited.size && descRawMemo.has(entityId)) return descRawMemo.get(entityId);
+      const nextV = new Set(visited); nextV.add(entityId);
+      const out = [];
+      for (const { childId, link } of (incoming.get(entityId) || [])) {
+        if (nextV.has(childId)) continue;
+        const direct = directMap.get(childId) || [];
+        if (link.mode === 'permanent' || link.mode === 'film_full') {
+          out.push(...direct, ...getDescRaw(childId, nextV));
+        } else {
+          const r = link.ref, exclD = new Set(r.excludedDirectIds || []), exclC = new Set(r.excludedChildKeys || []);
+          out.push(...direct.filter(iv => !exclD.has(iv.id)));
+          if (!r.blockChildren) {
+            out.push(...getDescRaw(childId, nextV).filter(iv => !exclC.has(`${iv.entityId}::${iv.id}`)));
+          }
+        }
+      }
+      if (!visited.size) descRawMemo.set(entityId, out);
+      return out;
+    };
+
+    const effectiveMap = new Map(), inheritedMap = new Map();
+    for (const ent of fr.entities) {
+      const dRaw = directMap.get(ent.id) || [];
+      const inhRaw = getDescRaw(ent.id, new Set());
+      const inhMerged = mergeIntervals(inhRaw);
+      const effMerged = mergeIntervals([...dRaw, ...inhRaw]);
+      inheritedMap.set(ent.id, inhMerged);
+      effectiveMap.set(ent.id, { merged: effMerged, totalSeconds: effMerged.reduce((s, iv) => s + (iv.outSec - iv.inSec), 0) });
+    }
+    const cache = { directMap, effectiveMap, inheritedMap, descRawMemo };
+    rollupCache.set(film.id, cache);
+    return cache;
   }
 
   function getEffectiveIntervals(fr, film, entityId, scene = null) {
-    const direct = film.intervals.filter(iv => iv.entityId === entityId && iv.outSec > iv.inSec);
-    const desc = collectDescendantOnlyIntervals(fr, film, entityId, new Set());
-    let raw = [...direct, ...desc];
-    if (scene) {
-      const segs = getSceneSegments(scene), clipped = [];
-      for (const iv of raw) for (const g of segs) { const s = Math.max(iv.inSec, g.start), e = Math.min(iv.outSec, g.end); if (e > s) clipped.push({ inSec: s, outSec: e }); }
-      raw = clipped;
-    }
-    const merged = mergeIntervals(raw);
+    if (!film) return { merged: [], totalSeconds: 0 };
+    const cache = getFilmCache(fr, film);
+    const full = cache.effectiveMap.get(entityId) || { merged: [], totalSeconds: 0 };
+    if (!scene) return full;
+    const segs = getSceneSegments(scene), clipped = [];
+    for (const iv of full.merged) for (const g of segs) { const s = Math.max(iv.inSec, g.start), e = Math.min(iv.outSec, g.end); if (e > s) clipped.push({ inSec: s, outSec: e }); }
+    const merged = mergeIntervals(clipped);
     return { merged, totalSeconds: merged.reduce((s, iv) => s + (iv.outSec - iv.inSec), 0) };
   }
 
   function getInheritedIntervals(fr, film, entityId) {
-    return mergeIntervals(collectDescendantOnlyIntervals(fr, film, entityId, new Set()));
+    return getFilmCache(fr, film).inheritedMap.get(entityId) || [];
   }
 
   function buildTreeRows(fr, film, visibleList, scene = null) {
@@ -845,28 +977,28 @@
         kidsMap.get(prim.targetId).push(e);
       } else roots.push(e);
     }
-    const sortFn = (arr) => [...arr].sort((a, b) => ui.tlSortMode === 'manual'
-      ? (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.name.localeCompare(b.name)
-      : getEffectiveIntervals(fr, film, b.id, scene).totalSeconds - getEffectiveIntervals(fr, film, a.id, scene).totalSeconds || a.name.localeCompare(b.name));
+    const byTime = (arr) => [...arr].sort((a, b) => getEffectiveIntervals(fr, film, b.id, scene).totalSeconds - getEffectiveIntervals(fr, film, a.id, scene).totalSeconds || a.name.localeCompare(b.name));
     const res = [], seen = new Set();
     const walk = (nodes, depth) => {
-      for (const n of sortFn(nodes)) {
+      for (const n of byTime(nodes)) {
         if (seen.has(n.id)) continue; seen.add(n.id);
         const kids = kidsMap.get(n.id) || [], hasKids = kids.length > 0, collapsed = ui.tlCollapsed.has(n.id);
-        res.push({ ent: n, depth, hasKids, collapsed });
+        const isSlim = depth > 0 && n.type === 'character' && (n.charSubType === 'Form' || n.charSubType === 'Alias');
+        res.push({ kind: 'row', ent: n, depth, hasKids, collapsed, isSlim });
         if (hasKids && !collapsed) walk(kids, depth + 1);
       }
     };
-    walk(roots, 0);
+    if (ui.tlSortMode === 'type') {
+      for (const t of ENTITY_TYPES) {
+        const secRoots = roots.filter(r => r.type === t.key);
+        if (!secRoots.length) continue;
+        res.push({ kind: 'section', label: `${t.emoji} ${t.label}` });
+        walk(secRoots, 0);
+      }
+    } else {
+      walk(roots, 0);
+    }
     return res;
-  }
-
-  function swapManualOrder(fr, idA, idB) {
-    const a = fr.entities.find(e => e.id === idA), b = fr.entities.find(e => e.id === idB);
-    if (!a || !b) return;
-    [...fr.entities].sort((x, y) => (x.sortOrder ?? 0) - (y.sortOrder ?? 0)).forEach((e, i) => e.sortOrder = i);
-    const t = a.sortOrder; a.sortOrder = b.sortOrder; b.sortOrder = t;
-    saveState(); renderAll();
   }
 
   // =========================================================================
@@ -879,7 +1011,7 @@
         const exp = RECOMMENDED_PARENT_LOC[entDraft.locationType || 'Specific Site / Building'];
         return exp ? (c.type === 'location' && (c.locationType || 'Specific Site / Building') === exp) : c.type === 'location';
       }
-      if (entDraft.type === 'character') return (entDraft.charSubType === 'Form' || entDraft.charSubType === 'Variant') ? (c.type === 'character' && (c.charSubType || 'Character') === 'Character') : c.type === 'group';
+      if (entDraft.type === 'character') return (entDraft.charSubType === 'Form' || entDraft.charSubType === 'Alias') ? (c.type === 'character' && (c.charSubType || 'Character') === 'Character') : c.type === 'group';
       if (entDraft.type === 'group') return c.type === 'group';
       if (entDraft.type === 'item') return c.type === 'character' || c.type === 'group';
       return false;
@@ -923,10 +1055,11 @@
   }
 
   // =========================================================================
-  // 5. STITCHED INTERCUT TIMELINE GEOMETRY & CLIPBOARD / UNDO
+  // 5. TIMELINE GEOMETRY, STACKED SCENE PILLS, CLIPBOARD & UNDO
   // =========================================================================
   const BARRIER_W = 32;
   function buildTimelineLayout(film, pxPerSec) {
+    if (!film) return { focusedScene: null, chunks: [], totalW: 600, minSec: 0, maxSec: 600 };
     const focused = ui.tlScope.startsWith('scene:') ? film.scenes.find(s => s.id === ui.tlScope.slice(6) && s.type === 'scene') || null : null;
     if (focused) {
       const segs = getSceneSegments(focused), chunks = []; let x = 0;
@@ -959,6 +1092,31 @@
   }
   function findChunkAtPx(layout, relX) { return layout.chunks.find(c => c.kind === 'seg' && relX >= c.x && relX <= c.x + c.w) || null; }
 
+  // Compute non-overlapping vertical stacking lanes for Scene Pills
+  function computeStackedPills(film, layout) {
+    const items = [];
+    if (layout.focusedScene) {
+      const segs = layout.chunks.filter(c => c.kind === 'seg');
+      segs.forEach(c => items.push({ left: c.x + 4, text: `Sc. ${layout.focusedScene.number}${segs.length > 1 ? ` (Pt ${c.idx + 1})` : ''}: ${layout.focusedScene.title}` }));
+    } else {
+      film.scenes.filter(s => s.type === 'scene').forEach(sc => {
+        getSceneSegments(sc).forEach((g, idx) => {
+          items.push({ left: secToPx(layout, g.start), text: `Sc. ${sc.number}${sc.isIntercut ? `.${idx + 1}` : ''}: ${sc.title}` });
+        });
+      });
+    }
+    items.sort((a, b) => a.left - b.left);
+    const laneEnds = [];
+    items.forEach(it => {
+      const estW = Math.min(194, Math.max(64, it.text.length * 6.4 + 18));
+      let lane = laneEnds.findIndex(endX => it.left >= endX + 6);
+      if (lane === -1) { lane = laneEnds.length; laneEnds.push(it.left + estW); }
+      else laneEnds[lane] = it.left + estW;
+      it.lane = lane;
+    });
+    return { items, laneCount: Math.max(1, laneEnds.length) };
+  }
+
   function showLiveHud(x, y, s, e) {
     const hud = document.getElementById('tlLiveHud');
     hud.textContent = `Start: ${formatTime(s)} → End: ${formatTime(e)} (Dur: ${formatTime(Math.max(0, e - s))})`;
@@ -971,7 +1129,7 @@
     const r = document.getElementById('tlPlayheadReadout'); if (r) r.textContent = formatTime(ui.playheadSec);
     const sl = document.getElementById('tlScrub'); if (sl) sl.value = ui.playheadSec;
     const line = document.getElementById('tlPlayheadLine');
-    if (line) line.style.left = `${secToPx(buildTimelineLayout(activeFilm(), ui.tlZoom), ui.playheadSec)}px`;
+    if (line && activeFilm()) line.style.left = `${secToPx(buildTimelineLayout(activeFilm(), ui.tlZoom), ui.playheadSec)}px`;
   }
   function toggleTimer() {
     if (ui.timerRunning) { ui.timerRunning = false; clearInterval(ui.timerHandle); }
@@ -985,23 +1143,25 @@
   function performUndo() {
     if (!ui.undoStack.length) { toast('Nothing to undo.', 'info'); return; }
     const last = ui.undoStack.pop(), film = activeFilm();
-    if (film.id !== last.filmId) return;
+    if (!film || film.id !== last.filmId) return;
     film.intervals = JSON.parse(last.json);
+    invalidateCache(film.id);
     ui.tlSelectedIvIds.clear(); ui.tlSelectedIvId = null;
     saveState(); renderAll(); toast('Undid last change.');
   }
   function deleteSelectedBars() {
-    const film = activeFilm();
+    const film = activeFilm(); if (!film) return;
     const delIds = ui.tlSelectedIvIds.size ? ui.tlSelectedIvIds : (ui.tlSelectedIvId ? new Set([ui.tlSelectedIvId]) : new Set());
     if (!delIds.size) return;
     pushUndo(film);
     film.intervals = film.intervals.filter(x => !delIds.has(x.id));
+    invalidateCache(film.id);
     ui.tlSelectedIvIds.clear(); ui.tlSelectedIvId = null;
     saveState(); renderTimelineTab(true); renderHeader();
     toast(`Deleted ${delIds.size} interval${delIds.size === 1 ? '' : 's'}.`);
   }
   function copySelectedBars() {
-    const film = activeFilm();
+    const film = activeFilm(); if (!film) return;
     const selIds = ui.tlSelectedIvIds.size ? ui.tlSelectedIvIds : (ui.tlSelectedIvId ? new Set([ui.tlSelectedIvId]) : new Set());
     const bars = film.intervals.filter(iv => selIds.has(iv.id) && iv.outSec > iv.inSec).sort((a, b) => a.inSec - b.inSec);
     if (!bars.length) { toast('Select a bar first to copy.', 'info'); return; }
@@ -1013,8 +1173,8 @@
     renderTimelineTab(true); toast(`Copied ${ui.tlClipboard.summary}.`);
   }
   function pasteClipboard(targetEntIds, mode = 'exact', customStart = 0) {
-    if (!ui.tlClipboard || !targetEntIds.length) return;
-    const film = activeFilm(), clip = ui.tlClipboard;
+    const film = activeFilm(); if (!film || !ui.tlClipboard || !targetEntIds.length) return;
+    const clip = ui.tlClipboard;
     const shift = mode === 'exact' ? 0 : (mode === 'playhead' ? ui.playheadSec - clip.minStart : customStart - clip.minStart);
     pushUndo(film);
     for (const entId of targetEntIds) {
@@ -1024,7 +1184,7 @@
         film.intervals.push({ id: uid('iv'), sceneId: sc ? sc.id : null, entityId: entId, inSec, outSec });
       }
     }
-    saveState(); renderTimelineTab(true); renderHeader();
+    invalidateCache(film.id); saveState(); renderTimelineTab(true); renderHeader();
     toast(`Pasted to ${targetEntIds.length} entit${targetEntIds.length === 1 ? 'y' : 'ies'}.`);
   }
 
@@ -1038,10 +1198,111 @@
   });
 
   // =========================================================================
-  // 6. MODALS (MOBILE QUICK EDIT/ADD BAR, NESTING, PARTIAL, SCENE, ENTITY)
+  // 6. MODALS (SCENE RUNDOWN, SUBGROUPS, QUICK BAR, NESTING, PARTIAL, ENTITY)
   // =========================================================================
+  function openSceneRundownModal(ent) {
+    const fr = activeFranchise(), film = activeFilm(); if (!film) return;
+    const total = getEffectiveIntervals(fr, film, ent.id).totalSeconds;
+    const rows = film.scenes.filter(s => s.type === 'scene').map(sc => {
+      const t = getEffectiveIntervals(fr, film, ent.id, sc).totalSeconds;
+      return { sc, t };
+    }).filter(r => r.t > 0);
+    openModal(`🎬 Scene Rundown — ${ent.name}`, `
+      <div class="flex-col gap-3">
+        <div class="card-dark flex items-center justify-between">
+          <div class="flex items-center gap-2">${avatarHtml(ent, 30)}<div><strong>${esc(ent.name)}</strong><div style="font-size:11px;color:var(--ink-3);">${esc(entitySubLabel(ent))}</div></div></div>
+          <div class="mono" style="font-size:16px;font-weight:800;color:#34d399;">${formatTime(total)}</div>
+        </div>
+        <div class="flex-col gap-1" style="max-height:300px;overflow-y:auto;">
+          ${rows.map(r => `
+            <div class="card-dark flex items-center justify-between gap-2" style="padding:8px 10px;">
+              <div><span class="tag tag-sky">Sc. ${r.sc.number}</span> <strong style="font-size:12px;">${esc(r.sc.title)}</strong></div>
+              <div class="flex items-center gap-2">
+                <span class="mono" style="font-size:12px;font-weight:800;color:#34d399;">${formatTime(r.t)}</span>
+                <button data-jmp="${esc(r.sc.id)}" class="btn btn-xs btn-primary">Jump</button>
+              </div>
+            </div>
+          `).join('') || `<div class="card-dark" style="font-size:12px;color:var(--ink-3);text-align:center;">No scene appearances logged yet in ${esc(film.title)}.</div>`}
+        </div>
+        <div class="flex justify-between">
+          <button id="rdEd" class="btn btn-sm btn-slate">✏️ Edit Entity</button>
+          <button id="rdCl" class="btn btn-sm btn-primary">Close</button>
+        </div>
+      </div>
+    `, () => {
+      document.querySelectorAll('[data-jmp]').forEach(b => b.onclick = () => { closeModal(); setTimelineScope(film, `scene:${b.dataset.jmp}`); switchTab('timeline'); });
+      document.getElementById('rdEd').onclick = () => openEntityModal({ existing: ent });
+      document.getElementById('rdCl').onclick = closeModal;
+    });
+  }
+
+  function openManageSubgroupsModal(initialType = 'group') {
+    const fr = activeFranchise();
+    let curType = initialType, selectedSg = (fr.customSubgroups[curType] || [])[0] || '';
+    const renderBody = () => {
+      const list = fr.customSubgroups[curType] || [];
+      if (!list.includes(selectedSg)) selectedSg = list[0] || '';
+      const ents = fr.entities.filter(e => e.type === curType).sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById('modalBody').innerHTML = `
+        <div class="flex-col gap-3">
+          <div class="seg-switch">
+            <button type="button" data-sgt="group" class="seg-btn ${curType === 'group' ? 'active' : ''}">🛡️ Group Subgroups</button>
+            <button type="button" data-sgt="item" class="seg-btn ${curType === 'item' ? 'active' : ''}">🔧 Item Subgroups</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="newSgIn" type="text" class="w-full" placeholder="New subgroup name (e.g., Vehicle, News Channel)..." />
+            <button id="addSgBtn" class="btn btn-sm btn-green">+ Add</button>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${list.map(sg => `
+              <span class="pill pill-sub ${sg === selectedSg ? 'active' : ''}" data-pick-sg="${esc(sg)}">
+                ${esc(sg)} <span data-del-sg="${esc(sg)}" style="margin-left:4px;opacity:0.75;">✕</span>
+              </span>
+            `).join('')}
+          </div>
+          ${selectedSg ? `
+            <div class="card-dark flex-col gap-2">
+              <strong style="font-size:12px;color:#7dd3fc;">Check entities in "${esc(selectedSg)}":</strong>
+              <div class="flex-col gap-1" style="max-height:220px;overflow-y:auto;">
+                ${ents.map(e => `
+                  <label class="flex items-center justify-between" style="padding:5px 8px;background:#0e1422;border-radius:7px;cursor:pointer;font-size:12px;">
+                    <span class="flex items-center gap-2">${avatarHtml(e, 20)} <strong>${esc(e.name)}</strong></span>
+                    <input type="checkbox" data-sg-ent="${esc(e.id)}" ${(e.subgroups || []).includes(selectedSg) ? 'checked' : ''} />
+                  </label>
+                `).join('') || `<div style="font-size:12px;color:var(--ink-4);">No ${curType}s created yet.</div>`}
+              </div>
+            </div>
+          ` : ''}
+          <button id="sgDone" class="btn btn-sm btn-primary w-full">Done</button>
+        </div>
+      `;
+      document.querySelectorAll('[data-sgt]').forEach(b => b.onclick = () => { curType = b.dataset.sgt; renderBody(); });
+      document.getElementById('addSgBtn').onclick = () => {
+        const v = document.getElementById('newSgIn').value.trim(); if (!v) return;
+        if (!fr.customSubgroups[curType].includes(v)) { fr.customSubgroups[curType].push(v); selectedSg = v; saveState(); renderBody(); }
+      };
+      document.querySelectorAll('[data-pick-sg]').forEach(el => el.onclick = (ev) => {
+        if (ev.target.dataset.delSg) {
+          const d = ev.target.dataset.delSg;
+          fr.customSubgroups[curType] = fr.customSubgroups[curType].filter(x => x !== d);
+          fr.entities.forEach(e => { if (e.type === curType) e.subgroups = (e.subgroups || []).filter(x => x !== d); });
+          saveState(); renderAll(); renderBody(); return;
+        }
+        selectedSg = el.dataset.pickSg; renderBody();
+      });
+      document.querySelectorAll('[data-sg-ent]').forEach(chk => chk.onchange = () => {
+        const e = fr.entities.find(x => x.id === chk.dataset.sgEnt); if (!e) return;
+        const set = new Set(e.subgroups || []);
+        if (chk.checked) set.add(selectedSg); else set.delete(selectedSg);
+        e.subgroups = Array.from(set); saveState(); renderAll();
+      });
+      document.getElementById('sgDone').onclick = closeModal;
+    };
+    openModal('🏷️ Manage Subgroups', '', renderBody);
+  }
+
   function openQuickBarModal({ ent, existingIv = null }) {
-    const fr = activeFranchise(), film = activeFilm();
+    const fr = activeFranchise(), film = activeFilm(); if (!film) return;
     const focused = ui.tlScope.startsWith('scene:') ? film.scenes.find(s => s.id === ui.tlScope.slice(6)) : activeScene(film);
     const scBounds = focused ? getSceneBounds(focused) : { start: ui.playheadSec, end: ui.playheadSec + 30 };
     let inSec = existingIv ? existingIv.inSec : Math.max(scBounds.start, ui.playheadSec);
@@ -1053,36 +1314,26 @@
         <div class="card-dark flex-col gap-2">
           <label class="field-label">Start Timecode</label>
           <input id="qbIn" type="text" class="mono w-full" value="${formatTime(inSec)}" />
-          <div class="flex gap-1">
-            ${[-5, -1, 1, 5].map(d => `<button type="button" data-nudge-in="${d}" class="btn btn-xs btn-outline w-full mono">${d > 0 ? `+${d}s` : `${d}s`}</button>`).join('')}
-          </div>
+          <div class="flex gap-1">${[-5, -1, 1, 5].map(d => `<button type="button" data-ni="${d}" class="btn btn-xs btn-outline w-full mono">${d > 0 ? `+${d}s` : `${d}s`}</button>`).join('')}</div>
         </div>
         <div class="card-dark flex-col gap-2">
           <label class="field-label">End Timecode</label>
           <input id="qbOut" type="text" class="mono w-full" value="${formatTime(outSec)}" />
-          <div class="flex gap-1">
-            ${[-5, -1, 1, 5].map(d => `<button type="button" data-nudge-out="${d}" class="btn btn-xs btn-outline w-full mono">${d > 0 ? `+${d}s` : `${d}s`}</button>`).join('')}
-          </div>
+          <div class="flex gap-1">${[-5, -1, 1, 5].map(d => `<button type="button" data-no="${d}" class="btn btn-xs btn-outline w-full mono">${d > 0 ? `+${d}s` : `${d}s`}</button>`).join('')}</div>
         </div>
         <div id="qbSum" class="mono" style="text-align:center;font-size:13px;font-weight:800;color:#34d399;">Duration: ${formatTime(Math.max(0, outSec - inSec))}</div>
         ${existingIv && partialLinks.length ? `
           <div class="card-dark flex-col gap-1">
             <span class="field-label" style="margin:0;">Partial Roll-Up Toggles</span>
             ${partialLinks.map(rl => {
-              const t = fr.entities.find(x => x.id === rl.targetId);
-              const on = !(rl.excludedDirectIds || []).includes(existingIv.id);
-              return `<label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;"><input type="checkbox" data-qb-rl="${esc(rl.id)}" ${on ? 'checked' : ''} /> Count toward ${esc(t?.name || 'Parent')}</label>`;
+              const t = fr.entities.find(x => x.id === rl.targetId), on = !(rl.excludedDirectIds || []).includes(existingIv.id);
+              return `<label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;"><input type="checkbox" data-qrl="${esc(rl.id)}" ${on ? 'checked' : ''} /> Count toward ${esc(t?.name || 'Parent')}</label>`;
             }).join('')}
           </div>
         ` : ''}
         <div class="flex flex-wrap justify-between gap-2 mt-2">
-          <div class="flex gap-1">
-            ${existingIv ? `<button type="button" id="qbCopy" class="btn btn-sm btn-sky-soft">📋 Copy</button><button type="button" id="qbDel" class="btn btn-sm btn-danger">🗑️</button>` : ''}
-          </div>
-          <div class="flex gap-2">
-            <button type="button" id="qbCancel" class="btn btn-sm btn-slate">Cancel</button>
-            <button type="button" id="qbSave" class="btn btn-sm btn-primary">Save Time</button>
-          </div>
+          <div class="flex gap-1">${existingIv ? `<button type="button" id="qbCopy" class="btn btn-sm btn-sky-soft">📋 Copy</button><button type="button" id="qbDel" class="btn btn-sm btn-danger">🗑️</button>` : ''}</div>
+          <div class="flex gap-2"><button type="button" id="qbCan" class="btn btn-sm btn-slate">Cancel</button><button type="button" id="qbSav" class="btn btn-sm btn-primary">Save</button></div>
         </div>
       </div>
     `, () => {
@@ -1093,22 +1344,19 @@
         else { inSec = s; outSec = e; sumEl.textContent = `Duration: ${formatTime(e - s)}`; sumEl.style.color = '#34d399'; }
       };
       inEl.oninput = sync; outEl.oninput = sync;
-      document.querySelectorAll('[data-nudge-in]').forEach(b => b.onclick = () => { inSec = Math.max(0, inSec + parseInt(b.dataset.nudgeIn, 10)); inEl.value = formatTime(inSec); sync(); });
-      document.querySelectorAll('[data-nudge-out]').forEach(b => b.onclick = () => { outSec = Math.max(inSec + 1, outSec + parseInt(b.dataset.nudgeOut, 10)); outEl.value = formatTime(outSec); sync(); });
-      document.querySelectorAll('[data-qb-rl]').forEach(chk => chk.onchange = () => {
-        const rl = film.filmRollups.find(x => x.id === chk.dataset.qbRl);
-        if (!rl) return;
-        const set = new Set(rl.excludedDirectIds || []);
-        if (chk.checked) set.delete(existingIv.id); else set.add(existingIv.id);
-        rl.excludedDirectIds = Array.from(set);
-        saveState(); renderTimelineTab(true);
+      document.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => { inSec = Math.max(0, inSec + parseInt(b.dataset.ni, 10)); inEl.value = formatTime(inSec); sync(); });
+      document.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { outSec = Math.max(inSec + 1, outSec + parseInt(b.dataset.no, 10)); outEl.value = formatTime(outSec); sync(); });
+      document.querySelectorAll('[data-qrl]').forEach(chk => chk.onchange = () => {
+        const rl = film.filmRollups.find(x => x.id === chk.dataset.qrl); if (!rl) return;
+        const set = new Set(rl.excludedDirectIds || []); if (chk.checked) set.delete(existingIv.id); else set.add(existingIv.id);
+        rl.excludedDirectIds = Array.from(set); invalidateCache(film.id); saveState(); renderTimelineTab(true);
       });
       if (existingIv) {
         document.getElementById('qbCopy').onclick = () => { ui.tlSelectedIvId = existingIv.id; ui.tlSelectedIvIds = new Set([existingIv.id]); copySelectedBars(); closeModal(); };
         document.getElementById('qbDel').onclick = () => { ui.tlSelectedIvId = existingIv.id; ui.tlSelectedIvIds = new Set([existingIv.id]); deleteSelectedBars(); closeModal(); };
       }
-      document.getElementById('qbCancel').onclick = closeModal;
-      document.getElementById('qbSave').onclick = () => {
+      document.getElementById('qbCan').onclick = closeModal;
+      document.getElementById('qbSav').onclick = () => {
         const s = parseTime(inEl.value), e = parseTime(outEl.value);
         if (s == null || e == null || e <= s) { toast('End must be after Start.', 'err'); return; }
         pushUndo(film);
@@ -1118,13 +1366,13 @@
           const nIv = { id: uid('iv'), sceneId: sc ? sc.id : null, entityId: ent.id, inSec: s, outSec: e };
           film.intervals.push(nIv); ui.tlSelectedIvId = nIv.id; ui.tlSelectedIvIds = new Set([nIv.id]);
         }
-        saveState(); closeModal(); renderAll(); toast('Time saved.');
+        invalidateCache(film.id); saveState(); closeModal(); renderAll(); toast('Time saved.');
       };
     });
   }
 
   function openPartialRulesModal(ent, filmRollup = null) {
-    const fr = activeFranchise(), film = activeFilm();
+    const fr = activeFranchise(), film = activeFilm(); if (!film) return;
     const partials = (film.filmRollups || []).filter(r => r.entityId === ent.id && r.mode === 'partial');
     let activeRl = filmRollup || partials[0];
     if (!activeRl) { toast('No Partial roll-up for this entity in this film.', 'info'); return; }
@@ -1132,65 +1380,50 @@
     const renderBody = () => {
       const target = fr.entities.find(e => e.id === activeRl.targetId);
       const directIvs = film.intervals.filter(iv => iv.entityId === ent.id && iv.outSec > iv.inSec).sort((a, b) => a.inSec - b.inSec);
-      const childIvs = collectDescendantOnlyIntervals(fr, film, ent.id, new Set()).sort((a, b) => a.inSec - b.inSec);
+      const childIvs = (getFilmCache(fr, film).descRawMemo.get(ent.id) || []).sort((a, b) => a.inSec - b.inSec);
       const exclD = new Set(activeRl.excludedDirectIds || []), exclC = new Set(activeRl.excludedChildKeys || []);
 
       document.getElementById('modalBody').innerHTML = `
         <div class="flex-col gap-3">
-          ${partials.length > 1 ? `
-            <select id="prTargetSel" class="w-full">
-              ${partials.map(r => `<option value="${esc(r.id)}" ${r.id === activeRl.id ? 'selected' : ''}>${esc(fr.entities.find(x => x.id === r.targetId)?.name || 'Target')} ${r.isPrimary ? '(Primary)' : '(Additional)'}</option>`).join('')}
-            </select>
-          ` : ''}
+          ${partials.length > 1 ? `<select id="prTargetSel" class="w-full">${partials.map(r => `<option value="${esc(r.id)}" ${r.id === activeRl.id ? 'selected' : ''}>${esc(fr.entities.find(x => x.id === r.targetId)?.name || 'Target')}</option>`).join('')}</select>` : ''}
           <label class="card-dark flex items-center gap-2" style="cursor:pointer;border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.08);">
             <input type="checkbox" id="prBlockKidsChk" ${activeRl.blockChildren ? 'checked' : ''} />
             <div>
               <div style="font-size:13px;font-weight:800;color:#fcd34d;">🛡️ Block nested children from rolling up to ${esc(target?.name || 'Parent')}</div>
-              <div style="font-size:11px;color:var(--ink-3);">Children (like Iron Man Form) still roll up to ${esc(ent.name)}, but STOP there.</div>
+              <div style="font-size:11px;color:var(--ink-3);">Forms/Aliases still roll up to ${esc(ent.name)}, but STOP there.</div>
             </div>
           </label>
           <div class="flex items-center justify-between">
             <span class="field-label" style="margin:0;">Direct Intervals (${directIvs.length})</span>
-            <div class="flex gap-1">
-              <button type="button" id="prSelAll" class="btn btn-xs btn-sky-soft">Select All</button>
-              <button type="button" id="prUnselAll" class="btn btn-xs btn-amber-soft">Unselect All</button>
-            </div>
+            <div class="flex gap-1"><button type="button" id="prSelAll" class="btn btn-xs btn-sky-soft">Select All</button><button type="button" id="prUnselAll" class="btn btn-xs btn-amber-soft">Unselect All</button></div>
           </div>
           <div class="flex-col gap-1" style="max-height:170px;overflow-y:auto;">
-            ${directIvs.map(iv => `
-              <label class="card-dark flex items-center justify-between" style="padding:7px 10px;cursor:pointer;">
-                <span class="mono" style="font-size:12px;">${formatTime(iv.inSec)} → ${formatTime(iv.outSec)} (${formatTime(iv.outSec - iv.inSec)})</span>
-                <input type="checkbox" data-pr-d="${esc(iv.id)}" ${!exclD.has(iv.id) ? 'checked' : ''} />
-              </label>
-            `).join('') || `<div class="card-dark" style="font-size:12px;color:var(--ink-3);">No direct intervals yet.</div>`}
+            ${directIvs.map(iv => `<label class="card-dark flex items-center justify-between" style="padding:7px 10px;cursor:pointer;"><span class="mono" style="font-size:12px;">${formatTime(iv.inSec)} → ${formatTime(iv.outSec)} (${formatTime(iv.outSec - iv.inSec)})</span><input type="checkbox" data-prd="${esc(iv.id)}" ${!exclD.has(iv.id) ? 'checked' : ''} /></label>`).join('') || `<div class="card-dark" style="font-size:12px;color:var(--ink-3);">No direct intervals yet.</div>`}
           </div>
           ${!activeRl.blockChildren && childIvs.length ? `
             <span class="field-label" style="margin:0;">Nested Child Intervals (${childIvs.length})</span>
             <div class="flex-col gap-1" style="max-height:160px;overflow-y:auto;">
               ${childIvs.map(iv => {
                 const ce = fr.entities.find(x => x.id === iv.entityId), k = `${iv.entityId}::${iv.id}`;
-                return `<label class="card-dark flex items-center justify-between" style="padding:7px 10px;cursor:pointer;"><span class="flex items-center gap-1"><span class="tag tag-sky">↳ ${esc(ce?.name || 'Child')}</span><span class="mono" style="font-size:11px;">${formatTime(iv.inSec)}–${formatTime(iv.outSec)}</span></span><input type="checkbox" data-pr-c="${esc(k)}" ${!exclC.has(k) ? 'checked' : ''} /></label>`;
+                return `<label class="card-dark flex items-center justify-between" style="padding:7px 10px;cursor:pointer;"><span class="flex items-center gap-1"><span class="tag tag-sky">↳ ${esc(ce?.name || 'Child')}</span><span class="mono" style="font-size:11px;">${formatTime(iv.inSec)}–${formatTime(iv.outSec)}</span></span><input type="checkbox" data-prc="${esc(k)}" ${!exclC.has(k) ? 'checked' : ''} /></label>`;
               }).join('')}
             </div>
           ` : ''}
-          <div class="flex justify-between mt-2">
-            <button type="button" id="prBack" class="btn btn-sm btn-slate">↳ Roll-Ups</button>
-            <button type="button" id="prDone" class="btn btn-sm btn-primary">Done</button>
-          </div>
+          <div class="flex justify-between mt-2"><button type="button" id="prBack" class="btn btn-sm btn-slate">↳ Roll-Ups</button><button type="button" id="prDone" class="btn btn-sm btn-primary">Done</button></div>
         </div>
       `;
       const ts = document.getElementById('prTargetSel');
       if (ts) ts.onchange = () => { activeRl = partials.find(r => r.id === ts.value) || activeRl; renderBody(); };
-      document.getElementById('prBlockKidsChk').onchange = (e) => { activeRl.blockChildren = e.target.checked; saveState(); renderAll(); renderBody(); };
-      document.getElementById('prSelAll').onclick = () => { activeRl.excludedDirectIds = []; saveState(); renderAll(); renderBody(); };
-      document.getElementById('prUnselAll').onclick = () => { activeRl.excludedDirectIds = directIvs.map(iv => iv.id); activeRl.blockChildren = true; saveState(); renderAll(); renderBody(); };
-      document.querySelectorAll('[data-pr-d]').forEach(c => c.onchange = () => {
-        const s = new Set(activeRl.excludedDirectIds || []); if (c.checked) s.delete(c.dataset.prD); else s.add(c.dataset.prD);
-        activeRl.excludedDirectIds = Array.from(s); saveState(); renderAll();
+      document.getElementById('prBlockKidsChk').onchange = (e) => { activeRl.blockChildren = e.target.checked; invalidateCache(film.id); saveState(); renderAll(); renderBody(); };
+      document.getElementById('prSelAll').onclick = () => { activeRl.excludedDirectIds = []; invalidateCache(film.id); saveState(); renderAll(); renderBody(); };
+      document.getElementById('prUnselAll').onclick = () => { activeRl.excludedDirectIds = directIvs.map(iv => iv.id); activeRl.blockChildren = true; invalidateCache(film.id); saveState(); renderAll(); renderBody(); };
+      document.querySelectorAll('[data-prd]').forEach(c => c.onchange = () => {
+        const s = new Set(activeRl.excludedDirectIds || []); if (c.checked) s.delete(c.dataset.prd); else s.add(c.dataset.prd);
+        activeRl.excludedDirectIds = Array.from(s); invalidateCache(film.id); saveState(); renderAll();
       });
-      document.querySelectorAll('[data-pr-c]').forEach(c => c.onchange = () => {
-        const s = new Set(activeRl.excludedChildKeys || []); if (c.checked) s.delete(c.dataset.prC); else s.add(c.dataset.prC);
-        activeRl.excludedChildKeys = Array.from(s); saveState(); renderAll();
+      document.querySelectorAll('[data-prc]').forEach(c => c.onchange = () => {
+        const s = new Set(activeRl.excludedChildKeys || []); if (c.checked) s.delete(c.dataset.prc); else s.add(c.dataset.prc);
+        activeRl.excludedChildKeys = Array.from(s); invalidateCache(film.id); saveState(); renderAll();
       });
       document.getElementById('prBack').onclick = () => openQuickNestModal(ent);
       document.getElementById('prDone').onclick = closeModal;
@@ -1199,12 +1432,22 @@
   }
 
   function openQuickNestModal(ent) {
-    const fr = activeFranchise(), film = activeFilm();
+    const fr = activeFranchise(), film = activeFilm(); if (!film) return;
+    const speciesList = fr.entities.filter(e => e.type === 'group' && (e.subgroups || []).includes('Species') && e.id !== ent.id).sort((a, b) => a.name.localeCompare(b.name));
     const renderBody = () => {
-      const prim = getEffectivePrimaryLink(fr, film, ent.id), adds = getAdditionalRollupLinks(fr, film, ent.id);
+      const prim = getEffectivePrimaryLink(fr, film, ent.id), adds = getAdditionalRollupLinks(fr, film, ent.id).filter(l => l.source !== 'species');
       let pickedPrim = prim ? prim.targetId : null, pickedAdd = null;
       document.getElementById('modalBody').innerHTML = `
         <div class="flex-col gap-3">
+          ${ent.type === 'character' ? `
+            <div class="card-dark flex-col gap-2">
+              <strong style="font-size:13px;color:#34d399;">🧬 Species (Silent Roll-Up — Doesn't Affect Visual Tree)</strong>
+              <select id="nestSpSel" class="w-full">
+                <option value="">— None —</option>
+                ${speciesList.map(sp => `<option value="${esc(sp.id)}" ${ent.speciesId === sp.id ? 'selected' : ''}>🧬 ${esc(sp.name)}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
           <form id="primForm" class="card-dark flex-col gap-2">
             <div class="flex justify-between items-center">
               <strong style="font-size:13px;color:#7dd3fc;">1. Primary Parent (Visual Tree)</strong>
@@ -1213,6 +1456,7 @@
             <div id="primCombo"></div>
             <div class="flex-col gap-1" style="font-size:12px;">
               <label class="flex items-center gap-2"><input type="radio" name="pm" value="permanent" ${(prim?.mode || 'permanent') === 'permanent' ? 'checked' : ''} /> 🔒 Permanent <span class="tag tag-sky">All Films</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="pm" value="film_full" ${prim?.mode === 'film_full' ? 'checked' : ''} /> 🎞️ Full Roll-Up <span class="tag tag-green">This Film Only</span></label>
               <label class="flex items-center gap-2"><input type="radio" name="pm" value="partial" ${prim?.mode === 'partial' ? 'checked' : ''} /> 🎛️ Partial <span class="tag tag-amber">This Film Only</span></label>
               <label class="flex items-center gap-2"><input type="radio" name="pm" value="temporary" ${prim?.mode === 'temporary' ? 'checked' : ''} /> 👁️ Temporary <span class="tag tag-purple">Visual Only</span></label>
             </div>
@@ -1224,7 +1468,7 @@
             ${adds.map(l => {
               const t = fr.entities.find(x => x.id === l.targetId);
               return `<div class="flex items-center justify-between gap-2" style="background:#0e1422;padding:6px 8px;border-radius:8px;">
-                <span style="font-size:12px;font-weight:700;">↗ ${esc(t?.name || '?')} <span class="tag ${l.mode === 'permanent' ? 'tag-sky' : 'tag-amber'}">${l.mode === 'permanent' ? 'All Films' : 'This Film'}</span></span>
+                <span style="font-size:12px;font-weight:700;">↗ ${esc(t?.name || '?')} <span class="tag ${l.mode === 'permanent' ? 'tag-sky' : l.mode === 'film_full' ? 'tag-green' : 'tag-amber'}">${l.mode === 'permanent' ? 'All Films' : l.mode === 'film_full' ? 'This Film' : 'Partial'}</span></span>
                 <div class="flex gap-1">
                   ${l.mode === 'partial' ? `<button type="button" data-apr="${esc(l.id)}" class="btn btn-xs btn-amber-soft">🎛️</button>` : ''}
                   <button type="button" data-adel="${esc(l.source)}::${esc(l.id)}" class="btn btn-xs btn-danger">✕</button>
@@ -1234,15 +1478,18 @@
             <div id="addCombo" class="mt-1"></div>
             <div class="flex items-center justify-between gap-2">
               <select id="addMode" style="font-size:12px;padding:6px 8px;">
+                <option value="film_full">🎞️ Full Roll-Up (This Film Only)</option>
                 <option value="partial">🎛️ Partial (This Film Only)</option>
                 <option value="permanent">🔒 Permanent (All Films)</option>
               </select>
-              <button type="button" id="addRlBtn" class="btn btn-sm btn-green">+ Add Roll-Up</button>
+              <button type="button" id="addRlBtn" class="btn btn-sm btn-green">+ Add</button>
             </div>
           </div>
           <button type="button" id="doneNest" class="btn btn-sm btn-slate w-full">Done</button>
         </div>
       `;
+      const spSel = document.getElementById('nestSpSel');
+      if (spSel) spSel.onchange = () => { ent.speciesId = spSel.value || null; invalidateCache(); saveState(); renderAll(); toast('Species updated.'); };
       mountSmartCombobox(document.getElementById('primCombo'), { fr, film, entDraft: ent, excludeId: ent.id, selectedId: pickedPrim, onChange: id => pickedPrim = id });
       mountSmartCombobox(document.getElementById('addCombo'), { fr, film, entDraft: ent, excludeId: ent.id, selectedId: null, onChange: id => pickedAdd = id });
       const op = document.getElementById('openPrimPr'); if (op && prim) op.onclick = () => openPartialRulesModal(ent, prim.ref);
@@ -1254,22 +1501,22 @@
         if (!pickedPrim) ent.parentId = null;
         else if (mode === 'permanent') ent.parentId = pickedPrim;
         else film.filmRollups.push({ id: uid('rl'), entityId: ent.id, targetId: pickedPrim, isPrimary: true, mode, blockChildren: false, excludedDirectIds: [], excludedChildKeys: [] });
-        saveState(); renderAll(); renderBody(); toast('Primary parent saved.');
+        invalidateCache(); saveState(); renderAll(); renderBody(); toast('Primary parent saved.');
       };
       document.getElementById('addRlBtn').onclick = () => {
         if (!pickedAdd) return;
         if (wouldCreateCycle(fr, film, ent.id, pickedAdd)) { toast('Circular loop blocked.', 'err'); return; }
         const mode = document.getElementById('addMode').value;
         if (mode === 'permanent') { ent.extraRollups = ent.extraRollups || []; if (!ent.extraRollups.some(r => r.targetId === pickedAdd)) ent.extraRollups.push({ id: uid('erl'), targetId: pickedAdd }); }
-        else { film.filmRollups = film.filmRollups || []; if (!film.filmRollups.some(r => r.entityId === ent.id && r.targetId === pickedAdd && !r.isPrimary)) film.filmRollups.push({ id: uid('rl'), entityId: ent.id, targetId: pickedAdd, isPrimary: false, mode: 'partial', blockChildren: false, excludedDirectIds: [], excludedChildKeys: [] }); }
-        saveState(); renderAll(); renderBody(); toast('Added roll-up.');
+        else { film.filmRollups = film.filmRollups || []; if (!film.filmRollups.some(r => r.entityId === ent.id && r.targetId === pickedAdd && !r.isPrimary)) film.filmRollups.push({ id: uid('rl'), entityId: ent.id, targetId: pickedAdd, isPrimary: false, mode, blockChildren: false, excludedDirectIds: [], excludedChildKeys: [] }); }
+        invalidateCache(); saveState(); renderAll(); renderBody(); toast('Added roll-up.');
       };
       document.querySelectorAll('[data-apr]').forEach(b => b.onclick = () => { const r = film.filmRollups.find(x => x.id === b.dataset.apr); if (r) openPartialRulesModal(ent, r); });
       document.querySelectorAll('[data-adel]').forEach(b => b.onclick = () => {
         const [src, id] = b.dataset.adel.split('::');
         if (src === 'franchise') ent.extraRollups = (ent.extraRollups || []).filter(r => r.id !== id);
         else film.filmRollups = (film.filmRollups || []).filter(r => r.id !== id);
-        saveState(); renderAll(); renderBody();
+        invalidateCache(); saveState(); renderAll(); renderBody();
       });
       document.getElementById('doneNest').onclick = closeModal;
     };
@@ -1277,8 +1524,8 @@
   }
 
   function openPasteToModal() {
-    if (!ui.tlClipboard) return;
-    const fr = activeFranchise(), film = activeFilm(), fEnts = filmEntities(fr, film).sort((a, b) => a.name.localeCompare(b.name));
+    const fr = activeFranchise(), film = activeFilm(); if (!film || !ui.tlClipboard) return;
+    const fEnts = filmEntities(fr, film).sort((a, b) => a.name.localeCompare(b.name));
     const checked = new Set(ui.tlSelectedEntId ? [ui.tlSelectedEntId] : []);
     let mode = 'exact', customSec = ui.playheadSec, q = '';
     openModal('📋 Paste Time Blocks to Entities', `
@@ -1293,10 +1540,7 @@
         </div>
         <input id="pSrch" type="text" class="w-full" placeholder="Search entities..." />
         <div id="pList" class="flex-col gap-1" style="max-height:220px;overflow-y:auto;"></div>
-        <div class="flex justify-between">
-          <button id="pCan" class="btn btn-sm btn-slate">Cancel</button>
-          <button id="pGo" class="btn btn-sm btn-primary">Paste (${checked.size})</button>
-        </div>
+        <div class="flex justify-between"><button id="pCan" class="btn btn-sm btn-slate">Cancel</button><button id="pGo" class="btn btn-sm btn-primary">Paste (${checked.size})</button></div>
       </div>
     `, () => {
       const listEl = document.getElementById('pList'), goBtn = document.getElementById('pGo'), custEl = document.getElementById('pCust');
@@ -1320,8 +1564,8 @@
   }
 
   function openReturningModal() {
-    const fr = activeFranchise(), film = activeFilm(), inFilm = new Set(film.entityIds || []);
-    const avail = fr.entities.filter(e => !inFilm.has(e.id)).sort((a, b) => a.name.localeCompare(b.name));
+    const fr = activeFranchise(), film = activeFilm(); if (!film) return;
+    const inFilm = new Set(film.entityIds || []), avail = fr.entities.filter(e => !inFilm.has(e.id)).sort((a, b) => a.name.localeCompare(b.name));
     const picked = new Set(); let q = '';
     openModal(`↩️ Add Returning to ${film.title}`, `
       <div class="flex-col gap-3">
@@ -1343,41 +1587,42 @@
       };
       document.getElementById('retSrch').oninput = (e) => { q = e.target.value; rL(); };
       document.getElementById('retC').onclick = closeModal;
-      ok.onclick = () => { picked.forEach(id => film.entityIds.push(id)); saveState(); closeModal(); renderAll(); toast(`Added ${picked.size} returning.`); };
+      ok.onclick = () => { picked.forEach(id => film.entityIds.push(id)); invalidateCache(film.id); saveState(); closeModal(); renderAll(); toast(`Added ${picked.size} returning.`); };
       rL();
     });
   }
 
   function openDeleteEntityModal(ent) {
-    const fr = activeFranchise(), film = activeFilm(), others = filmEntities(fr, film).filter(e => e.id !== ent.id).sort((a, b) => a.name.localeCompare(b.name));
+    const fr = activeFranchise(), film = activeFilm(), others = film ? filmEntities(fr, film).filter(e => e.id !== ent.id).sort((a, b) => a.name.localeCompare(b.name)) : [];
     openModal(`🗑️ Delete / Merge "${ent.name}"`, `
       <div class="flex-col gap-3">
         ${others.length ? `
           <div class="card-dark flex-col gap-2">
-            <strong style="font-size:12px;color:#7dd3fc;">Merge intervals into another entity & remove:</strong>
+            <strong style="font-size:12px;color:#7dd3fc;">Merge intervals into another entity & remove from film:</strong>
             <select id="mTgt" class="w-full">${others.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select>
             <button id="mBtn" class="btn btn-sm btn-primary">🔀 Merge & Remove</button>
           </div>
         ` : ''}
         <div class="flex gap-2">
-          <button id="remF" class="btn btn-sm btn-amber-soft w-full">Remove from Film</button>
+          ${film ? `<button id="remF" class="btn btn-sm btn-amber-soft w-full">Remove from Film</button>` : ''}
           <button id="delP" class="btn btn-sm btn-danger w-full">🗑️ Delete Permanently</button>
         </div>
       </div>
     `, () => {
       const mBtn = document.getElementById('mBtn');
-      if (mBtn) mBtn.onclick = () => {
+      if (mBtn && film) mBtn.onclick = () => {
         const tid = document.getElementById('mTgt').value;
         pushUndo(film);
         film.intervals.forEach(iv => { if (iv.entityId === ent.id) iv.entityId = tid; });
         film.entityIds = film.entityIds.filter(id => id !== ent.id);
-        saveState(); closeModal(); renderAll(); toast('Merged & removed.');
+        invalidateCache(film.id); saveState(); closeModal(); renderAll(); toast('Merged & removed.');
       };
-      document.getElementById('remF').onclick = () => {
+      const remF = document.getElementById('remF');
+      if (remF && film) remF.onclick = () => {
         pushUndo(film);
         film.intervals = film.intervals.filter(iv => iv.entityId !== ent.id);
         film.entityIds = film.entityIds.filter(id => id !== ent.id);
-        saveState(); closeModal(); renderAll(); toast('Removed from film.');
+        invalidateCache(film.id); saveState(); closeModal(); renderAll(); toast('Removed from film.');
       };
       document.getElementById('delP').onclick = () => {
         fr.sagas.forEach(s => s.phases.forEach(p => p.films.forEach(f => {
@@ -1385,7 +1630,7 @@
           f.entityIds = (f.entityIds || []).filter(id => id !== ent.id);
         })));
         fr.entities = fr.entities.filter(e => e.id !== ent.id);
-        saveState(); closeModal(); renderAll(); toast('Deleted permanently.');
+        invalidateCache(); saveState(); closeModal(); renderAll(); toast('Deleted permanently.');
       };
     });
   }
@@ -1394,10 +1639,14 @@
     const fr = activeFranchise(), film = activeFilm(), isEdit = !!existing;
     const initType = existing?.type || defaultType, initColor = existing?.color || PALETTE[fr.entities.length % PALETTE.length];
     let tempAvatar = existing?.avatar || null;
+    const pickedSubgroups = new Set(existing?.subgroups || []);
+    const isHiddenInFilm = film && existing ? (film.hiddenEntityIds || []).includes(existing.id) : false;
+    const speciesList = fr.entities.filter(e => e.type === 'group' && (e.subgroups || []).includes('Species') && e.id !== existing?.id).sort((a, b) => a.name.localeCompare(b.name));
+
     openModal(isEdit ? `Edit ${existing.name}` : '+ New Entity', `
       <form id="entF" class="flex-col gap-3">
         <div class="card-dark flex items-center gap-3">
-          <div id="avP">${avatarHtml({ name: existing?.name || 'New', color: initColor, avatar: tempAvatar }, 44)}</div>
+          <div id="avP">${avatarHtml({ type: initType, charSubType: existing?.charSubType || 'Character', color: initColor, avatar: tempAvatar }, 42)}</div>
           <label class="btn btn-xs btn-sky-soft" style="cursor:pointer;">📷 Photo <input type="file" id="avIn" accept="image/*" class="hidden" /></label>
           <button type="button" id="avRm" class="btn btn-xs btn-slate ${tempAvatar ? '' : 'hidden'}">Remove</button>
         </div>
@@ -1406,10 +1655,16 @@
           <div><label class="field-label">Name</label><input name="name" id="eNm" required class="w-full" value="${esc(existing?.name || '')}" /></div>
         </div>
         <div id="eSub"></div>
+        <div class="card-dark flex-col gap-2">
+          <label class="field-label" style="margin:0;">Subtitle (Auto-defaults to Direct Permanent Parent)</label>
+          <input name="customSubtitle" type="text" class="w-full" placeholder="Leave blank for automatic parent subtitle..." value="${esc(existing?.customSubtitle || '')}" />
+          <label class="flex items-center gap-2" style="font-size:12px;cursor:pointer;"><input type="checkbox" name="hideSubtitle" ${existing?.hideSubtitle ? 'checked' : ''} /> Hide subtitle completely</label>
+        </div>
+        ${film ? `<label class="card-dark flex items-center gap-2" style="font-size:12px;cursor:pointer;"><input type="checkbox" name="hideInFilm" ${isHiddenInFilm ? 'checked' : ''} /> 👁️ Hide for this film (${esc(film.title)}) — still receives roll-ups</label>` : ''}
         <div>
           <label class="field-label">Color</label>
           <input type="hidden" name="color" id="eCol" value="${esc(initColor)}" />
-          <div class="flex flex-wrap gap-1" id="cSw">${PALETTE.map(h => `<button type="button" data-h="${h}" style="width:26px;height:26px;border-radius:7px;background:${h};border:2px solid ${h === initColor ? '#38bdf8' : 'transparent'};cursor:pointer;"></button>`).join('')}</div>
+          <div class="flex flex-wrap gap-1" id="cSw">${PALETTE.map(h => `<button type="button" data-h="${h}" style="width:24px;height:24px;border-radius:7px;background:${h};border:2px solid ${h === initColor ? '#38bdf8' : 'transparent'};cursor:pointer;"></button>`).join('')}</div>
         </div>
         <div class="flex justify-between mt-2">
           <button type="button" id="eCan" class="btn btn-sm btn-slate">Cancel</button>
@@ -1420,56 +1675,86 @@
       const tSel = document.getElementById('eTSel'), sub = document.getElementById('eSub'), col = document.getElementById('eCol');
       const rSub = () => {
         const t = tSel.value;
-        if (t === 'character') sub.innerHTML = `<label class="field-label">Sub-Type</label><select name="charSubType" class="w-full">${CHAR_SUB_TYPES.map(c => `<option value="${c}" ${(existing?.charSubType || 'Character') === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`;
-        else if (t === 'group') sub.innerHTML = `<label class="field-label">Group Type</label><select name="groupType" class="w-full">${GROUP_TYPES.map(g => `<option value="${esc(g.key)}" ${(existing?.groupType || 'Organization') === g.key ? 'selected' : ''}>${g.emoji} ${esc(g.key)}</option>`).join('')}</select>`;
-        else if (t === 'location') sub.innerHTML = `<label class="field-label">Location Type</label><select name="locationType" class="w-full">${LOCATION_TYPES.map(l => `<option value="${esc(l)}" ${(existing?.locationType || 'Specific Site / Building') === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-        else sub.innerHTML = '';
+        if (t === 'character') {
+          sub.innerHTML = `<div class="grid-2">
+            <div><label class="field-label">Character Type</label><select name="charSubType" class="w-full">${CHAR_SUB_TYPES.map(c => `<option value="${c}" ${(existing?.charSubType || 'Character') === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+            <div><label class="field-label">🧬 Species (Silent Roll-Up)</label><select name="speciesId" class="w-full"><option value="">— None —</option>${speciesList.map(sp => `<option value="${esc(sp.id)}" ${existing?.speciesId === sp.id ? 'selected' : ''}>🧬 ${esc(sp.name)}</option>`).join('')}</select></div>
+          </div>`;
+        } else if (t === 'group' || t === 'item') {
+          const opts = fr.customSubgroups[t] || [];
+          sub.innerHTML = `<label class="field-label">Subgroups (Multi-Select)</label><div class="flex flex-wrap gap-1">${opts.map(o => `<label class="pill pill-sub ${pickedSubgroups.has(o) ? 'active' : ''}" style="cursor:pointer;"><input type="checkbox" data-sgc="${esc(o)}" ${pickedSubgroups.has(o) ? 'checked' : ''} class="hidden" /> ${esc(o)}</label>`).join('')}</div>`;
+          sub.querySelectorAll('[data-sgc]').forEach(c => c.onchange = () => { if (c.checked) pickedSubgroups.add(c.dataset.sgc); else pickedSubgroups.delete(c.dataset.sgc); rSub(); });
+        } else if (t === 'location') {
+          sub.innerHTML = `<label class="field-label">Location Type</label><select name="locationType" class="w-full">${LOCATION_TYPES.map(l => `<option value="${esc(l)}" ${(existing?.locationType || 'Specific Site / Building') === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+        } else sub.innerHTML = '';
       };
       tSel.onchange = rSub; rSub();
-      document.getElementById('avIn').onchange = async (e) => { try { tempAvatar = await cropAvatarFile(e.target.files[0]); document.getElementById('avP').innerHTML = avatarHtml({ name: 'X', color: col.value, avatar: tempAvatar }, 44); document.getElementById('avRm').classList.remove('hidden'); } catch (err) { toast(err.message, 'err'); } };
+      document.getElementById('avIn').onchange = async (e) => { try { tempAvatar = await cropAvatarFile(e.target.files[0]); document.getElementById('avP').innerHTML = avatarHtml({ type: tSel.value, color: col.value, avatar: tempAvatar }, 42); document.getElementById('avRm').classList.remove('hidden'); } catch (err) { toast(err.message, 'err'); } };
       document.getElementById('avRm').onclick = () => { tempAvatar = null; document.getElementById('avRm').classList.add('hidden'); };
       document.querySelectorAll('#cSw [data-h]').forEach(b => b.onclick = () => { col.value = b.dataset.h; document.querySelectorAll('#cSw [data-h]').forEach(x => x.style.borderColor = 'transparent'); b.style.borderColor = '#38bdf8'; });
       document.getElementById('eCan').onclick = closeModal;
       document.getElementById('entF').onsubmit = (e) => {
         e.preventDefault(); const fd = new FormData(e.target), type = fd.get('type');
+        let targetEnt = existing;
         if (isEdit) {
           existing.name = fd.get('name').trim(); existing.type = type; existing.color = fd.get('color'); existing.avatar = tempAvatar;
           existing.charSubType = type === 'character' ? fd.get('charSubType') : '';
-          existing.groupType = type === 'group' ? fd.get('groupType') : '';
+          existing.speciesId = type === 'character' ? (fd.get('speciesId') || null) : null;
           existing.locationType = type === 'location' ? fd.get('locationType') : '';
+          existing.subgroups = (type === 'group' || type === 'item') ? Array.from(pickedSubgroups) : [];
+          existing.customSubtitle = fd.get('customSubtitle') || '';
+          existing.hideSubtitle = fd.get('hideSubtitle') === 'on';
         } else {
-          const ne = { id: uid('ent'), franchiseId: fr.id, type, name: fd.get('name').trim(), color: fd.get('color'), avatar: tempAvatar, charSubType: type === 'character' ? fd.get('charSubType') : '', groupType: type === 'group' ? fd.get('groupType') : '', locationType: type === 'location' ? fd.get('locationType') : '', parentId: null, extraRollups: [], sortOrder: fr.entities.length };
-          fr.entities.push(ne); film.entityIds.push(ne.id); ui.tlSelectedEntId = ne.id;
+          targetEnt = {
+            id: uid('ent'), franchiseId: fr.id, type, name: fd.get('name').trim(), color: fd.get('color'), avatar: tempAvatar,
+            charSubType: type === 'character' ? fd.get('charSubType') : '',
+            speciesId: type === 'character' ? (fd.get('speciesId') || null) : null,
+            locationType: type === 'location' ? fd.get('locationType') : '',
+            subgroups: (type === 'group' || type === 'item') ? Array.from(pickedSubgroups) : [],
+            customSubtitle: fd.get('customSubtitle') || '', hideSubtitle: fd.get('hideSubtitle') === 'on',
+            parentId: null, extraRollups: []
+          };
+          fr.entities.push(targetEnt);
+          if (film) film.entityIds.push(targetEnt.id);
+          ui.tlSelectedEntId = targetEnt.id;
         }
-        saveState(); closeModal(); renderAll(); toast(isEdit ? 'Updated.' : 'Entity added.');
+        if (film && targetEnt) {
+          const hs = new Set(film.hiddenEntityIds || []);
+          if (fd.get('hideInFilm') === 'on') hs.add(targetEnt.id); else hs.delete(targetEnt.id);
+          film.hiddenEntityIds = Array.from(hs);
+        }
+        invalidateCache(); saveState(); closeModal(); renderAll(); toast(isEdit ? 'Entity updated.' : 'Entity added.');
       };
     });
   }
 
   function openSceneModal({ existing = null } = {}) {
-    const film = activeFilm(), isEdit = !!existing;
-    const onlySc = film.scenes.filter(s => s.type === 'scene');
+    const film = activeFilm(); if (!film) return;
+    const isEdit = !!existing, onlySc = film.scenes.filter(s => s.type === 'scene');
     const nextNum = onlySc.length ? Math.max(...onlySc.map(s => s.number || 0)) + 1 : 1;
     const lastEnd = film.scenes.length ? Math.max(...film.scenes.map(s => getSceneBounds(s).end)) : 0;
     let segs = existing ? getSceneSegments(existing).map(g => ({ ...g })) : [{ start: lastEnd, end: lastEnd + 120 }];
     let isIntercut = existing ? Boolean(existing.isIntercut || segs.length > 1) : false;
 
-    openModal(isEdit ? `Edit Scene ${existing.number}` : '+ Add Scene', `
+    openModal(isEdit ? (existing.type === 'titlecard' ? 'Edit Title Card / Gap' : `Edit Scene ${existing.number}`) : '+ Add Scene', `
       <form id="scF" class="flex-col gap-3">
         <div class="grid-2">
-          <div><label class="field-label">Scene #</label><input name="num" type="number" min="1" class="w-full" value="${esc(existing?.number || nextNum)}" /></div>
-          <div><label class="field-label">Title</label><input name="title" required class="w-full" value="${esc(existing?.title || '')}" /></div>
+          <div><label class="field-label">Type</label><select name="stype" id="scTp" class="w-full"><option value="scene" ${(existing?.type || 'scene') === 'scene' ? 'selected' : ''}>🎬 Scene</option><option value="titlecard" ${existing?.type === 'titlecard' ? 'selected' : ''}>🎞️ Title Card / Credits (Hatched)</option></select></div>
+          <div id="scNumW"><label class="field-label">Scene #</label><input name="num" type="number" min="1" class="w-full" value="${esc(existing?.number || nextNum)}" /></div>
         </div>
+        <div><label class="field-label">Title</label><input name="title" required class="w-full" value="${esc(existing?.title || '')}" /></div>
         <label class="flex items-center gap-2" style="font-size:13px;font-weight:700;color:#7dd3fc;cursor:pointer;">
           <input type="checkbox" id="icChk" ${isIntercut ? 'checked' : ''} /> ✂️ Intercut Scene (multiple timecode segments)
         </label>
         <div id="segL" class="flex-col gap-2"></div>
         <button type="button" id="addSeg" class="btn btn-xs btn-sky-soft ${isIntercut ? '' : 'hidden'}">+ Add Segment</button>
         <div id="scSum" class="card-dark mono" style="text-align:center;font-size:12px;color:#34d399;font-weight:700;"></div>
-        <div class="flex justify-between"><button type="button" id="scCan" class="btn btn-sm btn-slate">Cancel</button><button type="submit" class="btn btn-sm btn-primary">Save Scene</button></div>
+        <div class="flex justify-between"><button type="button" id="scCan" class="btn btn-sm btn-slate">Cancel</button><button type="submit" class="btn btn-sm btn-primary">Save</button></div>
       </form>
     `, () => {
-      const segL = document.getElementById('segL'), sum = document.getElementById('scSum'), ic = document.getElementById('icChk'), addB = document.getElementById('addSeg');
+      const segL = document.getElementById('segL'), sum = document.getElementById('scSum'), ic = document.getElementById('icChk'), addB = document.getElementById('addSeg'), tp = document.getElementById('scTp'), nw = document.getElementById('scNumW');
+      const syncTp = () => nw.classList.toggle('hidden', tp.value === 'titlecard');
+      tp.onchange = syncTp; syncTp();
       const upd = () => {
         let tot = 0, ok = true;
         segs.forEach(g => { if (g.start == null || g.end == null || g.end <= g.start) ok = false; else tot += g.end - g.start; });
@@ -1495,20 +1780,20 @@
       addB.onclick = () => { const l = segs[segs.length - 1]; segs.push({ start: l.end + 60, end: l.end + 120 }); rSegs(); };
       document.getElementById('scCan').onclick = closeModal;
       document.getElementById('scF').onsubmit = (e) => {
-        e.preventDefault(); const fd = new FormData(e.target);
+        e.preventDefault(); const fd = new FormData(e.target), stype = fd.get('stype');
         const clean = segs.filter(g => g.start != null && g.end != null && g.end > g.start).sort((a, b) => a.start - b.start);
         if (clean.length !== segs.length) { toast('Fix invalid timestamps.', 'err'); return; }
-        if (isEdit) { existing.number = parseInt(fd.get('num'), 10) || nextNum; existing.title = fd.get('title').trim(); existing.isIntercut = isIntercut || clean.length > 1; existing.segments = clean; }
-        else { const ns = { id: uid('sc'), type: 'scene', number: parseInt(fd.get('num'), 10) || nextNum, title: fd.get('title').trim(), isIntercut: isIntercut || clean.length > 1, segments: clean, assumptions: '' }; film.scenes.push(ns); state.activeSceneId = ns.id; }
+        if (isEdit) { existing.type = stype; existing.number = stype === 'scene' ? (parseInt(fd.get('num'), 10) || nextNum) : null; existing.title = fd.get('title').trim(); existing.isIntercut = isIntercut || clean.length > 1; existing.segments = clean; }
+        else { const ns = { id: uid('sc'), type: stype, number: stype === 'scene' ? (parseInt(fd.get('num'), 10) || nextNum) : null, title: fd.get('title').trim(), isIntercut: isIntercut || clean.length > 1, segments: clean, assumptions: '' }; film.scenes.push(ns); if (stype === 'scene') state.activeSceneId = ns.id; }
         film.scenes.sort((a, b) => getSceneBounds(a).start - getSceneBounds(b).start);
-        saveState(); closeModal(); renderAll(); toast('Scene saved.');
+        saveState(); closeModal(); renderAll(); toast('Saved.');
       };
       rSegs();
     });
   }
 
   // =========================================================================
-  // 7. TAB 1: TIMELINE (TOUCH + DESKTOP, OPAQUE COLUMN, STITCHED INTERCUT)
+  // 7. TAB 1: TIMELINE (rAF DRAG, STACKED PILLS, SLIM FORM/ALIAS ROWS)
   // =========================================================================
   function setTimelineScope(film, newScope) {
     ui.tlScope = newScope;
@@ -1525,33 +1810,49 @@
   function renderTimelineTab(preserveScroll = true) {
     const prev = document.getElementById('tlScrollWrap');
     const sLeft = preserveScroll && prev ? prev.scrollLeft : null, sTop = preserveScroll && prev ? prev.scrollTop : null;
+    const fr = activeFranchise(), film = activeFilm(), container = document.getElementById('tab-timeline');
+    if (!film) {
+      container.innerHTML = `<div class="card" style="text-align:center;padding:36px;"><div class="section-title" style="justify-content:center;">🎬 No films in ${esc(activePhase().name)} yet</div><div class="section-sub mt-1">Click <strong>+ Film</strong> in the breadcrumb bar above to start logging!</div></div>`;
+      return;
+    }
 
-    const fr = activeFranchise(), film = activeFilm(), fEnts = filmEntities(fr, film);
+    const fEnts = filmEntities(fr, film), hiddenSet = new Set(film.hiddenEntityIds || []);
     const layout = buildTimelineLayout(film, ui.tlZoom), focused = layout.focusedScene, px = ui.tlZoom;
     const scenesOnly = film.scenes.filter(s => s.type === 'scene');
     const focusedIdx = focused ? scenesOnly.findIndex(s => s.id === focused.id) : -1;
     const allOn = ALL_TYPE_KEYS.every(k => ui.tlTypes.has(k)), q = ui.tlSearch.trim().toLowerCase();
 
     const visList = fEnts.filter(e => {
+      if (!ui.tlShowHidden && hiddenSet.has(e.id)) return false;
       if (!ui.tlTypes.has(e.type)) return false;
-      if (e.type === 'character' && !ui.tlCharSubTypes.has('__ALL__') && !ui.tlCharSubTypes.has(e.charSubType || 'Character')) return false;
-      if (e.type === 'group' && !ui.tlGroupTypes.has('__ALL__') && !ui.tlGroupTypes.has(e.groupType || 'Organization')) return false;
+      if (e.type === 'character' && ui.tlCharSub !== '__ALL__' && (e.charSubType || 'Character') !== ui.tlCharSub) return false;
+      if (e.type === 'group' && ui.tlGroupSub !== '__ALL__' && !(e.subgroups || []).includes(ui.tlGroupSub)) return false;
+      if (e.type === 'item' && ui.tlItemSub !== '__ALL__' && !(e.subgroups || []).includes(ui.tlItemSub)) return false;
+      if (e.type === 'location' && ui.tlLocSub !== '__ALL__' && (e.locationType || 'Specific Site / Building') !== ui.tlLocSub) return false;
       if (q && !e.name.toLowerCase().includes(q)) return false;
       if (focused && ui.tlOnlyPresent && getEffectiveIntervals(fr, film, e.id, focused).totalSeconds <= 0) return false;
       return true;
     });
-    const treeRows = buildTreeRows(fr, film, visList, focused);
-    if (treeRows.length && !treeRows.some(r => r.ent.id === ui.tlSelectedEntId)) ui.tlSelectedEntId = treeRows[0].ent.id;
+
+    const treeItems = buildTreeRows(fr, film, visList, focused);
+    const rowItems = treeItems.filter(x => x.kind === 'row');
+    if (rowItems.length && !rowItems.some(r => r.ent.id === ui.tlSelectedEntId)) ui.tlSelectedEntId = rowItems[0].ent.id;
 
     const selIv = ui.tlSelectedIvId ? film.intervals.find(x => x.id === ui.tlSelectedIvId) : null;
     const selEnt = selIv ? fr.entities.find(e => e.id === selIv.entityId) : null;
     const tickStep = px >= 6 ? 10 : px >= 2.5 ? 30 : px >= 1 ? 60 : 300;
     const segChunks = layout.chunks.filter(c => c.kind === 'seg');
+    const stacked = computeStackedPills(film, layout);
+    const rulerH = 22 + stacked.laneCount * 22;
+    const titleCards = !focused ? film.scenes.filter(s => s.type === 'titlecard') : [];
 
-    const container = document.getElementById('tab-timeline');
+    const onlyChar = !allOn && ui.tlTypes.size === 1 && ui.tlTypes.has('character');
+    const onlyGroup = !allOn && ui.tlTypes.size === 1 && ui.tlTypes.has('group');
+    const onlyItem = !allOn && ui.tlTypes.size === 1 && ui.tlTypes.has('item');
+    const onlyLoc = !allOn && ui.tlTypes.size === 1 && ui.tlTypes.has('location');
+
     container.innerHTML = `
       <div class="flex-col gap-2">
-        <!-- Filter & Action Bar -->
         <div class="card flex-col gap-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1">
@@ -1559,25 +1860,23 @@
               ${ENTITY_TYPES.map(t => `<button data-tt="${t.key}" class="pill ${!allOn && ui.tlTypes.has(t.key) ? 'active' : ''}">${t.emoji} ${t.label}</button>`).join('')}
             </div>
             <div class="flex flex-wrap gap-1">
-              <input id="tlSrch" type="text" value="${esc(ui.tlSearch)}" placeholder="Search..." style="width:125px;padding:6px 8px;" />
+              <input id="tlSrch" type="text" value="${esc(ui.tlSearch)}" placeholder="Search..." style="width:120px;padding:5px 8px;" />
+              <button id="tlHid" class="pill pill-sub ${ui.tlShowHidden ? 'active' : ''}">👁️ Hidden (${hiddenSet.size})</button>
               <button id="tlRet" class="btn btn-xs btn-sky-soft">↩️ Returning</button>
               <button id="tlAddE" class="btn btn-xs btn-green">+ Entity</button>
               <button id="tlAddS" class="btn btn-xs btn-primary">+ Scene</button>
             </div>
           </div>
-          ${ui.tlTypes.has('group') ? `
-            <div class="flex flex-wrap gap-1" style="border-top:1px solid var(--border);padding-top:6px;">
-              <button data-gt="__ALL__" class="pill pill-sub ${ui.tlGroupTypes.has('__ALL__') ? 'active' : ''}">All Groups</button>
-              ${GROUP_TYPES.map(g => `<button data-gt="${esc(g.key)}" class="pill pill-sub ${!ui.tlGroupTypes.has('__ALL__') && ui.tlGroupTypes.has(g.key) ? 'active' : ''}">${g.emoji} ${esc(g.key)}</button>`).join('')}
-            </div>
-          ` : ''}
+          ${onlyChar ? `<div class="flex flex-wrap gap-1" style="border-top:1px solid var(--border);padding-top:6px;"><button data-cs="__ALL__" class="pill pill-sub ${ui.tlCharSub === '__ALL__' ? 'active' : ''}">All Characters</button>${CHAR_SUB_TYPES.map(c => `<button data-cs="${c}" class="pill pill-sub ${ui.tlCharSub === c ? 'active' : ''}">${c === 'Form' ? '🦸' : c === 'Alias' ? '🏷️' : '👤'} ${c}</button>`).join('')}</div>` : ''}
+          ${onlyGroup ? `<div class="flex flex-wrap items-center gap-1" style="border-top:1px solid var(--border);padding-top:6px;"><button data-gs="__ALL__" class="pill pill-sub ${ui.tlGroupSub === '__ALL__' ? 'active' : ''}">All Groups</button>${(fr.customSubgroups.group || []).map(g => `<button data-gs="${esc(g)}" class="pill pill-sub ${ui.tlGroupSub === g ? 'active' : ''}">${g === 'Species' ? '🧬 ' : ''}${esc(g)}</button>`).join('')}<button id="tlMgSgG" class="btn btn-xs btn-outline">🏷️ Manage</button></div>` : ''}
+          ${onlyItem ? `<div class="flex flex-wrap items-center gap-1" style="border-top:1px solid var(--border);padding-top:6px;"><button data-is="__ALL__" class="pill pill-sub ${ui.tlItemSub === '__ALL__' ? 'active' : ''}">All Items</button>${(fr.customSubgroups.item || []).map(g => `<button data-is="${esc(g)}" class="pill pill-sub ${ui.tlItemSub === g ? 'active' : ''}">${esc(g)}</button>`).join('')}<button id="tlMgSgI" class="btn btn-xs btn-outline">🏷️ Manage</button></div>` : ''}
+          ${onlyLoc ? `<div class="flex flex-wrap gap-1" style="border-top:1px solid var(--border);padding-top:6px;"><button data-ls="__ALL__" class="pill pill-sub ${ui.tlLocSub === '__ALL__' ? 'active' : ''}">All Locations</button>${LOCATION_TYPES.map(l => `<button data-ls="${esc(l)}" class="pill pill-sub ${ui.tlLocSub === l ? 'active' : ''}">${esc(l)}</button>`).join('')}</div>` : ''}
         </div>
 
-        <!-- Scope, Sort, Copy/Paste & Zoom -->
-        <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:10px 12px;">
+        <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:9px 12px;">
           <div class="flex flex-wrap items-center gap-1">
             <button id="tlPrev" class="btn btn-xs btn-outline" ${!scenesOnly.length ? 'disabled' : ''}>◀</button>
-            <select id="tlScope" style="padding:5px 8px;font-size:12px;max-width:230px;font-weight:700;">
+            <select id="tlScope" style="padding:5px 8px;font-size:12px;max-width:225px;font-weight:700;">
               <option value="full" ${ui.tlScope === 'full' ? 'selected' : ''}>Full Film</option>
               ${scenesOnly.map(s => `<option value="scene:${esc(s.id)}" ${ui.tlScope === `scene:${s.id}` ? 'selected' : ''}>Sc. ${s.number}${s.isIntercut ? ' ✂️' : ''}: ${esc(s.title)}</option>`).join('')}
             </select>
@@ -1587,8 +1886,8 @@
           </div>
           <div class="flex flex-wrap items-center gap-1">
             <div class="seg-switch">
-              <button id="sTime" class="seg-btn ${ui.tlSortMode === 'time' ? 'active' : ''}">⏱ Time</button>
-              <button id="sMan" class="seg-btn ${ui.tlSortMode === 'manual' ? 'active' : ''}">✋ Manual</button>
+              <button id="sTime" class="seg-btn ${ui.tlSortMode === 'time' ? 'active' : ''}">⏱ Highest Time</button>
+              <button id="sType" class="seg-btn ${ui.tlSortMode === 'type' ? 'active' : ''}">📂 Sort by Type</button>
             </div>
             <button id="tlWide" class="btn btn-xs btn-outline">↔️ ${ui.tlColWidth >= 400 ? 'Compact' : 'Wide'}</button>
             ${selIv ? `<button id="tlEdBar" class="btn btn-xs btn-amber-soft">✏️ Edit Bar</button><button id="tlCopy" class="btn btn-xs btn-sky-soft">📋 Copy</button><button id="tlDel" class="btn btn-xs btn-danger">🗑️</button>` : ''}
@@ -1607,8 +1906,7 @@
           </div>
         ` : ''}
 
-        <!-- Playhead -->
-        <div class="card flex flex-wrap items-center gap-2" style="padding:8px 12px;">
+        <div class="card flex flex-wrap items-center gap-2" style="padding:7px 12px;">
           <button id="tlPlayBtn" class="btn btn-xs btn-primary">${ui.timerRunning ? '⏸ Pause' : '▶ Play'}</button>
           <span id="tlPlayheadReadout" class="mono" style="font-weight:800;color:#7dd3fc;">${formatTime(ui.playheadSec)}</span>
           <button id="tlM1" class="btn btn-xs btn-outline mono">-1s</button>
@@ -1616,37 +1914,43 @@
           <input id="tlScrub" type="range" min="${layout.minSec}" max="${layout.maxSec}" value="${Math.min(layout.maxSec, Math.max(layout.minSec, ui.playheadSec))}" style="flex:1;min-width:110px;" />
         </div>
 
-        <!-- Timeline Grid -->
         <div class="tl-shell">
           <div class="tl-scroll no-select" id="tlScrollWrap">
             <div class="tl-left" id="tlLeftCol">
               <div class="tl-col-resizer" id="tlColResizer"></div>
-              <div class="tl-head-left"><span>Entity (${treeRows.length})</span><span>${focused ? `Sc. ${focused.number}` : 'Total'}</span></div>
-              ${treeRows.map((row, idx) => {
-                const ent = row.ent, tot = getEffectiveIntervals(fr, film, ent.id, focused).totalSeconds;
-                const prim = getEffectivePrimaryLink(fr, film, ent.id), adds = getAdditionalRollupLinks(fr, film, ent.id);
+              <div class="tl-head-left" style="height:${rulerH}px;"><span>Entity (${rowItems.length})</span><span>${focused ? `Sc. ${focused.number}` : 'Total'}</span></div>
+              ${treeItems.map(item => {
+                if (item.kind === 'section') return `<div class="tl-sec-hdr-left">${esc(item.label)}</div>`;
+                const ent = item.ent, tot = getEffectiveIntervals(fr, film, ent.id, focused).totalSeconds;
+                const prim = getEffectivePrimaryLink(fr, film, ent.id), adds = getAdditionalRollupLinks(fr, film, ent.id).filter(l => l.source !== 'species');
                 const hasPr = (film.filmRollups || []).some(r => r.entityId === ent.id && r.mode === 'partial');
+                const subTxt = getEntitySubtitle(fr, ent);
+                const isHid = hiddenSet.has(ent.id);
                 return `
-                  <div class="tl-label-row ${ent.id === ui.tlSelectedEntId ? 'selected' : ''}" data-sel="${esc(ent.id)}">
-                    <div class="flex items-center gap-1" style="flex:1;min-width:0;padding-left:${Math.min(row.depth * 12, 48)}px;">
-                      ${row.hasKids ? `<button class="tree-chev" data-col="${esc(ent.id)}">${row.collapsed ? '▸' : '▾'}</button>` : `<span style="width:10px;flex-shrink:0;"></span>`}
-                      ${avatarHtml(ent, 22)}
-                      <div style="flex:1;min-width:0;">
-                        <div class="ent-name-wrap" title="${esc(ent.name)}">${esc(ent.name)}</div>
-                        <div class="ent-meta-line">
-                          ${prim?.mode === 'partial' ? `<span class="tag tag-amber" style="font-size:9px;">Partial</span>` : ''}
-                          ${prim?.mode === 'temporary' ? `<span class="tag tag-purple" style="font-size:9px;">Temp</span>` : ''}
-                          ${adds.length ? `<span class="tag tag-sky" data-nest="${esc(ent.id)}" style="font-size:9px;">↗ +${adds.length}</span>` : ''}
+                  <div class="tl-label-row ${item.isSlim ? 'is-slim' : ''} ${ent.id === ui.tlSelectedEntId ? 'selected' : ''} ${isHid ? 'is-hidden-ent' : ''}" data-sel="${esc(ent.id)}">
+                    <div class="flex items-center gap-1" style="flex:1;min-width:0;padding-left:${Math.min(item.depth * 12, 48)}px;">
+                      ${item.hasKids ? `<button class="tree-chev" data-col="${esc(ent.id)}">${item.collapsed ? '▸' : '▾'}</button>` : `<span style="width:10px;flex-shrink:0;"></span>`}
+                      <div class="ent-click-zone" data-rundown="${esc(ent.id)}" title="Click for Scene Rundown">
+                        ${avatarHtml(ent, item.isSlim ? 18 : 22)}
+                        <div style="flex:1;min-width:0;">
+                          <div class="ent-name-wrap">${esc(ent.name)}</div>
+                          ${!item.isSlim && (subTxt || prim?.mode === 'partial' || prim?.mode === 'temporary' || adds.length) ? `
+                            <div class="ent-sub-line">
+                              ${subTxt ? `<span>${esc(subTxt)}</span>` : ''}
+                              ${prim?.mode === 'partial' ? `<span class="tag tag-amber" style="font-size:8px;padding:0 4px;">Partial</span>` : ''}
+                              ${prim?.mode === 'temporary' ? `<span class="tag tag-purple" style="font-size:8px;padding:0 4px;">Temp</span>` : ''}
+                              ${adds.length ? `<span class="tag tag-sky" style="font-size:8px;padding:0 4px;">↗+${adds.length}</span>` : ''}
+                            </div>
+                          ` : ''}
                         </div>
                       </div>
                     </div>
                     <div class="flex items-center gap-1" style="flex-shrink:0;">
                       <span class="mono" style="font-size:11px;font-weight:700;color:#34d399;">${formatTime(tot)}</span>
-                      <button data-qadd="${esc(ent.id)}" class="btn btn-xs btn-green-soft" style="padding:2px 5px;" title="Quick Add Time (Mobile-friendly)">+</button>
-                      ${ui.tlSortMode === 'manual' ? `<button data-mu="${idx}" class="btn btn-xs btn-outline" style="padding:1px 3px;" ${idx === 0 ? 'disabled' : ''}>▲</button><button data-md="${idx}" class="btn btn-xs btn-outline" style="padding:1px 3px;" ${idx === treeRows.length - 1 ? 'disabled' : ''}>▼</button>` : ''}
-                      ${hasPr ? `<button data-pr="${esc(ent.id)}" class="btn btn-xs btn-amber-soft" style="padding:2px 4px;">🎛️</button>` : ''}
-                      <button data-nest="${esc(ent.id)}" class="btn btn-xs btn-outline" style="padding:2px 4px;">↳</button>
-                      <button data-del="${esc(ent.id)}" class="btn btn-xs btn-danger" style="padding:2px 4px;">🗑️</button>
+                      <button data-qadd="${esc(ent.id)}" class="btn btn-xs btn-green-soft" style="padding:1px 5px;">+</button>
+                      ${hasPr ? `<button data-pr="${esc(ent.id)}" class="btn btn-xs btn-amber-soft" style="padding:1px 4px;">🎛️</button>` : ''}
+                      <button data-nest="${esc(ent.id)}" class="btn btn-xs btn-outline" style="padding:1px 4px;">↳</button>
+                      <button data-del="${esc(ent.id)}" class="btn btn-xs btn-danger" style="padding:1px 4px;">🗑️</button>
                     </div>
                   </div>
                 `;
@@ -1654,13 +1958,13 @@
             </div>
 
             <div class="tl-tracks" style="width:${layout.totalW}px;" id="tlTracksArea">
-              <div class="tl-ruler" id="tlRuler">
+              <div class="tl-ruler" id="tlRuler" style="height:${rulerH}px;">
                 ${layout.chunks.map(c => {
                   if (c.kind === 'barrier') return `<div class="intercut-barrier" style="position:absolute;top:0;bottom:0;left:${c.x}px;width:${c.w}px;">✂️</div>`;
                   let h = ''; for (let t = Math.ceil(c.start / tickStep) * tickStep; t <= c.end; t += tickStep) h += `<div class="tl-tick" style="left:${c.x + ((t - c.start) / Math.max(1, c.end - c.start)) * c.w}px;">${formatTime(t)}</div>`;
                   return h;
                 }).join('')}
-                ${focused ? segChunks.map(c => `<div class="tl-seg-label" style="left:${c.x + 4}px;background:rgba(56,189,248,0.2);color:#7dd3fc;">Sc. ${focused.number}${segChunks.length > 1 ? ` (Pt ${c.idx + 1})` : ''}</div>`).join('') : film.scenes.map(sc => getSceneSegments(sc).map(g => `<div class="tl-seg-label" style="left:${secToPx(layout, g.start)}px;background:rgba(56,189,248,0.2);color:#7dd3fc;">Sc. ${sc.number}: ${esc(sc.title)}</div>`).join('')).join('')}
+                ${stacked.items.map(it => `<div class="tl-seg-label" style="left:${it.left}px;top:${20 + it.lane * 21}px;">${esc(it.text)}</div>`).join('')}
               </div>
 
               <div class="tl-rows-wrap">
@@ -1672,19 +1976,21 @@
                 </div>
                 <div class="tl-scene-overlay">
                   ${layout.chunks.filter(c => c.kind === 'barrier').map(c => `<div class="intercut-barrier" style="position:absolute;top:0;bottom:0;left:${c.x}px;width:${c.w}px;"><span class="intercut-barrier-txt">✂️ Intercut</span></div>`).join('')}
-                  ${!focused ? film.scenes.map(sc => getSceneSegments(sc).map(g => `<div style="position:absolute;top:0;bottom:0;left:${secToPx(layout, g.start)}px;border-left:1px dashed rgba(56,189,248,0.45);"></div>`).join('')).join('') : ''}
+                  ${titleCards.map(tc => getSceneSegments(tc).map(g => `<div class="hatch-gap" style="position:absolute;top:0;bottom:0;left:${secToPx(layout, g.start)}px;width:${Math.max(4, secToPx(layout, g.end) - secToPx(layout, g.start))}px;"></div>`).join('')).join('')}
+                  ${!focused ? scenesOnly.map(sc => getSceneSegments(sc).map(g => `<div style="position:absolute;top:0;bottom:0;left:${secToPx(layout, g.start)}px;border-left:1px dashed rgba(56,189,248,0.4);"></div>`).join('')).join('') : ''}
                   <div id="tlPlayheadLine" class="tl-playhead" style="left:${secToPx(layout, ui.playheadSec)}px;"></div>
                 </div>
 
-                ${treeRows.map(row => {
-                  const ent = row.ent, fg = contrastText(ent.color);
-                  const directs = film.intervals.filter(iv => iv.entityId === ent.id && iv.outSec > iv.inSec);
+                ${treeItems.map(item => {
+                  if (item.kind === 'section') return `<div class="tl-sec-hdr-right"></div>`;
+                  const ent = item.ent, fg = contrastText(ent.color);
+                  const directs = getFilmCache(fr, film).directMap.get(ent.id) || [];
                   const inherits = getInheritedIntervals(fr, film, ent.id);
                   const drawInChunks = (iv, inh) => segChunks.map(c => {
                     const s = Math.max(c.start, iv.inSec), e = Math.min(c.end, iv.outSec);
                     if (e <= s) return '';
                     const l = c.x + ((s - c.start) / Math.max(1, c.end - c.start)) * c.w;
-                    const w = Math.max(8, ((e - s) / Math.max(1, c.end - c.start)) * c.w);
+                    const w = Math.max(6, ((e - s) / Math.max(1, c.end - c.start)) * c.w);
                     if (inh) return `<div class="tl-bar-inherited" style="left:${l}px;width:${w}px;background-color:${esc(ent.color)};"></div>`;
                     const isS = iv.id === ui.tlSelectedIvId || ui.tlSelectedIvIds.has(iv.id);
                     return `<div class="tl-bar ${isS ? 'selected-bar' : ''}" data-biv="${esc(iv.id)}" data-ci="${c.idx}" style="left:${l}px;width:${w}px;background:${esc(ent.color)};color:${fg};">
@@ -1693,7 +1999,7 @@
                       <div class="resize-handle resize-right" data-rs="right" data-iv="${esc(iv.id)}" data-ci="${c.idx}"></div>
                     </div>`;
                   }).join('');
-                  return `<div class="tl-row ${ent.id === ui.tlSelectedEntId ? 'selected' : ''}" data-re="${esc(ent.id)}">${inherits.map(iv => drawInChunks(iv, true)).join('')}${directs.map(iv => drawInChunks(iv, false)).join('')}</div>`;
+                  return `<div class="tl-row ${item.isSlim ? 'is-slim' : ''} ${ent.id === ui.tlSelectedEntId ? 'selected' : ''}" data-re="${esc(ent.id)}">${inherits.map(iv => drawInChunks(iv, true)).join('')}${directs.map(iv => drawInChunks(iv, false)).join('')}</div>`;
                 }).join('')}
               </div>
             </div>
@@ -1723,14 +2029,14 @@
       else { if (ui.tlTypes.has(k)) ui.tlTypes.delete(k); else ui.tlTypes.add(k); if (!ui.tlTypes.size) ui.tlTypes = new Set(ALL_TYPE_KEYS); }
       renderTimelineTab(true);
     });
-    container.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => {
-      const g = b.dataset.gt;
-      if (g === '__ALL__') ui.tlGroupTypes = new Set(['__ALL__']);
-      else if (ui.tlGroupTypes.has('__ALL__')) ui.tlGroupTypes = new Set([g]);
-      else { if (ui.tlGroupTypes.has(g)) ui.tlGroupTypes.delete(g); else ui.tlGroupTypes.add(g); if (!ui.tlGroupTypes.size) ui.tlGroupTypes = new Set(['__ALL__']); }
-      renderTimelineTab(true);
-    });
+    container.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { ui.tlCharSub = b.dataset.cs; renderTimelineTab(true); });
+    container.querySelectorAll('[data-gs]').forEach(b => b.onclick = () => { ui.tlGroupSub = b.dataset.gs; renderTimelineTab(true); });
+    container.querySelectorAll('[data-is]').forEach(b => b.onclick = () => { ui.tlItemSub = b.dataset.is; renderTimelineTab(true); });
+    container.querySelectorAll('[data-ls]').forEach(b => b.onclick = () => { ui.tlLocSub = b.dataset.ls; renderTimelineTab(true); });
+    const mgG = document.getElementById('tlMgSgG'); if (mgG) mgG.onclick = () => openManageSubgroupsModal('group');
+    const mgI = document.getElementById('tlMgSgI'); if (mgI) mgI.onclick = () => openManageSubgroupsModal('item');
     document.getElementById('tlSrch').oninput = (e) => { ui.tlSearch = e.target.value; renderTimelineTab(true); };
+    document.getElementById('tlHid').onclick = () => { ui.tlShowHidden = !ui.tlShowHidden; renderTimelineTab(true); };
     document.getElementById('tlRet').onclick = openReturningModal;
     document.getElementById('tlAddE').onclick = () => openEntityModal({});
     document.getElementById('tlAddS').onclick = () => openSceneModal({});
@@ -1740,7 +2046,7 @@
     document.getElementById('tlEdSc').onclick = () => { const t = focused || activeScene(film); if (t) openSceneModal({ existing: t }); };
     const pBtn = document.getElementById('tlPres'); if (pBtn) pBtn.onclick = () => { ui.tlOnlyPresent = !ui.tlOnlyPresent; renderTimelineTab(true); };
     document.getElementById('sTime').onclick = () => { ui.tlSortMode = 'time'; renderTimelineTab(true); };
-    document.getElementById('sMan').onclick = () => { ui.tlSortMode = 'manual'; renderTimelineTab(true); };
+    document.getElementById('sType').onclick = () => { ui.tlSortMode = 'type'; renderTimelineTab(true); };
     document.getElementById('tlWide').onclick = () => { ui.tlColWidth = ui.tlColWidth >= 400 ? 300 : 440; document.documentElement.style.setProperty('--tl-left-w', `${ui.tlColWidth}px`); localStorage.setItem(COL_WIDTH_KEY, String(ui.tlColWidth)); renderTimelineTab(true); };
     const eb = document.getElementById('tlEdBar'); if (eb && selIv && selEnt) eb.onclick = () => openQuickBarModal({ ent: selEnt, existingIv: selIv });
     const cp = document.getElementById('tlCopy'); if (cp) cp.onclick = copySelectedBars;
@@ -1759,15 +2065,14 @@
 
     // Row actions
     container.querySelectorAll('[data-col]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const id = b.dataset.col; if (ui.tlCollapsed.has(id)) ui.tlCollapsed.delete(id); else ui.tlCollapsed.add(id); renderTimelineTab(true); });
+    container.querySelectorAll('[data-rundown]').forEach(z => z.onclick = (e) => { e.stopPropagation(); const ent = fr.entities.find(x => x.id === z.dataset.rundown); if (ent) openSceneRundownModal(ent); });
     container.querySelectorAll('[data-qadd]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const ent = fr.entities.find(x => x.id === b.dataset.qadd); if (ent) openQuickBarModal({ ent }); });
     container.querySelectorAll('[data-pr]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const ent = fr.entities.find(x => x.id === b.dataset.pr); if (ent) openPartialRulesModal(ent); });
     container.querySelectorAll('[data-nest]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const ent = fr.entities.find(x => x.id === b.dataset.nest); if (ent) openQuickNestModal(ent); });
     container.querySelectorAll('[data-del]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const ent = fr.entities.find(x => x.id === b.dataset.del); if (ent) openDeleteEntityModal(ent); });
-    container.querySelectorAll('[data-mu]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const i = parseInt(b.dataset.mu, 10); if (i > 0) swapManualOrder(fr, treeRows[i].ent.id, treeRows[i - 1].ent.id); });
-    container.querySelectorAll('[data-md]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const i = parseInt(b.dataset.md, 10); if (i < treeRows.length - 1) swapManualOrder(fr, treeRows[i].ent.id, treeRows[i + 1].ent.id); });
-    container.querySelectorAll('[data-sel]').forEach(r => r.onclick = (e) => { if (!e.target.closest('button')) { ui.tlSelectedEntId = r.dataset.sel; renderTimelineTab(true); } });
+    container.querySelectorAll('[data-sel]').forEach(r => r.onclick = (e) => { if (!e.target.closest('button') && !e.target.closest('[data-rundown]')) { ui.tlSelectedEntId = r.dataset.sel; renderTimelineTab(true); } });
 
-    // Pointer Events for Mouse + Touch Bar Interactions
+    // Direct DOM rAF Bar Drag/Trim/Create (Zero Full Re-Renders Mid-Drag!)
     const area = document.getElementById('tlTracksArea');
     area.querySelectorAll('[data-biv]').forEach(bar => {
       bar.onclick = (e) => {
@@ -1793,101 +2098,177 @@
       h.onpointerdown = (e) => {
         e.stopPropagation();
         const iv = film.intervals.find(x => x.id === h.dataset.iv); if (!iv) return;
-        const chunk = layout.chunks.find(c => c.kind === 'seg' && c.idx === parseInt(h.dataset.ci, 10));
+        const barEl = h.closest('.tl-bar'), chunk = layout.chunks.find(c => c.kind === 'seg' && c.idx === parseInt(h.dataset.ci, 10));
         const rect = area.getBoundingClientRect(), side = h.dataset.rs;
         pushUndo(film); ui.tlSelectedIvId = iv.id; showLiveHud(e.clientX, e.clientY, iv.inSec, iv.outSec);
+        let rafId = null;
         const pm = (ev) => {
           const sec = pxToSec(layout, ev.clientX - rect.left, chunk);
           if (side === 'left') iv.inSec = Math.min(iv.outSec - 1, sec); else iv.outSec = Math.max(iv.inSec + 1, sec);
-          showLiveHud(ev.clientX, ev.clientY, iv.inSec, iv.outSec); renderTimelineTab(true);
+          showLiveHud(ev.clientX, ev.clientY, iv.inSec, iv.outSec);
+          if (!rafId) rafId = requestAnimationFrame(() => {
+            rafId = null;
+            const s = Math.max(chunk.start, iv.inSec), en = Math.min(chunk.end, iv.outSec);
+            barEl.style.left = `${chunk.x + ((s - chunk.start) / Math.max(1, chunk.end - chunk.start)) * chunk.w}px`;
+            barEl.style.width = `${Math.max(6, ((en - s) / Math.max(1, chunk.end - chunk.start)) * chunk.w)}px`;
+          });
         };
-        const pu = () => { hideLiveHud(); window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); saveState(); renderHeader(); };
+        const pu = () => {
+          hideLiveHud(); if (rafId) cancelAnimationFrame(rafId);
+          window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu);
+          invalidateCache(film.id); saveState(); renderTimelineTab(true);
+        };
         window.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu);
       };
     });
 
     area.querySelectorAll('.tl-row').forEach(row => {
       row.onpointerdown = (e) => {
-        if (e.target.closest('.tl-bar') || e.pointerType === 'touch') return; // Touch uses '+' button or tap-to-edit so scrolling stays smooth
+        if (e.target.closest('.tl-bar') || e.pointerType === 'touch') return;
         const rect = row.getBoundingClientRect(), chunk = findChunkAtPx(layout, e.clientX - rect.left);
         if (!chunk) return;
-        const entId = row.dataset.re, startSec = Math.min(chunk.end - 1, pxToSec(layout, e.clientX - rect.left, chunk));
+        const entId = row.dataset.re, ent = fr.entities.find(x => x.id === entId);
+        const startSec = Math.min(chunk.end - 1, pxToSec(layout, e.clientX - rect.left, chunk));
         const sc = focused || film.scenes.find(s => s.type === 'scene' && getSceneSegments(s).some(g => startSec >= g.start && startSec < g.end)) || activeScene(film);
         pushUndo(film);
         const nIv = { id: uid('iv'), sceneId: sc ? sc.id : null, entityId: entId, inSec: startSec, outSec: Math.min(chunk.end, startSec + 2) };
         film.intervals.push(nIv); ui.tlSelectedIvId = nIv.id; ui.tlSelectedIvIds = new Set([nIv.id]); ui.tlSelectedEntId = entId;
+        const ghost = document.createElement('div');
+        ghost.className = 'tl-bar selected-bar';
+        ghost.style.background = ent?.color || '#38bdf8';
+        row.appendChild(ghost);
         showLiveHud(e.clientX, e.clientY, nIv.inSec, nIv.outSec);
+        let rafId = null;
         const pm = (ev) => {
           const cur = pxToSec(layout, ev.clientX - rect.left, chunk);
           nIv.inSec = Math.min(startSec, cur); nIv.outSec = Math.max(nIv.inSec + 1, Math.max(startSec, cur));
-          showLiveHud(ev.clientX, ev.clientY, nIv.inSec, nIv.outSec); renderTimelineTab(true);
+          showLiveHud(ev.clientX, ev.clientY, nIv.inSec, nIv.outSec);
+          if (!rafId) rafId = requestAnimationFrame(() => {
+            rafId = null;
+            ghost.style.left = `${chunk.x + ((nIv.inSec - chunk.start) / Math.max(1, chunk.end - chunk.start)) * chunk.w}px`;
+            ghost.style.width = `${Math.max(6, ((nIv.outSec - nIv.inSec) / Math.max(1, chunk.end - chunk.start)) * chunk.w)}px`;
+          });
         };
-        const pu = () => { hideLiveHud(); window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); saveState(); renderHeader(); };
+        const pu = () => {
+          hideLiveHud(); if (rafId) cancelAnimationFrame(rafId);
+          window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu);
+          invalidateCache(film.id); saveState(); renderTimelineTab(true);
+        };
         window.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu);
       };
     });
   }
 
   // =========================================================================
-  // 8. OTHER TABS (FRANCHISE & SCENES, ENTITIES, LEADERBOARD, VALIDATE)
+  // 8. TAB 2: SCENES
   // =========================================================================
-  function renderFranchiseTab() {
-    const fr = activeFranchise(), sg = activeSaga(), ph = activePhase(), film = activeFilm();
-    document.getElementById('tab-franchise').innerHTML = `
+  function renderScenesTab() {
+    const film = activeFilm(), container = document.getElementById('tab-scenes');
+    if (!film) { container.innerHTML = `<div class="card" style="text-align:center;padding:30px;">Add a film in the breadcrumb bar above first.</div>`; return; }
+    container.innerHTML = `
       <div class="flex-col gap-3">
-        <div class="card flex-col gap-3">
-          <div class="section-title">🏛️ Franchise Hierarchy</div>
-          <div class="grid-4">
-            <div class="card-dark flex-col gap-1"><span class="field-label">Franchise</span><strong>${esc(fr.name)}</strong></div>
-            <div class="card-dark flex-col gap-1"><span class="field-label">Saga</span><strong>${esc(sg.name)}</strong></div>
-            <div class="card-dark flex-col gap-1"><span class="field-label">Phase</span><strong>${esc(ph.name)}</strong></div>
-            <div class="card-dark flex-col gap-1"><span class="field-label">Film</span><strong>${esc(film.title)} (${film.year})</strong><button id="addFilmB" class="btn btn-xs btn-green mt-1">+ Add Film</button></div>
+        <div class="card flex flex-wrap justify-between items-center gap-2">
+          <div><div class="section-title">🎬 ${esc(film.title)} (${film.year}) — Scenes</div><div class="section-sub">Runtime: ${formatTime(film.trueEnd)} • ${film.scenes.filter(s => s.type === 'scene').length} scenes</div></div>
+          <div class="flex gap-2">
+            <button id="scRtBtn" class="btn btn-sm btn-outline">⏱ Edit Runtime</button>
+            <button id="scAddBtn" class="btn btn-sm btn-primary">+ Add Scene</button>
           </div>
         </div>
-        <div class="card flex-col gap-2">
-          <div class="flex justify-between items-center"><div class="section-title">🎞️ Scenes (${film.scenes.length})</div><button id="frAddSc" class="btn btn-sm btn-primary">+ Add Scene</button></div>
+        <div class="flex-col gap-2">
           ${film.scenes.map(sc => {
             const segs = getSceneSegments(sc), b = getSceneBounds(sc);
             return `<div class="card-dark flex flex-wrap justify-between items-center gap-2">
-              <div><span class="tag tag-sky">Sc. ${sc.number}</span> ${sc.isIntercut ? `<span class="tag tag-amber">✂️ Intercut</span>` : ''} <strong>${esc(sc.title)}</strong> <div class="mono mt-1" style="font-size:11px;color:var(--ink-3);">${segs.map(g => `${formatTime(g.start)}–${formatTime(g.end)}`).join(' • ')} (${formatTime(b.totalDur)})</div></div>
-              <div class="flex gap-1"><button data-fsc="${esc(sc.id)}" class="btn btn-xs btn-primary">📊 Focus</button><button data-esc="${esc(sc.id)}" class="btn btn-xs btn-slate">✏️</button></div>
+              <div>
+                ${sc.type === 'scene' ? `<span class="tag tag-sky">Sc. ${sc.number}</span>` : `<span class="tag">🎞️ Title Card / Hatched</span>`}
+                ${sc.isIntercut ? `<span class="tag tag-amber">✂️ Intercut</span>` : ''}
+                <strong style="margin-left:4px;">${esc(sc.title)}</strong>
+                <div class="mono mt-1" style="font-size:11px;color:var(--ink-3);">${segs.map(g => `${formatTime(g.start)}–${formatTime(g.end)}`).join(' • ')} (${formatTime(b.totalDur)})</div>
+              </div>
+              <div class="flex gap-1">
+                ${sc.type === 'scene' ? `<button data-fsc="${esc(sc.id)}" class="btn btn-xs btn-primary">⏱️ Focus</button>` : ''}
+                <button data-esc="${esc(sc.id)}" class="btn btn-xs btn-slate">✏️</button>
+                <button data-dsc="${esc(sc.id)}" class="btn btn-xs btn-danger">🗑️</button>
+              </div>
             </div>`;
-          }).join('')}
+          }).join('') || `<div class="card-dark" style="text-align:center;color:var(--ink-3);">No scenes logged yet.</div>`}
         </div>
       </div>
     `;
-    document.getElementById('addFilmB').onclick = () => {
-      const title = prompt('New Film Title:'); if (!title) return;
-      const nf = { id: uid('film'), title: title.trim(), year: 2012, version: 'Disney+', creditsStart: 6600, trueEnd: 7200, entityIds: [], filmRollups: [], scenes: [], intervals: [] };
-      ph.films.push(nf); state.activeFilmId = nf.id; saveState(); renderAll(); toast('Film added.');
+    document.getElementById('scAddBtn').onclick = () => openSceneModal({});
+    document.getElementById('scRtBtn').onclick = () => {
+      const v = prompt('Film Total Runtime (H:MM:SS or MM:SS):', formatTime(film.trueEnd));
+      const p = parseTime(v); if (p && p > 60) { film.trueEnd = p; saveState(); renderAll(); }
     };
-    document.getElementById('frAddSc').onclick = () => openSceneModal({});
     document.querySelectorAll('[data-fsc]').forEach(b => b.onclick = () => { setTimelineScope(film, `scene:${b.dataset.fsc}`); switchTab('timeline'); });
     document.querySelectorAll('[data-esc]').forEach(b => b.onclick = () => { const sc = film.scenes.find(x => x.id === b.dataset.esc); if (sc) openSceneModal({ existing: sc }); });
+    document.querySelectorAll('[data-dsc]').forEach(b => b.onclick = () => { film.scenes = film.scenes.filter(x => x.id !== b.dataset.dsc); saveState(); renderAll(); toast('Deleted.'); });
   }
 
+  // =========================================================================
+  // 9. TAB 3: ENTITIES (VISUAL HIERARCHY TREE + DRAG-AND-DROP REPARENTING)
+  // =========================================================================
   function renderEntitiesTab() {
-    const fr = activeFranchise(), film = activeFilm(), fEnts = filmEntities(fr, film);
-    const q = ui.entSearch.trim().toLowerCase();
-    const list = fEnts.filter(e => (ui.entFilter === 'all' || e.type === ui.entFilter) && (!q || e.name.toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name));
-    document.getElementById('tab-entities').innerHTML = `
+    const fr = activeFranchise(), film = activeFilm(), container = document.getElementById('tab-entities');
+    if (!film) { container.innerHTML = `<div class="card" style="text-align:center;padding:30px;">Select or add a film first.</div>`; return; }
+    const fEnts = filmEntities(fr, film), q = ui.entSearch.trim().toLowerCase();
+    const list = fEnts.filter(e => (ui.entFilter === 'all' || e.type === ui.entFilter) && (!q || e.name.toLowerCase().includes(q)));
+    const visSet = new Set(list.map(e => e.id)), kidsMap = new Map(), roots = [];
+    list.forEach(e => {
+      if (e.parentId && visSet.has(e.parentId) && e.parentId !== e.id) {
+        if (!kidsMap.has(e.parentId)) kidsMap.set(e.parentId, []);
+        kidsMap.get(e.parentId).push(e);
+      } else roots.push(e);
+    });
+    const flatTree = [], seen = new Set();
+    const walk = (nodes, depth) => {
+      [...nodes].sort((a, b) => a.name.localeCompare(b.name)).forEach(n => {
+        if (seen.has(n.id)) return; seen.add(n.id);
+        flatTree.push({ ent: n, depth });
+        walk(kidsMap.get(n.id) || [], depth + 1);
+      });
+    };
+    walk(roots, 0);
+
+    container.innerHTML = `
       <div class="card flex-col gap-3">
         <div class="flex flex-wrap justify-between items-center gap-2">
-          <div class="section-title">🧩 Entities in ${esc(film.title)} (${fEnts.length})</div>
-          <div class="flex gap-2"><button id="eRet" class="btn btn-sm btn-sky-soft">↩️ Add Returning</button><button id="eNew" class="btn btn-sm btn-green">+ New Entity</button></div>
+          <div><div class="section-title">🧩 Entities Visual Tree (${fEnts.length})</div><div class="section-sub">Drag any entity onto another to set it as its Permanent Primary Parent.</div></div>
+          <div class="flex flex-wrap gap-1">
+            <button id="eSg" class="btn btn-sm btn-outline">🏷️ Manage Subgroups</button>
+            <button id="eRet" class="btn btn-sm btn-sky-soft">↩️ Add Returning</button>
+            <button id="eNew" class="btn btn-sm btn-green">+ New Entity</button>
+          </div>
         </div>
         <div class="flex flex-wrap justify-between gap-2">
           <div class="flex flex-wrap gap-1"><button data-ef="all" class="pill pill-sub ${ui.entFilter === 'all' ? 'active' : ''}">All</button>${ENTITY_TYPES.map(t => `<button data-ef="${t.key}" class="pill pill-sub ${ui.entFilter === t.key ? 'active' : ''}">${t.emoji} ${t.label}</button>`).join('')}</div>
           <input id="eSr" type="text" value="${esc(ui.entSearch)}" placeholder="Search..." style="width:160px;" />
         </div>
-        <div class="flex-col gap-2">
-          ${list.map(e => `<div class="card-dark flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-2">${avatarHtml(e, 28)}<div><strong>${esc(e.name)}</strong> <span class="tag">${esc(entitySubLabel(e))}</span></div></div>
-            <div class="flex items-center gap-1"><span class="mono" style="color:#34d399;font-weight:700;">${formatTime(getEffectiveIntervals(fr, film, e.id).totalSeconds)}</span><button data-en="${esc(e.id)}" class="btn btn-xs btn-outline">↳ Roll-Ups</button><button data-ee="${esc(e.id)}" class="btn btn-xs btn-slate">✏️</button><button data-ed="${esc(e.id)}" class="btn btn-xs btn-danger">🗑️</button></div>
-          </div>`).join('')}
+        <div id="rootDropZone" class="tree-drop-root">⬆️ Drop an entity here to unparent it (move to top level)</div>
+        <div class="flex-col gap-1" id="entTreeList">
+          ${flatTree.map(({ ent, depth }) => {
+            const sp = ent.speciesId ? fr.entities.find(x => x.id === ent.speciesId) : null;
+            return `<div class="tree-node" draggable="true" data-dn="${esc(ent.id)}" style="margin-left:${Math.min(depth * 22, 110)}px;">
+              <div class="flex items-center gap-2">
+                <span style="color:var(--ink-4);font-size:12px;">⋮⋮</span>
+                ${avatarHtml(ent, 24)}
+                <div>
+                  <strong style="font-size:13px;">${esc(ent.name)}</strong>
+                  <span class="tag">${esc(entitySubLabel(ent))}</span>
+                  ${sp ? `<span class="tag tag-green">🧬 ${esc(sp.name)}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="mono" style="font-size:12px;color:#34d399;font-weight:700;">${formatTime(getEffectiveIntervals(fr, film, ent.id).totalSeconds)}</span>
+                <button data-en="${esc(ent.id)}" class="btn btn-xs btn-outline">↳ Roll-Ups</button>
+                <button data-ee="${esc(ent.id)}" class="btn btn-xs btn-slate">✏️</button>
+                <button data-ed="${esc(ent.id)}" class="btn btn-xs btn-danger">🗑️</button>
+              </div>
+            </div>`;
+          }).join('')}
         </div>
       </div>
     `;
+    document.getElementById('eSg').onclick = () => openManageSubgroupsModal('group');
     document.getElementById('eRet').onclick = openReturningModal;
     document.getElementById('eNew').onclick = () => openEntityModal({});
     document.getElementById('eSr').oninput = (e) => { ui.entSearch = e.target.value; renderEntitiesTab(); };
@@ -1895,50 +2276,143 @@
     document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => { const e = fr.entities.find(x => x.id === b.dataset.en); if (e) openQuickNestModal(e); });
     document.querySelectorAll('[data-ee]').forEach(b => b.onclick = () => { const e = fr.entities.find(x => x.id === b.dataset.ee); if (e) openEntityModal({ existing: e }); });
     document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { const e = fr.entities.find(x => x.id === b.dataset.ed); if (e) openDeleteEntityModal(e); });
-  }
 
-  function renderLeaderboardTab() {
-    const fr = activeFranchise(), sg = activeSaga(), ph = activePhase(), film = activeFilm();
-    const films = ui.lbScope === 'film' ? [film] : ui.lbScope === 'phase' ? ph.films : ui.lbScope === 'saga' ? sg.phases.flatMap(p => p.films) : fr.sagas.flatMap(s => s.phases.flatMap(p => p.films));
-    const q = ui.lbSearch.trim().toLowerCase();
-    const rows = fr.entities.filter(e => ui.lbTypes.has(e.type) && (ui.lbGroupType === '__ALL__' || e.groupType === ui.lbGroupType) && (!q || e.name.toLowerCase().includes(q)))
-      .map(e => ({ ent: e, total: films.reduce((sum, f) => sum + getEffectiveIntervals(fr, f, e.id).totalSeconds, 0) }))
-      .filter(r => r.total > 0).sort((a, b) => b.total - a.total);
-
-    document.getElementById('tab-leaderboard').innerHTML = `
-      <div class="card flex-col gap-3">
-        <div class="flex flex-wrap justify-between items-center gap-2">
-          <div class="seg-switch">
-            ${[['film', 'Current Film'], ['phase', 'Phase'], ['saga', 'Saga'], ['franchise', 'Franchise']].map(([k, l]) => `<button data-ls="${k}" class="seg-btn ${ui.lbScope === k ? 'active' : ''}">${l}</button>`).join('')}
-          </div>
-          <button id="lbCsv" class="btn btn-sm btn-green">⬇️ Export CSV</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>#</th><th>Entity</th><th>Type</th><th style="text-align:right;">Total</th></tr></thead>
-            <tbody>${rows.map((r, i) => `<tr><td class="mono">${i + 1}</td><td><div class="flex items-center gap-2">${avatarHtml(r.ent, 24)}<strong>${esc(r.ent.name)}</strong></div></td><td><span class="tag">${esc(entitySubLabel(r.ent))}</span></td><td class="mono" style="text-align:right;font-weight:800;color:#34d399;">${formatTime(r.total)}</td></tr>`).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--ink-3);">No logged time yet.</td></tr>`}</tbody>
-          </table>
-        </div>
-      </div>
-    `;
-    document.querySelectorAll('[data-ls]').forEach(b => b.onclick = () => { ui.lbScope = b.dataset.ls; renderLeaderboardTab(); });
-    document.getElementById('lbCsv').onclick = () => {
-      const lines = [['Rank', 'Entity', 'Type', 'Total', 'Seconds'].join(','), ...rows.map((r, i) => [i + 1, r.ent.name, entitySubLabel(r.ent), formatTime(r.total), r.total].map(csvCell).join(','))];
-      downloadFile(lines.join('\n'), `scenetime_leaderboard_${ui.lbScope}.csv`, 'text/csv');
+    // Drag-and-Drop Reparenting (auto-sets Permanent Primary Parent)
+    let draggedId = null;
+    container.querySelectorAll('.tree-node').forEach(node => {
+      node.ondragstart = (e) => { draggedId = node.dataset.dn; node.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; };
+      node.ondragend = () => { node.classList.remove('is-dragging'); container.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over')); };
+      node.ondragover = (e) => { e.preventDefault(); if (node.dataset.dn !== draggedId) node.classList.add('drag-over'); };
+      node.ondragleave = () => node.classList.remove('drag-over');
+      node.ondrop = (e) => {
+        e.preventDefault(); node.classList.remove('drag-over');
+        const targetId = node.dataset.dn;
+        if (!draggedId || draggedId === targetId) return;
+        if (wouldCreateCycle(fr, film, draggedId, targetId)) { toast('Circular loop blocked.', 'err'); return; }
+        const child = fr.entities.find(x => x.id === draggedId), parent = fr.entities.find(x => x.id === targetId);
+        if (child && parent) {
+          child.parentId = parent.id;
+          film.filmRollups = (film.filmRollups || []).filter(r => !(r.entityId === child.id && r.isPrimary));
+          invalidateCache(); saveState(); renderAll(); toast(`Nested "${child.name}" under "${parent.name}" (Permanent).`);
+        }
+      };
+    });
+    const rDrop = document.getElementById('rootDropZone');
+    rDrop.ondragover = (e) => { e.preventDefault(); rDrop.classList.add('drag-over'); };
+    rDrop.ondragleave = () => rDrop.classList.remove('drag-over');
+    rDrop.ondrop = (e) => {
+      e.preventDefault(); rDrop.classList.remove('drag-over');
+      const child = fr.entities.find(x => x.id === draggedId);
+      if (child) { child.parentId = null; invalidateCache(); saveState(); renderAll(); toast(`Moved "${child.name}" to top level.`); }
     };
   }
 
+  // =========================================================================
+  // 10. TAB 4: LEADERBOARD & RACE CHART (FILTERS + EXCLUDE EYE TOGGLE)
+  // =========================================================================
+  function renderLeaderboardTab() {
+    const fr = activeFranchise(), sg = activeSaga(), ph = activePhase(), film = activeFilm();
+    const films = ui.lbScope === 'film' ? (film ? [film] : []) : ui.lbScope === 'phase' ? ph.films : ui.lbScope === 'saga' ? sg.phases.flatMap(p => p.films) : fr.sagas.flatMap(s => s.phases.flatMap(p => p.films));
+    const q = ui.lbSearch.trim().toLowerCase();
+
+    const matchesFilter = (e) => {
+      if (q && !e.name.toLowerCase().includes(q)) return false;
+      if (ui.lbType === 'all') return true;
+      if (ui.lbType === 'character') return e.type === 'character' && (ui.lbSub === '__ALL__' || (e.charSubType || 'Character') === ui.lbSub);
+      if (ui.lbType === 'group') return e.type === 'group' && (ui.lbSub === '__ALL__' || (e.subgroups || []).includes(ui.lbSub));
+      if (ui.lbType === 'location') return e.type === 'location' && (ui.lbSub === '__ALL__' || (e.locationType || 'Specific Site / Building') === ui.lbSub);
+      if (ui.lbType === 'item') return e.type === 'item' && (ui.lbSub === '__ALL__' || (e.subgroups || []).includes(ui.lbSub));
+      return e.type === ui.lbType;
+    };
+
+    const allRows = fr.entities.filter(matchesFilter)
+      .map(e => ({ ent: e, total: films.reduce((sum, f) => sum + getEffectiveIntervals(fr, f, e.id).totalSeconds, 0) }))
+      .filter(r => r.total > 0).sort((a, b) => b.total - a.total);
+    const activeRows = allRows.filter(r => !ui.lbExcluded.has(r.ent.id));
+    const maxSec = activeRows[0]?.total || 1;
+    const totalDur = films.reduce((s, f) => s + (f.trueEnd || 7200), 0) || 100;
+
+    let subOpts = [];
+    if (ui.lbType === 'character') subOpts = CHAR_SUB_TYPES;
+    else if (ui.lbType === 'group') subOpts = fr.customSubgroups.group || [];
+    else if (ui.lbType === 'item') subOpts = fr.customSubgroups.item || [];
+    else if (ui.lbType === 'location') subOpts = LOCATION_TYPES;
+
+    document.getElementById('tab-leaderboard').innerHTML = `
+      <div class="flex-col gap-3">
+        <div class="card flex-col gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="seg-switch">
+              ${[['film', 'Current Film'], ['phase', ph.name], ['saga', sg.name], ['franchise', 'Full Franchise']].map(([k, l]) => `<button data-lsc="${k}" class="seg-btn ${ui.lbScope === k ? 'active' : ''}">${esc(l)}</button>`).join('')}
+            </div>
+            <div class="flex items-center gap-2">
+              ${ui.lbExcluded.size ? `<button id="lbResetEx" class="btn btn-xs btn-amber-soft">👁️ Restore ${ui.lbExcluded.size} Hidden</button>` : ''}
+              <input id="lbSrch" type="text" value="${esc(ui.lbSearch)}" placeholder="Search..." style="width:140px;padding:5px 8px;" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button data-lt="all" class="pill pill-sub ${ui.lbType === 'all' ? 'active' : ''}">All</button>
+            ${ENTITY_TYPES.map(t => `<button data-lt="${t.key}" class="pill pill-sub ${ui.lbType === t.key ? 'active' : ''}">${t.emoji} ${t.label}</button>`).join('')}
+          </div>
+          ${subOpts.length ? `<div class="flex flex-wrap gap-1"><button data-lsub="__ALL__" class="pill pill-sub ${ui.lbSub === '__ALL__' ? 'active' : ''}">All Sub-Types</button>${subOpts.map(o => `<button data-lsub="${esc(o)}" class="pill pill-sub ${ui.lbSub === o ? 'active' : ''}">${esc(o)}</button>`).join('')}</div>` : ''}
+        </div>
+
+        <div class="card flex-col gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="section-title">🏁 Bar Leaderboard (${activeRows.length})</div>
+            <div class="flex items-center gap-2">
+              <button id="raceBtn" class="btn btn-xs btn-primary">${ui.racePlaying ? '⏸ Pause Race' : '▶ Play Race Preview'}</button>
+              <span id="raceRead" class="mono" style="font-size:12px;color:#7dd3fc;">${ui.racePlaying ? formatTime(ui.raceSec) : 'Final Totals'}</span>
+            </div>
+          </div>
+          <div class="flex-col gap-2" id="lbBars">
+            ${activeRows.slice(0, 40).map((r, i) => `
+              <div class="flex items-center gap-2">
+                <span class="mono" style="width:24px;font-size:11px;color:var(--ink-3);text-align:right;">#${i + 1}</span>
+                ${avatarHtml(r.ent, 22)}
+                <span class="truncate" style="width:155px;font-size:12px;font-weight:700;">${esc(r.ent.name)}</span>
+                <div class="race-bar-track"><div class="race-bar-fill" style="width:${Math.max(4, (r.total / maxSec) * 100)}%;background:${esc(r.ent.color)};color:${contrastText(r.ent.color)};">${formatTime(r.total)}</div></div>
+                <button data-ex="${esc(r.ent.id)}" class="btn btn-xs btn-outline" title="Exclude from chart">👁️</button>
+              </div>
+            `).join('') || `<div class="card-dark" style="text-align:center;color:var(--ink-3);font-size:12px;">No logged time matches these filters.</div>`}
+          </div>
+        </div>
+      </div>
+    `;
+    document.querySelectorAll('[data-lsc]').forEach(b => b.onclick = () => { ui.lbScope = b.dataset.lsc; renderLeaderboardTab(); });
+    document.querySelectorAll('[data-lt]').forEach(b => b.onclick = () => { ui.lbType = b.dataset.lt; ui.lbSub = '__ALL__'; renderLeaderboardTab(); });
+    document.querySelectorAll('[data-lsub]').forEach(b => b.onclick = () => { ui.lbSub = b.dataset.lsub; renderLeaderboardTab(); });
+    document.getElementById('lbSrch').oninput = (e) => { ui.lbSearch = e.target.value; renderLeaderboardTab(); };
+    const rx = document.getElementById('lbResetEx'); if (rx) rx.onclick = () => { ui.lbExcluded.clear(); renderLeaderboardTab(); };
+    document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { ui.lbExcluded.add(b.dataset.ex); renderLeaderboardTab(); });
+    document.getElementById('raceBtn').onclick = () => {
+      if (ui.racePlaying) { ui.racePlaying = false; clearInterval(ui.raceTimer); renderLeaderboardTab(); return; }
+      ui.racePlaying = true; ui.raceSec = 0;
+      const step = Math.max(15, Math.floor(totalDur / 80));
+      ui.raceTimer = setInterval(() => {
+        ui.raceSec += step;
+        if (ui.raceSec >= totalDur) { ui.racePlaying = false; clearInterval(ui.raceTimer); renderLeaderboardTab(); return; }
+        const read = document.getElementById('raceRead'); if (read) read.textContent = formatTime(ui.raceSec);
+      }, 150);
+      renderLeaderboardTab();
+    };
+  }
+
+  // =========================================================================
+  // 11. TAB 5: VALIDATE & EXPORT
+  // =========================================================================
   function renderValidateTab() {
-    const film = activeFilm();
-    const warns = film.intervals.filter(iv => iv.outSec <= iv.inSec).map(iv => `Invalid interval (${formatTime(iv.inSec)}–${formatTime(iv.outSec)})`);
+    const fr = activeFranchise(), film = activeFilm();
+    const warns = film ? film.intervals.filter(iv => iv.outSec <= iv.inSec).map(iv => `Invalid interval (${formatTime(iv.inSec)}–${formatTime(iv.outSec)})`) : [];
     document.getElementById('tab-validate').innerHTML = `
       <div class="flex-col gap-3">
         <div class="card flex-col gap-2">
-          <div class="section-title">💾 Local JSON Backup & Restore (v8)</div>
-          <div class="section-sub">Auto-migrates v1–v7 JSON backups with zero data loss.</div>
+          <div class="section-title">💾 Local JSON Backup & Restore (v9)</div>
+          <div class="section-sub">Auto-migrates v1–v8 JSON backups with zero data loss.</div>
           <div class="flex flex-wrap gap-2 mt-1">
             <button id="expJ" class="btn btn-sm btn-primary">⬇️ Export JSON Backup</button>
             <label class="btn btn-sm btn-green" style="cursor:pointer;">⬆️ Import JSON Backup <input type="file" id="impJ" accept=".json,application/json" class="hidden" /></label>
+            <button id="expCsv" class="btn btn-sm btn-sky-soft">📊 Export CSV for Race Charts</button>
           </div>
         </div>
         <div class="card flex-col gap-2">
@@ -1947,30 +2421,39 @@
         </div>
       </div>
     `;
-    document.getElementById('expJ').onclick = () => { downloadFile(JSON.stringify(state, null, 2), `scenetime_studio_v8_${new Date().toISOString().slice(0, 10)}.json`, 'application/json'); toast('Exported JSON backup.'); };
+    document.getElementById('expJ').onclick = () => { flushSave(); downloadFile(JSON.stringify(state, null, 2), `scenetime_studio_v9_${new Date().toISOString().slice(0, 10)}.json`, 'application/json'); toast('Exported JSON backup.'); };
     document.getElementById('impJ').onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { try { state = normalizeState(JSON.parse(r.result)); saveState(); renderAll(); toast('Imported JSON backup!'); } catch { toast('Invalid JSON.', 'err'); } };
+      r.onload = () => { try { state = normalizeState(JSON.parse(r.result)); invalidateCache(); saveState(true); renderAll(); toast('Imported JSON backup!'); } catch { toast('Invalid JSON.', 'err'); } };
       r.readAsText(f);
+    };
+    document.getElementById('expCsv').onclick = () => {
+      if (!film) return;
+      const rows = fr.entities.map(e => ({ name: e.name, type: entitySubLabel(e), sec: getEffectiveIntervals(fr, film, e.id).totalSeconds })).filter(r => r.sec > 0).sort((a, b) => b.sec - a.sec);
+      const lines = [['Entity', 'Type', 'Formatted', 'Seconds'].join(','), ...rows.map(r => [r.name, r.type, formatTime(r.sec), r.sec].map(csvCell).join(','))];
+      downloadFile(lines.join('\n'), `scenetime_${film.title.toLowerCase().replace(/\s+/g, '_')}.csv`, 'text/csv');
     };
   }
 
   // =========================================================================
-  // 9. HEADER, NAVIGATION & BOOTSTRAP
+  // 12. HEADER BREADCRUMBS (+ ADD SAGA / PHASE / FILM) & BOOTSTRAP
   // =========================================================================
   function renderHeader() {
     const fr = activeFranchise(), sg = activeSaga(), ph = activePhase(), film = activeFilm();
     document.getElementById('breadcrumbBar').innerHTML = `
-      <select id="bcFr" class="bc-select">${state.franchises.map(x => `<option value="${esc(x.id)}" ${x.id === fr.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><span class="bc-sep">▸</span>
-      <select id="bcSg" class="bc-select">${fr.sagas.map(x => `<option value="${esc(x.id)}" ${x.id === sg.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><span class="bc-sep">▸</span>
-      <select id="bcPh" class="bc-select">${sg.phases.map(x => `<option value="${esc(x.id)}" ${x.id === ph.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><span class="bc-sep">▸</span>
-      <select id="bcFilm" class="bc-select" style="color:#7dd3fc;">${ph.films.map(x => `<option value="${esc(x.id)}" ${x.id === film.id ? 'selected' : ''}>${esc(x.title)} (${x.year})</option>`).join('')}</select>
+      <span class="bc-group"><select id="bcFr" class="bc-select">${state.franchises.map(x => `<option value="${esc(x.id)}" ${x.id === fr.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></span><span class="bc-sep">▸</span>
+      <span class="bc-group"><select id="bcSg" class="bc-select">${fr.sagas.map(x => `<option value="${esc(x.id)}" ${x.id === sg.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button id="addSgB" class="btn btn-xs btn-outline" title="Add Saga">+</button></span><span class="bc-sep">▸</span>
+      <span class="bc-group"><select id="bcPh" class="bc-select">${sg.phases.map(x => `<option value="${esc(x.id)}" ${x.id === ph.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button id="addPhB" class="btn btn-xs btn-outline" title="Add Phase">+</button></span><span class="bc-sep">▸</span>
+      <span class="bc-group"><select id="bcFilm" class="bc-select" style="color:#7dd3fc;">${ph.films.length ? ph.films.map(x => `<option value="${esc(x.id)}" ${x.id === film?.id ? 'selected' : ''}>${esc(x.title)} (${x.year})</option>`).join('') : `<option value="">(No films yet)</option>`}</select><button id="addFlB" class="btn btn-xs btn-green" title="Add Film">+ Film</button></span>
     `;
     document.getElementById('bcFr').onchange = (e) => { state.activeFranchiseId = e.target.value; state.activeSagaId = null; state.activePhaseId = null; state.activeFilmId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
     document.getElementById('bcSg').onchange = (e) => { state.activeSagaId = e.target.value; state.activePhaseId = null; state.activeFilmId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
     document.getElementById('bcPh').onchange = (e) => { state.activePhaseId = e.target.value; state.activeFilmId = null; ui.tlScope = 'full'; saveState(); renderAll(); };
     document.getElementById('bcFilm').onchange = (e) => { state.activeFilmId = e.target.value; ui.tlScope = 'full'; saveState(); renderAll(); };
+    document.getElementById('addSgB').onclick = () => { const n = prompt('New Saga Name:'); if (!n) return; const ns = { id: uid('sg'), name: n.trim(), phases: [{ id: uid('ph'), name: 'Phase 1', films: [] }] }; fr.sagas.push(ns); state.activeSagaId = ns.id; state.activePhaseId = ns.phases[0].id; state.activeFilmId = null; saveState(); renderAll(); };
+    document.getElementById('addPhB').onclick = () => { const n = prompt('New Phase Name:'); if (!n) return; const np = { id: uid('ph'), name: n.trim(), films: [] }; sg.phases.push(np); state.activePhaseId = np.id; state.activeFilmId = null; saveState(); renderAll(); };
+    document.getElementById('addFlB').onclick = () => { const n = prompt('New Film Title (e.g., The Incredible Hulk):'); if (!n) return; const y = parseInt(prompt('Release Year:', '2008') || '2008', 10) || 2008; const nf = { id: uid('film'), title: n.trim(), year: y, version: 'Disney+', creditsStart: 6600, trueEnd: 7200, entityIds: [], hiddenEntityIds: [], filmRollups: [], scenes: [], intervals: [] }; ph.films.push(nf); state.activeFilmId = nf.id; ui.tlScope = 'full'; saveState(); renderAll(); toast(`Added "${nf.title}"!`); };
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.activeTab));
   }
 
@@ -1984,14 +2467,14 @@
   function renderAll() {
     renderHeader();
     if (ui.activeTab === 'timeline') renderTimelineTab(true);
-    else if (ui.activeTab === 'franchise') renderFranchiseTab();
+    else if (ui.activeTab === 'scenes') renderScenesTab();
     else if (ui.activeTab === 'entities') renderEntitiesTab();
     else if (ui.activeTab === 'leaderboard') renderLeaderboardTab();
     else if (ui.activeTab === 'validate') renderValidateTab();
   }
 
   document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-  window.onload = () => { saveState(); switchTab('timeline'); };
+  window.onload = () => { saveState(true); switchTab('timeline'); };
 })();
 </script>
 </body>
